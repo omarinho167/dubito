@@ -67,6 +67,18 @@ Choisir le style avant le contenu de la V1 (D-67). Prompts et dépôt des images
 
 **Fin de phase** : style validé, et un personnage de ce style, animé, assis à la table dans Unity.
 
+## Phase 3D : production de la 3D du jeu (D-109)
+
+Produire le contenu 3D de la vue cible (D-93) selon ASSETS §5–7, avant l'animation (DA.4). Méthode : image Nano Banana validée → Meshy (détaillé) ou Codex dans Blender (simple) → Unity.
+
+- [ ] 3D.1 Juge refait : même juge, grandes mains à 5 doigts séparés (ASSETS §5), modèle Meshy, squelette avec os des doigts, paquet de cartes tenu d'une main.
+- [ ] 3D.2 Objets détaillés par Meshy : chaise, lampe en laiton, marteau, banc du juge, horloge.
+- [ ] 3D.3 Décor simple par Codex dans Blender : table en bois verni, sol, murs, balustrades, rideaux, fenêtres, bancs du public.
+- [ ] 3D.4 Cartes : dos au sceau, figures illustrées, lettres J, Q, K (changement de règle D-102 appliqué partout).
+- [ ] 3D.5 Scène Unity : salle assemblée, lumière (spot ambre), caméra plus large (D-90), 6 couleurs de veste.
+
+**Fin de phase** : la vue depuis un siège ressemble à la vue cible, validée par le propriétaire en Play.
+
 ## Phase 5 : V1 jouable
 
 - [ ] 5.1 Menus, écran Règles, options (volume, sensibilité, réduction des animations), messages d'erreur (`UX §6`).
