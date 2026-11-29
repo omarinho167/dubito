@@ -260,12 +260,52 @@ namespace Dubito.EditorTools
                 back.exitTime = 0.9f;
                 back.duration = 0.3f;
             }
-            // SeatedOpponentHands puts the hands on the cards with IK.
-            var layers = controller.layers;
-            layers[0].iKPass = true;
-            controller.layers = layers;
+            BuildHandsLayer(controller);
             EditorUtility.SetDirty(controller);
             return controller;
+        }
+
+        // D-110: authored hand poses (CHR_Juge.fbx clips Pose_*) on a layer masked to arms and fingers.
+        static readonly string[] HandPoseClips = { "paquet_bas", "paquet_leve", "pince", "pointe", "poing", "main_posee" };
+
+        static void BuildHandsLayer(AnimatorController controller)
+        {
+            foreach (var old in controller.layers.Where(l => l.name == SeatedOpponentHands.HandsLayer))
+                AssetDatabase.RemoveObjectFromAsset(old.stateMachine);
+            var layers = controller.layers.Where(l => l.name != SeatedOpponentHands.HandsLayer).ToList();
+            foreach (var l in layers) l.iKPass = false;
+            controller.layers = layers.ToArray();
+            controller.AddParameter("HandPose", AnimatorControllerParameterType.Int);
+
+            string maskPath = Path.ChangeExtension(ControllerPath, null) + "_HandsMask.mask";
+            var mask = AssetDatabase.LoadAssetAtPath<AvatarMask>(maskPath);
+            if (mask == null) { mask = new AvatarMask(); AssetDatabase.CreateAsset(mask, maskPath); }
+            for (var part = AvatarMaskBodyPart.Root; part < AvatarMaskBodyPart.LastBodyPart; part++)
+                mask.SetHumanoidBodyPartActive(part, part is AvatarMaskBodyPart.LeftArm or AvatarMaskBodyPart.RightArm
+                    or AvatarMaskBodyPart.LeftFingers or AvatarMaskBodyPart.RightFingers);
+            EditorUtility.SetDirty(mask);
+
+            var sm = new AnimatorStateMachine { name = SeatedOpponentHands.HandsLayer, hideFlags = HideFlags.HideInHierarchy };
+            AssetDatabase.AddObjectToAsset(sm, controller);
+            var clips = AssetDatabase.LoadAllAssetsAtPath(DubitoArtPostprocessor.JudgeModelPath).OfType<AnimationClip>()
+                .Where(c => !c.name.StartsWith("__preview__", StringComparison.Ordinal)).ToList();
+            for (int i = 0; i < HandPoseClips.Length; i++)
+            {
+                var state = sm.AddState(HandPoseClips[i], new Vector3(300, 60 * i, 0));
+                state.motion = clips.FirstOrDefault(c => c.name.EndsWith("Pose_" + HandPoseClips[i], StringComparison.Ordinal));
+                if (state.motion == null) Debug.LogError($"[Dubito] Hand pose clip missing: Pose_{HandPoseClips[i]}");
+                if (i == 0) sm.defaultState = state;
+                var enter = sm.AddAnyStateTransition(state);
+                enter.AddCondition(AnimatorConditionMode.Equals, i, "HandPose");
+                enter.hasExitTime = false;
+                enter.duration = 0.25f;
+                enter.canTransitionToSelf = false;
+            }
+            controller.AddLayer(new AnimatorControllerLayer
+            {
+                name = SeatedOpponentHands.HandsLayer, stateMachine = sm, avatarMask = mask,
+                blendingMode = AnimatorLayerBlendingMode.Override, defaultWeight = 1f
+            });
         }
 
         static GameObject BuildOpponentPrefab(AnimatorController controller)
@@ -286,23 +326,12 @@ namespace Dubito.EditorTools
             body.transform.localPosition = new Vector3(-hips.x, HipHeight - hips.y, -hips.z);
             Debug.Log($"[Dubito] Idle hips at {hips:F3}, lowest foot y {feetY:F3}; body offset {body.transform.localPosition:F3}");
 
+            // D-110: the packet anchor follows a card socket bone of the right hand (SeatedOpponentHands).
             var fan = new GameObject("HandFan").transform;
             fan.SetParent(root.transform, false);
-            fan.localPosition = new Vector3(0f, 0.85f, 0.32f);
-            fan.localRotation = Quaternion.Euler(-60f, 0f, 0f);
-
-            // Hands hold the bottom of the fan (SeatedOpponentHands); elbows stay low and out to the sides.
-            Transform Marker(string name, Transform parent, Vector3 local)
-            {
-                var t = new GameObject(name).transform;
-                t.SetParent(parent, false);
-                t.localPosition = local;
-                return t;
-            }
+            Transform Bone(string name) => body.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == name);
             var hands = body.AddComponent<SeatedOpponentHands>();
-            hands.EditorSetup(fan,
-                Marker("ElbowHintL", root.transform, new Vector3(-0.35f, 0.7f, 0.05f)),
-                Marker("ElbowHintR", root.transform, new Vector3(0.35f, 0.7f, 0.05f)));
+            hands.EditorSetup(fan, Bone("CardSocketBas"), Bone("CardSocketLeve"));
 
             // Tint only the placeholder. The judge keeps its original texture (D-80).
             var renderers = body.GetComponentsInChildren<SkinnedMeshRenderer>()

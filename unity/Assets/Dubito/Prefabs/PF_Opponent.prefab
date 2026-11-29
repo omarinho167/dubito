@@ -1,36 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &1910195221583329960
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2428135491777908452}
-  m_Layer: 0
-  m_Name: ElbowHintL
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2428135491777908452
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1910195221583329960}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.35, y: 0.7, z: 0.05}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2986346588694384530}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4322449248111203012
 GameObject:
   m_ObjectHideFlags: 0
@@ -63,8 +32,6 @@ Transform:
   m_Children:
   - {fileID: 3118727680090147396}
   - {fileID: 3174757000033577825}
-  - {fileID: 2428135491777908452}
-  - {fileID: 6879603861700817318}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &3717008614768773024
@@ -107,39 +74,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4658678014653481135}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.5, y: 0, z: 0, w: 0.8660254}
-  m_LocalPosition: {x: 0, y: 0.85, z: 0.32}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2986346588694384530}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &7239626717411388985
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 6879603861700817318}
-  m_Layer: 0
-  m_Name: ElbowHintR
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &6879603861700817318
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7239626717411388985}
-  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.35, y: 0.7, z: 0.05}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -231,43 +167,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Dubito.Presentation::Dubito.Presentation.SeatedOpponentHands
   fan: {fileID: 3174757000033577825}
-  leftElbowHint: {fileID: 2428135491777908452}
-  rightElbowHint: {fileID: 6879603861700817318}
-  maxWeight: 1
-  rotationWeight: 1
-  fadeSpeed: 4
-  minGripAngle: 6
-  maxGripAngle: 20
-  wristInCard: {x: 0.06, y: -0.07, z: -0.12}
-  fingersInCard: {x: -0.6, y: 0.12, z: 0.78}
-  backInCard: {x: 0, y: -1, z: 0.15}
-  thumb:
-    proximal: {x: 52, y: 25, z: 0}
-    intermediate: {x: 22, y: 0, z: 0}
-    distal: {x: 12, y: 0, z: 0}
-  index:
-    proximal: {x: 14, y: 0, z: 0}
-    intermediate: {x: 22, y: 0, z: 0}
-    distal: {x: 10, y: 0, z: 0}
-  middle:
-    proximal: {x: 16, y: 0, z: 0}
-    intermediate: {x: 22, y: 0, z: 0}
-    distal: {x: 10, y: 0, z: 0}
-  ring:
-    proximal: {x: 22, y: 0, z: 0}
-    intermediate: {x: 24, y: 0, z: 0}
-    distal: {x: 12, y: 0, z: 0}
-  little:
-    proximal: {x: 28, y: 0, z: 0}
-    intermediate: {x: 26, y: 0, z: 0}
-    distal: {x: 14, y: 0, z: 0}
+  socketLow: {fileID: 7795556536516098857}
+  socketRaised: {fileID: 9145712602272992687}
+  fadeSpeed: 5
+  follow: 14
+  lookEvery: {x: 7, y: 16}
+  lookFor: 2.5
 --- !u!4 &3118727680090147396 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: df53630cd1dd3af48bcc1cdadc53a02f, type: 3}
   m_PrefabInstance: {fileID: 3228319178973703599}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &7795556536516098857 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -4548026020316653946, guid: df53630cd1dd3af48bcc1cdadc53a02f, type: 3}
+  m_PrefabInstance: {fileID: 3228319178973703599}
+  m_PrefabAsset: {fileID: 0}
 --- !u!95 &9054450327374155838 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: df53630cd1dd3af48bcc1cdadc53a02f, type: 3}
+  m_PrefabInstance: {fileID: 3228319178973703599}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &9145712602272992687 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5918101646227103744, guid: df53630cd1dd3af48bcc1cdadc53a02f, type: 3}
   m_PrefabInstance: {fileID: 3228319178973703599}
   m_PrefabAsset: {fileID: 0}

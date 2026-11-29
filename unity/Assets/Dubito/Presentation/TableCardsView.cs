@@ -20,6 +20,12 @@ namespace Dubito.Presentation
         [SerializeField] float fanRadius = HandFanLayout.DefaultRadius;
         [SerializeField] float fanMaxAngle = HandFanLayout.DefaultMaxAngle;
         [SerializeField] float fanSpacing = HandFanLayout.DefaultSpacing;
+        // Opponents hold a tight packet in one hand (D-92): small arc, its thickness follows the count.
+        [SerializeField] float opponentFanRadius = .14f;
+        [SerializeField] float opponentFanMaxAngle = 16f;
+        [SerializeField] float opponentFanSpacing = .008f;
+        // Cards stick out of the pinch: the middle card's centre sits this far along the cards (D-110).
+        const float OpponentGripOffset = .037f;
         [SerializeField] float cardHalfThickness = .0004f;
 
         sealed class CardInstance
@@ -76,16 +82,18 @@ namespace Dubito.Presentation
                 if (!local)
                 {
                     var hands = hand.parent.GetComponentInChildren<SeatedOpponentHands>();
-                    if (hands != null) hands.SetFan(count, fanRadius, fanMaxAngle, fanSpacing);
+                    if (hands != null) hands.SetFan(count, opponentFanRadius, opponentFanMaxAngle, opponentFanSpacing);
                 }
-                Vector3 origin = local ? anchor.TransformPoint(localHandOffset) : hand.position;
-                Quaternion rotation = local ? anchor.rotation * Quaternion.Euler(localHandTilt, 0, 0)
-                    : hand.rotation * Quaternion.Euler(HandFanLayout.OpponentFanTilt, 0, 0);
+                Vector3 origin = local ? anchor.TransformPoint(localHandOffset) : hand.TransformPoint(0, 0, OpponentGripOffset);
+                // Opponents: the HandFan anchor follows the card socket of the hand, already in the card frame.
+                Quaternion rotation = local ? anchor.rotation * Quaternion.Euler(localHandTilt, 0, 0) : hand.rotation;
                 for (int i = 0; i < count; i++)
                 {
-                    Pose pose = HandFanLayout.CardPose(i, count, fanRadius, fanMaxAngle, fanSpacing);
+                    Pose pose = local ? HandFanLayout.CardPose(i, count, fanRadius, fanMaxAngle, fanSpacing)
+                        : HandFanLayout.CardPose(i, count, opponentFanRadius, opponentFanMaxAngle, opponentFanSpacing);
                     Place(origin + rotation * pose.position, rotation * pose.rotation,
-                        local ? materials.Face(sortedHand[i]) : materials.Back, local ? sortedHand[i] : (Card?)null);
+                        local ? materials.Face(sortedHand[i]) : materials.Back, local ? sortedHand[i] : (Card?)null,
+                        local ? null : hand);
                 }
             }
             Vector3 pile = pileAnchor != null ? pileAnchor.position : new Vector3(0, SeatLayout.TableHeight, 0);
@@ -108,7 +116,7 @@ namespace Dubito.Presentation
                 pool[i].Transform.position = pool[i].BasePosition + offset;
         }
 
-        void Place(Vector3 position, Quaternion rotation, Material face, Card? localCard = null)
+        void Place(Vector3 position, Quaternion rotation, Material face, Card? localCard = null, Transform parent = null)
         {
             if (used == pool.Count) pool.Add(CreateCard());
             CardInstance card = pool[used++];
@@ -129,6 +137,8 @@ namespace Dubito.Presentation
                 }
                 if (changed) card.Renderers[r].sharedMaterials = card.Slots[r];
             }
+            // Opponent cards follow the hand that holds them (D-110); the others stay in the pool.
+            if (card.Transform.parent != (parent ? parent : poolRoot)) card.Transform.SetParent(parent ? parent : poolRoot, true);
             card.Transform.gameObject.SetActive(true);
         }
 

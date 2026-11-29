@@ -65,7 +65,9 @@ namespace Dubito.EditorTools
             {
                 importer.animationType = ModelImporterAnimationType.Human;
                 importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
-                importer.importAnimation = false;
+                // Authored one-frame hand poses (Pose_*, D-110) played on the masked hands layer.
+                importer.importAnimation = true;
+                importer.resampleCurves = false;
                 importer.importBlendShapes = false;
                 importer.bakeAxisConversion = true;
                 importer.importNormals = ModelImporterNormals.Import;

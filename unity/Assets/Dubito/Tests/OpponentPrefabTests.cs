@@ -12,24 +12,32 @@ namespace Dubito.Tests
         const string PrefabPath = "Assets/Dubito/Prefabs/PF_Opponent.prefab";
         const string JudgeModelPath = "Assets/Dubito/Art/Characters/Juge/CHR_Juge.fbx";
 
+        // D-110: the packet follows a card socket of the right hand; hand poses come from a masked layer.
         [Test]
-        public void OpponentHoldsItsFanWithIk()
+        public void OpponentHoldsItsPacketWithAuthoredHandPoses()
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
             Assert.That(prefab, Is.Not.Null);
             var hands = prefab.GetComponentInChildren<SeatedOpponentHands>();
             Assert.That(hands, Is.Not.Null, "SeatedOpponentHands missing on the opponent body");
-            Assert.That(hands.HoldingCards, Is.False, "hands must not grab before cards are dealt");
-            var animator = hands.GetComponent<Animator>();
-            Assert.That(animator.isHuman, Is.True);
-            var controller = (AnimatorController)animator.runtimeAnimatorController;
-            Assert.That(controller.layers[0].iKPass, Is.True, "IK Pass must be on for OnAnimatorIK");
-
+            Assert.That(hands.HoldingCards, Is.False, "hands must not hold before cards are dealt");
             var so = new SerializedObject(hands);
-            Assert.That(so.FindProperty("fan").objectReferenceValue,
-                Is.EqualTo(prefab.transform.Find("HandFan")));
+            Assert.That(so.FindProperty("fan").objectReferenceValue, Is.EqualTo(prefab.transform.Find("HandFan")));
+            foreach (var (field, bone) in new[] { ("socketLow", "CardSocketBas"), ("socketRaised", "CardSocketLeve") })
+            {
+                var t = (Transform)so.FindProperty(field).objectReferenceValue;
+                Assert.That(t, Is.Not.Null, field);
+                Assert.That(t.name, Is.EqualTo(bone));
+            }
+            var animator = hands.GetComponent<Animator>();
+            var controller = (AnimatorController)animator.runtimeAnimatorController;
+            var layer = controller.layers.Single(l => l.name == SeatedOpponentHands.HandsLayer);
+            Assert.That(layer.avatarMask, Is.Not.Null);
+            Assert.That(layer.avatarMask.GetHumanoidBodyPartActive(AvatarMaskBodyPart.RightFingers), Is.True);
+            Assert.That(layer.avatarMask.GetHumanoidBodyPartActive(AvatarMaskBodyPart.Body), Is.False);
+            Assert.That(layer.stateMachine.states.Length, Is.EqualTo(6));
+            Assert.That(layer.stateMachine.states.All(s => s.state.motion != null), Is.True, "every hand pose has its clip");
         }
-    
 
         // 3D.1: the judge v2 is rigged by Meshy with finger bones (Unity names); all Humanoid fingers are mapped.
         [Test]
@@ -45,24 +53,15 @@ namespace Dubito.Tests
         }
 
         [Test]
-        public void HandsGripTheFanSymmetricallyAndLetGoWhenEmpty()
+        public void HandsHoldOnlyWhenThePacketHasCards()
         {
             var go = new GameObject("Hands", typeof(Animator));
             try
             {
                 var hands = go.AddComponent<SeatedOpponentHands>();
-                hands.SetFan(13, HandFanLayout.DefaultRadius, HandFanLayout.DefaultMaxAngle, HandFanLayout.DefaultSpacing);
+                hands.SetFan(13, .14f, 16f, .008f);
                 Assert.That(hands.HoldingCards, Is.True);
-                Pose left = hands.GripCard(true), right = hands.GripCard(false);
-                Assert.That(left.position.x, Is.LessThan(0f));
-                Assert.That(right.position.x, Is.EqualTo(-left.position.x).Within(1e-5f));
-                // Never wider than the outermost card of the fan.
-                Pose outer = HandFanLayout.CardPose(12, 13);
-                Assert.That(right.position.x, Is.LessThanOrEqualTo(outer.position.x + 1e-5f));
-
-                hands.SetFan(1, HandFanLayout.DefaultRadius, HandFanLayout.DefaultMaxAngle, HandFanLayout.DefaultSpacing);
-                Assert.That(hands.GripCard(false).position.x, Is.GreaterThan(0.02f), "one card: hands still apart");
-                hands.SetFan(0, HandFanLayout.DefaultRadius, HandFanLayout.DefaultMaxAngle, HandFanLayout.DefaultSpacing);
+                hands.SetFan(0, .14f, 16f, .008f);
                 Assert.That(hands.HoldingCards, Is.False);
             }
             finally

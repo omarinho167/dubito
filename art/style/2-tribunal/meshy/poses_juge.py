@@ -69,10 +69,13 @@ def chain_to(upper, lower, target, pole):
     dn = d.normalized()
     pn = (pole - a); pn = (pn - dn * pn.dot(dn)).normalized()
     elbow = a + dn * (l1 * math.cos(ang)) + pn * (l1 * math.sin(ang))
-    aim(upper, elbow - a, pn)
+    # Keep the joint a hinge in its natural plane (Unity Humanoid only bends elbows/knees that way):
+    # at rest the elbow points backwards (+Y), the knee forwards (-Y); map that onto the pole side.
+    hinge_rest = Vector((0, 1, 0)) if 'Arm' in upper else Vector((0, -1, 0))
+    aim(upper, elbow - a, pn, side_rest=hinge_rest)
     bpy.context.view_layer.update()
     e = rig.matrix_world @ pb[lower].head
-    aim(lower, target - e, pn)
+    aim(lower, target - e, pn, side_rest=hinge_rest)
 
 def curl(side, finger, angles, spread=0.0):
     names = {'Thumb': 'Thumb', 'Index': 'Index', 'Middle': 'Middle', 'Ring': 'Ring', 'Little': 'Little'}
@@ -83,7 +86,7 @@ def curl(side, finger, angles, spread=0.0):
 
 def seat():
     """Sit: pelvis on the seat, thighs forward, shins down, feet flat; slight forward lean."""
-    hips_rest = rig.matrix_world @ rig.data.bones['Hips'].head_local
+    hips_rest = rig.data.bones['Hips'].head_local   # armature space: independent of the current offset
     rig.location = Vector((0, 0.02, SEAT_H + 0.09 - hips_rest.z))
     bpy.context.view_layer.update()
     for s, x in (('Left', 0.12), ('Right', -0.12)):
@@ -130,14 +133,14 @@ def pose_paquet_bas():
     cards sticking out towards the centre. Left hand flat on the table."""
     seat()
     edge_y = CENTRE.y + TABLE_R                       # near table edge (y of the rim in front of him)
-    chain_to('RightUpperArm', 'RightLowerArm', Vector((-0.17, edge_y - 0.07, TABLE_H + 0.05)),
+    chain_to('RightUpperArm', 'RightLowerArm', Vector((-0.17, edge_y - 0.07, TABLE_H + 0.075)),
              Vector((-0.6, 0.05, 0.75)))
     hand_dir = Vector((0.35, -1, -0.12))              # fingers forward and a little inwards
     aim('RightHand', hand_dir, Vector((0, 0, 1)), side_rest=Vector((0, 0, 1)))
     for f, a in (('Index', (14, 22, 12)), ('Middle', (15, 24, 12)), ('Ring', (18, 26, 14)), ('Little', (22, 28, 16))):
         curl('Right', f, a)
     curl('Right', 'Thumb', (8, 12, 8))
-    chain_to('LeftUpperArm', 'LeftLowerArm', Vector((0.20, edge_y - 0.06, TABLE_H + 0.03)),
+    chain_to('LeftUpperArm', 'LeftLowerArm', Vector((0.20, edge_y - 0.06, TABLE_H + 0.06)),
              Vector((0.6, 0.05, 0.75)))
     aim('LeftHand', Vector((-0.3, -1, -0.05)), Vector((0, 0, 1)), side_rest=Vector((0, 0, 1)))
     for f in ('Index', 'Middle', 'Ring', 'Little'): curl('Left', f, (8, 10, 6))
@@ -162,7 +165,7 @@ def pose_paquet_leve():
     for f, a in (('Index', (62, 70, 40)), ('Middle', (66, 72, 40)), ('Ring', (70, 72, 42)), ('Little', (74, 70, 42))):
         curl('Right', f, a)
     curl('Right', 'Thumb', (18, 25, 18))
-    chain_to('LeftUpperArm', 'LeftLowerArm', Vector((0.20, CENTRE.y + TABLE_R - 0.06, TABLE_H + 0.03)), Vector((0.6, 0.05, 0.75)))
+    chain_to('LeftUpperArm', 'LeftLowerArm', Vector((0.20, CENTRE.y + TABLE_R - 0.06, TABLE_H + 0.06)), Vector((0.6, 0.05, 0.75)))
     aim('LeftHand', Vector((-0.3, -1, -0.05)), Vector((0, 0, 1)), side_rest=Vector((0, 0, 1)))
     for f in ('Index', 'Middle', 'Ring', 'Little'): curl('Left', f, (8, 10, 6))
     bpy.context.view_layer.update()
@@ -238,18 +241,22 @@ def shoot(cam, name, loc, target, lens=35):
     cam.rotation_euler = (Vector(target) - cam.location).to_track_quat('-Z', 'Y').to_euler()
     sc.render.filepath = str(REVIEW/f'{name}.png'); bpy.ops.render.render(write_still=True)
 
-args = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else list(POSES)
-cam = setup_render()
-cards = make_packet()
-for name in args:
-    reset()
-    socket, fan = POSES[name]()
-    for c in cards: c.hide_render = socket is None
-    if socket is not None: place_packet(cards, socket, fan)
-    bpy.context.view_layer.update()
-    seat_view = (CENTRE.x, CENTRE.y - 1.05, 1.15)          # opposite seat, eye height
-    shoot(cam, f'{name}_siege', seat_view, (0, -0.25, 0.95), lens=30)
-    g = grip_point()
-    shoot(cam, f'{name}_proche', (g.x - 0.25, g.y - 0.45, g.z + 0.25), tuple(g), lens=50)
-    shoot(cam, f'{name}_profil', (-1.6, -0.3, 1.0), (0, -0.3, 0.9), lens=40)
-print('DONE', args)
+def main():
+    args = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else list(POSES)
+    cam = setup_render()
+    cards = make_packet()
+    for name in args:
+        reset()
+        socket, fan = POSES[name]()
+        for c in cards: c.hide_render = socket is None
+        if socket is not None: place_packet(cards, socket, fan)
+        bpy.context.view_layer.update()
+        seat_view = (CENTRE.x, CENTRE.y - 1.05, 1.15)          # opposite seat, eye height
+        shoot(cam, f'{name}_siege', seat_view, (0, -0.25, 0.95), lens=30)
+        g = grip_point()
+        shoot(cam, f'{name}_proche', (g.x - 0.25, g.y - 0.45, g.z + 0.25), tuple(g), lens=50)
+        shoot(cam, f'{name}_profil', (-1.6, -0.3, 1.0), (0, -0.3, 0.9), lens=40)
+    print('DONE', args)
+
+if __name__ == '__main__':
+    main()
