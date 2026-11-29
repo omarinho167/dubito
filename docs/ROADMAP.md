@@ -57,8 +57,8 @@
 
 Choisir le style avant le contenu de la V1 (D-67). Prompts et dépôt des images : `art/style/PROMPTS.md`.
 
-- [ ] DA.1 Exploration : 4 directions générées avec Nano Banana Pro (même scène pour chacune), planche de comparaison, choix du propriétaire.
-- [ ] DA.2 Charte : fiche de style (palette, matières, formes, lumière) dans ASSETS + charte d'interface (Claude Design).
+- [x] DA.1 Exploration : 4 directions générées avec Nano Banana Pro (même scène pour chacune), planche de comparaison, choix du propriétaire. *(Validé le 2026-11-29 : comique entre amis, humains stylisés, 3D Unity de base, spot sur la table, tribunal ; D-70 à D-78, D-96.)*
+- [x] DA.2 Charte : fiche de style (palette, matières, formes, lumière) dans ASSETS + charte d'interface (Claude Design). *(Validé le 2026-11-29 : charte ASSETS §6 (D-95), interface dans le canevas Design (D-99, D-100).)*
 - [x] DA.3 Pipeline personnage : le juge (D-83), image → Meshy AI → nettoyage et squelette dans Blender → Unity, assis à la table. *(Validé le 2026-11-28 ; défauts à reprendre : doigts sans os, cartes au-dessus des mains, perruque et lunettes, ombres.)*
   - Mains du juge modélisées et riggées (15 os par main) : refusées par le propriétaire (« horrible »), le personnage sera repensé après DA.6.
 - [ ] DA.6 Conception complète avant toute production (D-87, D-94). Faits : références (`docs/research/2026-11-28-ETUDE-LIARS-BAR.md`), fiche personnage (ASSETS §5), vue cible (D-93). Reste, dans l'ordre : (a) ~~charte de style~~ validée (ASSETS §6, D-95), (b) ~~décor du tribunal~~ validé (ASSETS §7, D-96), (c) ~~cartes au style tribunal~~ validées (D-97, D-102 : lettres J, Q, K à appliquer à la production), (d) ~~interface~~ validée (canevas Design, D-99, D-100), (e) ~~expressions et 6 variantes~~ validées (D-103), (f) ~~outils et budget~~ validés (D-104, D-106). Ensuite seulement : test court du pipeline. Critère de fin : chaque point validé par le propriétaire.
