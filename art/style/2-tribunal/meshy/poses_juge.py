@@ -1,0 +1,212 @@
+"""Authored hand/arm poses of the judge v2 holding his card packet (D-110, 3D.1); Blender 5.3 -b.
+Builds a seated scene at the game's dimensions (ASSETS §2) and renders review images per pose.
+Usage: blender -b --python poses_juge.py -- <pose> [<pose> ...]   (poses: see POSES)"""
+import bpy, sys, math
+from pathlib import Path
+from mathutils import Vector, Matrix
+
+HERE = Path(__file__).resolve().parent
+REVIEW = HERE.parent/'review'/'poses'
+REVIEW.mkdir(parents=True, exist_ok=True)
+bpy.ops.wm.open_mainfile(filepath=str(HERE/'juge-v2-unity.blend'))
+rig = bpy.data.objects['RIG_Juge']
+sc = bpy.context.scene
+
+# --- Scene: character faces -Y; table centre 1.05 m in front of the pelvis (ASSETS §2).
+SEAT_H, TABLE_H, TABLE_R, PELVIS_TO_CENTRE = 0.45, 0.75, 0.8, 1.05
+CENTRE = Vector((0, -PELVIS_TO_CENTRE, 0))
+def box(name, size, loc, color):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=loc)
+    o = bpy.context.object; o.name = name; o.scale = size
+    m = bpy.data.materials.new(name); m.diffuse_color = color
+    m.use_nodes = True; m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = color
+    o.data.materials.append(m); return o
+bpy.ops.mesh.primitive_cylinder_add(radius=TABLE_R, depth=0.05, location=(CENTRE.x, CENTRE.y, TABLE_H - 0.025))
+table = bpy.context.object; table.name = 'Table'
+tm = bpy.data.materials.new('Wood'); tm.use_nodes = True
+tm.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.36, 0.2, 0.12, 1)
+table.data.materials.append(tm)
+box('Seat', (0.45, 0.42, 0.05), (0, 0.05, SEAT_H - 0.025), (0.45, 0.08, 0.08, 1))
+box('Back', (0.45, 0.05, 0.6), (0, 0.26, SEAT_H + 0.3), (0.3, 0.17, 0.1, 1))
+bpy.ops.mesh.primitive_plane_add(size=6, location=(0, 0, 0)); bpy.context.object.name = 'Floor'
+
+pb = rig.pose.bones
+def reset():
+    for b in pb:
+        b.rotation_mode = 'XYZ'; b.rotation_euler = (0, 0, 0); b.location = (0, 0, 0)
+    for b in pb:
+        for c in list(b.constraints): b.constraints.remove(c)
+
+def rest_rot(name):
+    return (rig.matrix_world.to_3x3() @ rig.data.bones[name].matrix_local.to_3x3())
+
+def aim(name, along, side, side_rest=None):
+    """Rotate bone `name` (world) so its length axis points `along` and the rest-pose direction
+    `side_rest` (world, default the bone's local Z) now points `side`."""
+    bpy.context.view_layer.update()
+    p = pb[name]
+    cur = rig.matrix_world @ p.matrix
+    R0 = rest_rot(name)
+    y0 = R0.col[1].normalized()
+    s0 = (side_rest or R0.col[2]).normalized()
+    def basis(y, s):
+        y = y.normalized(); x = y.cross(s).normalized(); z = x.cross(y)
+        return Matrix((x, y, z)).transposed()
+    R = basis(along, side) @ basis(y0, s0).inverted()
+    M = Matrix.Translation(cur.translation) @ (R @ R0).to_4x4()
+    p.matrix = rig.matrix_world.inverted() @ M
+    bpy.context.view_layer.update()
+
+def chain_to(upper, lower, target, pole):
+    """Two-bone chain: bend upper/lower so the lower bone's tail reaches target, knee/elbow towards pole."""
+    bpy.context.view_layer.update()
+    a = rig.matrix_world @ pb[upper].head
+    l1 = (rig.matrix_world @ pb[upper].tail - a).length
+    l2 = (rig.matrix_world @ pb[lower].tail - rig.matrix_world @ pb[lower].head).length
+    d = target - a; dist = min(d.length, l1 + l2 - 1e-4)
+    cosA = (l1*l1 + dist*dist - l2*l2) / (2*l1*dist)
+    ang = math.acos(max(-1, min(1, cosA)))
+    dn = d.normalized()
+    pn = (pole - a); pn = (pn - dn * pn.dot(dn)).normalized()
+    elbow = a + dn * (l1 * math.cos(ang)) + pn * (l1 * math.sin(ang))
+    aim(upper, elbow - a, pn)
+    bpy.context.view_layer.update()
+    e = rig.matrix_world @ pb[lower].head
+    aim(lower, target - e, pn)
+
+def curl(side, finger, angles, spread=0.0):
+    names = {'Thumb': 'Thumb', 'Index': 'Index', 'Middle': 'Middle', 'Ring': 'Ring', 'Little': 'Little'}
+    for k, part in enumerate(('Proximal', 'Intermediate', 'Distal')):
+        b = pb[f'{side}{names[finger]}{part}']
+        b.rotation_mode = 'XYZ'
+        b.rotation_euler = (math.radians(-angles[k]), 0, math.radians(spread) if k == 0 else 0)
+
+def seat():
+    """Sit: pelvis on the seat, thighs forward, shins down, feet flat; slight forward lean."""
+    hips_rest = rig.matrix_world @ rig.data.bones['Hips'].head_local
+    rig.location = Vector((0, 0.02, SEAT_H + 0.09 - hips_rest.z))
+    bpy.context.view_layer.update()
+    for s, x in (('Left', 0.12), ('Right', -0.12)):
+        knee = Vector((x, -0.40, SEAT_H + 0.08))
+        chain_to(f'{s}UpperLeg', f'{s}LowerLeg', Vector((x, -0.45, 0.10)), knee + Vector((0, -0.5, 0)))
+    pb['Spine'].rotation_euler = (math.radians(8), 0, 0)
+    pb['Chest'].rotation_euler = (math.radians(6), 0, 0)
+    pb['Head'].rotation_euler = (math.radians(-8), 0, 0)
+
+# --- Card packet parented to the right hand (CardSocket).
+CARD_W, CARD_H, CARD_T = 0.063, 0.088, 0.0012
+def make_packet(n=5):
+    cards = []
+    m = bpy.data.materials.new('Back'); m.use_nodes = True
+    m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.55, 0.08, 0.1, 1)
+    for i in range(n):
+        bpy.ops.mesh.primitive_cube_add(size=1)
+        c = bpy.context.object; c.name = f'Card{i}'; c.scale = (CARD_W, CARD_H, CARD_T)
+        bpy.ops.object.transform_apply(scale=True)
+        c.data.materials.append(m); cards.append(c)
+    return cards
+
+def place_packet(cards, socket_world, fan_deg=14.0):
+    """socket_world: 4x4 world matrix of the grip point; packet frame: X across, Y along the cards
+    (away from the hand), Z card normal. Cards fan around the grip point."""
+    n = len(cards)
+    for i, c in enumerate(cards):
+        a = math.radians(fan_deg) * (i / (n - 1) - 0.5) if n > 1 else 0
+        local = Matrix.Rotation(a, 4, 'Z') @ Matrix.Translation((0, CARD_H * 0.42, i * CARD_T * 1.2))
+        c.matrix_world = socket_world @ local
+        c.parent = rig; c.parent_type = 'BONE'; c.parent_bone = 'RightHand'
+        c.matrix_world = socket_world @ local
+
+def grip_point(side='Right'):
+    bpy.context.view_layer.update()
+    w = rig.matrix_world
+    th = w @ pb[f'{side}ThumbDistal'].tail
+    ix = w @ pb[f'{side}IndexProximal'].tail
+    return (th + ix) / 2
+
+# --- Poses -----------------------------------------------------------------------------------
+def pose_paquet_bas():
+    """Right forearm on the table edge, packet almost flat pinched (thumb under, fingers over),
+    cards sticking out towards the centre. Left hand flat on the table."""
+    seat()
+    edge_y = CENTRE.y + TABLE_R                       # near table edge (y of the rim in front of him)
+    chain_to('RightUpperArm', 'RightLowerArm', Vector((-0.17, edge_y - 0.07, TABLE_H + 0.05)),
+             Vector((-0.6, 0.05, 0.75)))
+    hand_dir = Vector((0.35, -1, -0.12))              # fingers forward and a little inwards
+    aim('RightHand', hand_dir, Vector((0, 0, 1)), side_rest=Vector((0, 0, 1)))
+    for f, a in (('Index', (14, 22, 12)), ('Middle', (15, 24, 12)), ('Ring', (18, 26, 14)), ('Little', (22, 28, 16))):
+        curl('Right', f, a)
+    curl('Right', 'Thumb', (8, 12, 8))
+    chain_to('LeftUpperArm', 'LeftLowerArm', Vector((0.20, edge_y - 0.06, TABLE_H + 0.03)),
+             Vector((0.6, 0.05, 0.75)))
+    aim('LeftHand', Vector((-0.3, -1, -0.05)), Vector((0, 0, 1)), side_rest=Vector((0, 0, 1)))
+    for f in ('Index', 'Middle', 'Ring', 'Little'): curl('Left', f, (8, 10, 6))
+    bpy.context.view_layer.update()
+    g = grip_point()
+    hand = rig.matrix_world @ pb['RightHand'].matrix
+    fingers = (hand.to_3x3() @ Vector((0, 1, 0))).normalized()
+    up = Vector((0, 0, 1))
+    y = (fingers - up * fingers.dot(up)).normalized()
+    x = y.cross(up).normalized()
+    tip = rig.matrix_world @ pb['RightMiddleDistal'].tail
+    socket = (Matrix((x, y, up)).transposed() @ Matrix.Rotation(math.radians(-6), 3, 'X')).to_4x4()
+    socket.translation = tip - y * 0.035 + up * 0.012   # near edge pinched under the fingertips
+    return socket, 12.0
+
+def pose_paquet_leve():
+    """Right fist at chest height, back of the hand outwards, packet standing up out of the fist,
+    faces towards him (thumb on the faces, fingers wrapped behind)."""
+    seat()
+    chain_to('RightUpperArm', 'RightLowerArm', Vector((-0.12, -0.44, 0.88)), Vector((-0.55, 0.1, 0.6)))
+    aim('RightHand', Vector((1, -0.25, 0.15)), Vector((0, -1, 0.25)), side_rest=Vector((0, 0, 1)))
+    for f, a in (('Index', (62, 70, 40)), ('Middle', (66, 72, 40)), ('Ring', (70, 72, 42)), ('Little', (74, 70, 42))):
+        curl('Right', f, a)
+    curl('Right', 'Thumb', (18, 25, 18))
+    chain_to('LeftUpperArm', 'LeftLowerArm', Vector((0.20, CENTRE.y + TABLE_R - 0.06, TABLE_H + 0.03)), Vector((0.6, 0.05, 0.75)))
+    aim('LeftHand', Vector((-0.3, -1, -0.05)), Vector((0, 0, 1)), side_rest=Vector((0, 0, 1)))
+    for f in ('Index', 'Middle', 'Ring', 'Little'): curl('Left', f, (8, 10, 6))
+    bpy.context.view_layer.update()
+    w = rig.matrix_world
+    top = (w @ pb['RightIndexProximal'].head + w @ pb['RightThumbDistal'].tail) / 2
+    upv = Vector((0, 0.15, 1)).normalized()            # cards stand up, leaning slightly towards him
+    face = Vector((0, 1, -0.15)).normalized()          # faces look at him
+    x = upv.cross(face).normalized()
+    socket = Matrix((x, upv, x.cross(upv))).transposed().to_4x4()
+    socket.translation = top + upv * 0.012
+    return socket, 16.0
+
+POSES = {'paquet_bas': pose_paquet_bas, 'paquet_leve': pose_paquet_leve}
+
+# --- Render ------------------------------------------------------------------------------------
+def setup_render():
+    sc.render.engine = 'BLENDER_EEVEE'
+    sc.render.resolution_x, sc.render.resolution_y = 1280, 720
+    sc.world = bpy.data.worlds.new('w'); sc.world.use_nodes = True
+    sc.world.node_tree.nodes['Background'].inputs[0].default_value = (0.25, 0.22, 0.24, 1)
+    sc.view_settings.view_transform = 'Standard'
+    bpy.ops.object.light_add(type='SPOT', location=(0, -0.9, 2.6)); L = bpy.context.object
+    L.data.energy = 900; L.data.spot_size = math.radians(80); L.data.color = (1, 0.85, 0.65)
+    bpy.ops.object.light_add(type='SUN', location=(0, 0, 3)); S = bpy.context.object
+    S.data.energy = 1.5; S.rotation_euler = (math.radians(40), 0, math.radians(30))
+    cam = bpy.data.objects.new('Cam', bpy.data.cameras.new('Cam')); sc.collection.objects.link(cam); sc.camera = cam
+    return cam
+
+def shoot(cam, name, loc, target, lens=35):
+    cam.location = Vector(loc); cam.data.lens = lens
+    cam.rotation_euler = (Vector(target) - cam.location).to_track_quat('-Z', 'Y').to_euler()
+    sc.render.filepath = str(REVIEW/f'{name}.png'); bpy.ops.render.render(write_still=True)
+
+args = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else list(POSES)
+cam = setup_render()
+cards = make_packet()
+for name in args:
+    reset()
+    socket, fan = POSES[name]()
+    place_packet(cards, socket, fan)
+    bpy.context.view_layer.update()
+    seat_view = (CENTRE.x, CENTRE.y - 1.05, 1.15)          # opposite seat, eye height
+    shoot(cam, f'{name}_siege', seat_view, (0, -0.25, 0.95), lens=30)
+    g = grip_point()
+    shoot(cam, f'{name}_proche', (g.x - 0.25, g.y - 0.45, g.z + 0.25), tuple(g), lens=50)
+    shoot(cam, f'{name}_profil', (-1.6, -0.3, 1.0), (0, -0.3, 0.9), lens=40)
+print('DONE', args)
