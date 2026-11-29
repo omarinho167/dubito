@@ -31,24 +31,13 @@ namespace Dubito.Tests
         }
     
 
-        // D-86: the judge's modelled finger bones drive the Humanoid fingers (3 per finger, both hands).
+        // 3D.1: the judge v2 is rigged by Meshy with finger bones (Unity names); all Humanoid fingers are mapped.
         [Test]
         public void JudgeAvatarMapsAllFingerBones()
         {
             var avatar = AssetDatabase.LoadAllAssetsAtPath(JudgeModelPath).OfType<Avatar>().FirstOrDefault();
             Assert.That(avatar, Is.Not.Null);
             Assert.That(avatar.isValid && avatar.isHuman, Is.True);
-            var mapped = avatar.humanDescription.human.ToDictionary(h => h.humanName, h => h.boneName);
-            Assert.That(mapped["Spine"], Is.EqualTo("Spine02"), "body mapping must be kept");
-            foreach (var side in new[] { "Left", "Right" })
-                foreach (var (bone, human) in new[] { ("Thumb", "Thumb"), ("Index", "Index"), ("Middle", "Middle"), ("Ring", "Ring"), ("Pinky", "Little") })
-                    for (int k = 0; k < 3; k++)
-                    {
-                        string humanName = $"{side} {human} {new[] { "Proximal", "Intermediate", "Distal" }[k]}";
-                        Assert.That(mapped.TryGetValue(humanName, out var boneName), Is.True, humanName + " not mapped");
-                        Assert.That(boneName, Is.EqualTo($"{side}Hand{bone}{k + 1}"));
-                    }
-
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
             var animator = prefab.GetComponentInChildren<Animator>();
             for (var b = HumanBodyBones.LeftThumbProximal; b <= HumanBodyBones.RightLittleDistal; b++)
