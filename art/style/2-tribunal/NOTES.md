@@ -8,3 +8,4 @@
 - D-salle : décor du tribunal (DA.6 b), vue d'ensemble, variante 1 (plus chaude, banc du juge avec horloge) ; D-salle-2 : variante 2 (plus froide, porte).
 - B-meshy-v2 : même juge avec grandes mains à 5 doigts séparés (fiche ASSETS §5), pas encore envoyé à Meshy (recherche sur les mains en cours).
 - meshy/juge-v2-t25.glb : juge v2 aux grandes mains (tâche 01a22766-eb00-77a3-8690-507af9d4220d, t2.5 + n1, 15 crédits) ; 4 doigts + pouce bien séparés en géométrie.
+- meshy/juge-v2-rig.fbx : squelette Meshy AVEC doigts par l'API (tâche 01a2276c-744b-747d-9dbd-3fe03e37dbba, include_fingers + unity_humanoid, 5 crédits) : 66 os dont 30 de doigts, noms Unity. Les doigts se plient (axe X local négatif) ; test poing : review/juge-v2-doigts.png.
