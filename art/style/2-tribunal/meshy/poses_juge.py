@@ -175,7 +175,49 @@ def pose_paquet_leve():
     socket.translation = top + upv * 0.012
     return socket, 16.0
 
-POSES = {'paquet_bas': pose_paquet_bas, 'paquet_leve': pose_paquet_leve}
+def left_fist(index_straight=False):
+    for f in ('Middle', 'Ring', 'Little'): curl('Left', f, (78, 85, 55))
+    curl('Left', 'Index', (0, 4, 2) if index_straight else (75, 85, 55))
+    curl('Left', 'Thumb', (30, 35, 25))
+
+def pose_pince():
+    """Plays: the left hand comes over the packet held low and pinches cards (thumb and index)."""
+    socket, fan = pose_paquet_bas()
+    c = socket.translation + socket.to_3x3() @ Vector((0.0, 0.05, 0.0))
+    chain_to('LeftUpperArm', 'LeftLowerArm', c + Vector((0.07, 0.10, 0.09)), Vector((0.6, 0.1, 0.8)))
+    aim('LeftHand', Vector((-0.6, -1, -0.45)), Vector((0.2, 0.3, 1)), side_rest=Vector((0, 0, 1)))
+    for f in ('Middle', 'Ring', 'Little'): curl('Left', f, (45, 55, 30))
+    curl('Left', 'Index', (25, 30, 18))
+    curl('Left', 'Thumb', (20, 25, 15))
+    return socket, fan
+
+def pose_pointe():
+    """Doubts: the left index points at the accused (here the neighbour on his left)."""
+    socket, fan = pose_paquet_bas()
+    chain_to('LeftUpperArm', 'LeftLowerArm', Vector((0.26, -0.50, 1.02)), Vector((0.6, 0.0, 0.6)))
+    aim('LeftHand', Vector((0.55, -1, 0.12)), Vector((0, 0, 1)), side_rest=Vector((0, 0, 1)))
+    left_fist(index_straight=True)
+    return socket, fan
+
+def pose_poing():
+    """Doubts hard: the left fist raised above the table, ready to strike (gavel later)."""
+    socket, fan = pose_paquet_bas()
+    chain_to('LeftUpperArm', 'LeftLowerArm', Vector((0.16, -0.46, 1.05)), Vector((0.6, 0.1, 0.7)))
+    aim('LeftHand', Vector((-0.2, -1, -0.35)), Vector((1, 0, 0.3)), side_rest=Vector((0, 0, 1)))
+    left_fist()
+    return socket, fan
+
+def pose_main_posee():
+    """No cards left: both hands flat on the table."""
+    pose_paquet_bas()
+    edge_y = CENTRE.y + TABLE_R
+    aim('RightHand', Vector((0.3, -1, -0.05)), Vector((0, 0, 1)), side_rest=Vector((0, 0, 1)))
+    for f in ('Index', 'Middle', 'Ring', 'Little'): curl('Right', f, (8, 10, 6))
+    curl('Right', 'Thumb', (0, 0, 0))
+    return None, 0.0
+
+POSES = {'paquet_bas': pose_paquet_bas, 'paquet_leve': pose_paquet_leve, 'pince': pose_pince,
+         'pointe': pose_pointe, 'poing': pose_poing, 'main_posee': pose_main_posee}
 
 # --- Render ------------------------------------------------------------------------------------
 def setup_render():
@@ -202,7 +244,8 @@ cards = make_packet()
 for name in args:
     reset()
     socket, fan = POSES[name]()
-    place_packet(cards, socket, fan)
+    for c in cards: c.hide_render = socket is None
+    if socket is not None: place_packet(cards, socket, fan)
     bpy.context.view_layer.update()
     seat_view = (CENTRE.x, CENTRE.y - 1.05, 1.15)          # opposite seat, eye height
     shoot(cam, f'{name}_siege', seat_view, (0, -0.25, 0.95), lens=30)
