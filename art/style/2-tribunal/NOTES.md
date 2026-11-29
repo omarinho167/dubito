@@ -7,3 +7,4 @@
 - A-maquette-jeu : maquette de la vue de jeu (DA.6, D-88 à D-92), variante 2 (caméra large, paquets d'une main, tes mains visibles) ; A-maquette-jeu-2 : variante 1 (Nano Banana a dessiné une vraie loupe au lieu de l'effet loupe).
 - D-salle : décor du tribunal (DA.6 b), vue d'ensemble, variante 1 (plus chaude, banc du juge avec horloge) ; D-salle-2 : variante 2 (plus froide, porte).
 - B-meshy-v2 : même juge avec grandes mains à 5 doigts séparés (fiche ASSETS §5), pas encore envoyé à Meshy (recherche sur les mains en cours).
+- meshy/juge-v2-t25.glb : juge v2 aux grandes mains (tâche 01a22766-eb00-77a3-8690-507af9d4220d, t2.5 + n1, 15 crédits) ; 4 doigts + pouce bien séparés en géométrie.
