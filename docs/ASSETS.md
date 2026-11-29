@@ -57,7 +57,8 @@ Un seul personnage, le juge (D-83, D-89), sur toutes les places, varié par text
 | Os | Squelette Humanoid + 3 os par doigt. Poses de main préparées : tenir le paquet, main à plat, pointer, poing, tapoter. |
 | Cartes des adversaires | **Paquet serré tenu dans une main** (D-92), attaché à l'os de la main, épaisseur selon le nombre ; l'autre main libre. Nombre exact affiché en 3D au-dessus du joueur (RULES §9). |
 | Tes cartes | Tenues par tes mains visibles, effet loupe à la souris (UX, D-91). |
-| Visage | Lisible de 1 à 2 m : gros sourcils, yeux, bouche ; expressions à tester (étape 4 de DA.6 : os, formes ou textures). |
+| Visage | Lisible de 1 à 2 m. **4 expressions** (D-103) : neutre, méfiant, rire moqueur, colère ; référence `art/style/2-tribunal/E-expressions.png`. Technique (os, formes ou textures) : au test du pipeline. |
+| Variantes | **Couleur de veste par siège** (D-103) : rouge, bleu nuit, vert, prune, ocre, gris ardoise ; tout le reste identique. Référence `art/style/2-tribunal/V-variantes.png`. |
 | Animations | Attente assise (2 ou 3 variantes), tête qui suit celui qui parle, jouer (poser des cartes au centre), douter (pointer ou taper la table), réactions à la révélation (rire, colère, dépit), victoire. |
 | Budget | Environ 25 000 triangles, 1 ou 2 matériaux, texture 2K. |
 
