@@ -76,6 +76,7 @@ Produire le contenu 3D de la vue cible (D-93) selon ASSETS §5–7, avant l'anim
 - [x] 3D.3 Décor simple par Codex dans Blender : table en bois verni, sol, murs, balustrades, rideaux, fenêtres, bancs du public. *(Validé le 2026-11-30, D-117 ; table, rideaux et bancs du public par Meshy, D-114, D-116.)*
 - [x] 3D.4 Cartes : dos au sceau, figures illustrées, lettres J, Q, K (changement de règle D-102 appliqué partout). *(Validé le 2026-11-30, D-112.)*
 - [ ] 3D.5 Scène Unity : salle assemblée, lumière (spot ambre), caméra plus large (D-90), 6 couleurs de veste.
+  - En pause (2026-11-30, demande du propriétaire). Fait : salle assemblée par `DubitoCourtroomBuilder` (place du joueur face au banc du juge), lumière de nuit, champ de vision 68°, vue à 4 joueurs. Reste : 6 couleurs de veste (piste : recolorer la seule veste dans `T_Juge_BaseColor.png`, pixels sombres entre 6 et 60, en évitant pupilles et fond), vues à 2 et 6 joueurs, réglage de la lumière, validation en Play.
 
 **Fin de phase** : la vue depuis un siège ressemble à la vue cible, validée par le propriétaire en Play.
 
