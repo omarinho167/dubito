@@ -1,0 +1,127 @@
+{
+  "Sol": {
+    "triangles": 892,
+    "dimensions_blender_xyz_m": [
+      2.0,
+      2.0,
+      0.08
+    ],
+    "materials": [
+      "M_Decor_WoodShadow",
+      "M_Decor_Wood"
+    ]
+  },
+  "Mur": {
+    "triangles": 726,
+    "dimensions_blender_xyz_m": [
+      2.0,
+      0.4,
+      6.0
+    ],
+    "materials": [
+      "M_Decor_Plaster",
+      "M_Decor_WoodShadow",
+      "M_Decor_Wood"
+    ]
+  },
+  "MurFenetre": {
+    "triangles": 900,
+    "dimensions_blender_xyz_m": [
+      2.0,
+      0.4,
+      6.0
+    ],
+    "materials": [
+      "M_Decor_Plaster",
+      "M_Decor_WoodShadow",
+      "M_Decor_Wood"
+    ]
+  },
+  "MurAngle": {
+    "triangles": 264,
+    "dimensions_blender_xyz_m": [
+      0.36,
+      0.37,
+      6.0
+    ],
+    "materials": [
+      "M_Decor_Plaster",
+      "M_Decor_WoodShadow",
+      "M_Decor_Wood"
+    ]
+  },
+  "Pilastre": {
+    "triangles": 252,
+    "dimensions_blender_xyz_m": [
+      0.44,
+      0.38,
+      6.0
+    ],
+    "materials": [
+      "M_Decor_WoodShadow",
+      "M_Decor_Wood"
+    ]
+  },
+  "Fenetre": {
+    "triangles": 936,
+    "dimensions_blender_xyz_m": [
+      1.8,
+      0.48,
+      3.955
+    ],
+    "materials": [
+      "M_Decor_Wood",
+      "M_Decor_WoodShadow",
+      "M_Decor_Glass"
+    ]
+  },
+  "Balustrade": {
+    "triangles": 2348,
+    "dimensions_blender_xyz_m": [
+      2.0,
+      0.26,
+      0.95
+    ],
+    "materials": [
+      "M_Decor_WoodShadow",
+      "M_Decor_Wood"
+    ]
+  },
+  "BalustradePoteau": {
+    "triangles": 220,
+    "dimensions_blender_xyz_m": [
+      0.2,
+      0.26,
+      0.95
+    ],
+    "materials": [
+      "M_Decor_WoodShadow",
+      "M_Decor_Wood"
+    ]
+  },
+  "BalustradeOuverture": {
+    "triangles": 440,
+    "dimensions_blender_xyz_m": [
+      2.0,
+      0.26,
+      0.95
+    ],
+    "materials": [
+      "M_Decor_WoodShadow",
+      "M_Decor_Wood"
+    ]
+  },
+  "PanneauJuge": {
+    "triangles": 3256,
+    "dimensions_blender_xyz_m": [
+      5.0,
+      0.5575,
+      5.25
+    ],
+    "materials": [
+      "M_Decor_WoodShadow",
+      "M_Decor_Wood",
+      "M_Decor_Brass"
+    ]
+  }
+}

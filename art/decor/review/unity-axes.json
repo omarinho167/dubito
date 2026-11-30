@@ -1,0 +1,1 @@
+{"pass":true,"sourceVertexCount":841,"expected":"(-x,z,-y), yaw opposite sign","candidates":[{"xSign":1,"zSign":1,"missingVertices":623},{"xSign":1,"zSign":-1,"missingVertices":323},{"xSign":-1,"zSign":1,"missingVertices":334},{"xSign":-1,"zSign":-1,"missingVertices":0}]}
