@@ -12,9 +12,11 @@ Question : les mains de Snow (Blender Studio) doivent leur qualité à des outil
 
 ## Ce que ça donne pour Dubito (idée à valider)
 
-Nos gestes de mains sont **un petit nombre de poses fixes** (D-110 : paquet bas, paquet levé, main posée, pince, pointe, poing). On peut donc **cuire la déformation exacte de Blender pour chaque pose** : pour chaque geste, la différence entre la main de Snow posée avec toute sa qualité (os souples, volume, correctives, lissage) et le résultat du skinning simple d'Unity devient une blend shape, activée avec le clip de la pose. Unity reproduit alors fidèlement la qualité de Blender dans ces poses, et mélange les formes pendant les transitions. Pas de script de pilotage complexe, pas de DQ skinning.
+- **Retenir les correctives pilotées par l'angle de chaque articulation** (pose space deformation) : un petit composant Unity lit l'angle de flexion de chaque phalange à chaque image et règle le poids des formes correctives exportées depuis Blender. Cela marche pour **toute animation** : nos poses de mains (D-110), des clips Mixamo, et plus tard les animations tirées des vidéos iPhone (DA.4, D-106). Les 24 formes correctives de Snow sont déjà construites ainsi dans Blender (pilotées par les angles) : il s'agit de reproduire leur pilotage dans Unity.
+- **Écarté comme solution principale** : cuire une forme par pose fixe. C'est plus simple, mais ça ne couvre que les 6 gestes et casse dès qu'une animation continue (mocap) plie les doigts autrement.
+- La mocap par vidéo suit souvent mal les doigts ; les jeux mélangent le corps capturé avec des poses de mains propres. Les poses D-110 resserviront donc aussi avec la mocap.
 
-À tester : la greffe d'une main de Snow sur le juge, puis une pose cuite (le poing), comparée à Blender en gros plan.
+À tester : greffe d'une main de Snow sur le juge, correctives pilotées par l'angle dans Unity, comparaison avec Blender en gros plan sur un poing puis sur une flexion continue.
 
 ## Sources
 
