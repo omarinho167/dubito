@@ -5,7 +5,7 @@ src, out = sys.argv[sys.argv.index('--') + 1:][:2]
 bpy.ops.wm.open_mainfile(filepath=src)
 r = bpy.data.objects['RIG-Snow']
 bpy.context.view_layer.update()
-names = [b.name for b in r.data.bones if b.use_deform and b.name.endswith('.R') and ('Finger' in b.name or 'Wrist' in b.name or 'Forearm' in b.name or 'Hand' in b.name)]
+names = [b.name for b in r.data.bones if b.use_deform and b.name[-2:] in ('.R', '.L') and ('Finger' in b.name or 'Wrist' in b.name or 'Forearm' in b.name or 'Hand' in b.name)]
 data = {'rig_world': [list(row) for row in r.matrix_world], 'bones': {}}
 for n in names:
     b = r.data.bones[n]; pb = r.pose.bones[n]

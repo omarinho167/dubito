@@ -1,7 +1,7 @@
 import bpy, sys
 from mathutils import Vector
 sys.argv += []
-exec(open(r'graft_hand.py', encoding='utf8').read().split("if mode == 'build':")[0].replace("args = sys.argv[sys.argv.index('--') + 1:]\nmode = args[0]", "args=['x'];mode='x'"))
+exec(open(r'graft_hand.py', encoding='utf8').read())
 bpy.ops.wm.open_mainfile(filepath=str(HERE / 'greffe.blend'))
 pose('index')
 arm = next(o for o in bpy.context.scene.objects if o.type == 'ARMATURE')
@@ -10,6 +10,7 @@ head = A @ arm.data.bones['Head'].head_local; hand = A @ arm.data.bones['RightHa
 sc = bpy.context.scene; sc.render.engine = 'BLENDER_EEVEE'; sc.render.resolution_x = 900; sc.render.resolution_y = 1100
 sc.view_settings.view_transform = 'AgX'
 sc.world = bpy.data.worlds.new('w'); sc.world.use_nodes = True; sc.world.node_tree.nodes['Background'].inputs[1].default_value = 0.4
+import sys as _s
 c = (head + hand) / 2; c.z = (head.z + hand.z) / 2 + 0.05
 cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(cam); sc.camera = cam
 cam.data.type = 'ORTHO'; cam.data.ortho_scale = 1.15
