@@ -14,6 +14,7 @@ Ce skill ne fait qu'orienter. Il ne remplace ni `AGENTS.md` ni les docs.
 
 | # | La tâche… | Skill |
 |---|---|---|
+| 0 | commence une étape de production, ou choisit un outil, une technique ou une méthode | `dubito-conception` (recherche Internet + fiche validée) |
 | 1 | demande une décision du propriétaire, ou docs et code se contredisent | `dubito-ask-owner` |
 | 2 | ajoute, change ou clarifie une règle du jeu | `dubito-rule-change` |
 | 3 | crée ou modifie la structure Unity : asmdefs, dossiers, `.meta`, packages, `.gitignore`, LFS | `dubito-unity-foundation` |
@@ -30,7 +31,7 @@ Ce skill ne fait qu'orienter. Il ne remplace ni `AGENTS.md` ni les docs.
 | 15 | génère, itère, classe ou fait valider des images de référence (style, personnages, objets, interface) avec Nano Banana Pro | `dubito-art-direction` |
 | 14 | un changement important est fini (règles, étape de ROADMAP, réseau, confidentialité) | `dubito-cross-review` |
 
-Ordre quand plusieurs lignes s'appliquent : décision manquante (1) → pour une règle, écrire d'abord le test qui échoue (4) → changement (2, 3, 5 à 12, 15) → lancer les tests (4) → validation visuelle (13) → relecture (14).
+Ordre quand plusieurs lignes s'appliquent : recherche et fiche de conception validée (0) → décision manquante (1) → pour une règle, écrire d'abord le test qui échoue (4) → changement (2, 3, 5 à 12, 15) → lancer les tests (4) → validation visuelle (13) → relecture (14).
 ## Skills d'outil (en complément des lignes ci-dessus)
 
 Charger en plus, seulement si la tâche le demande. Les notes « Dans Dubito » de ces skills et les skills `dubito-*` priment.

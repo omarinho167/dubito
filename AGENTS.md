@@ -15,6 +15,7 @@ Dubito est un jeu de bluff de cartes multijoueur (Unity + Mirror + Steam). Le pr
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Étapes et avancement | Ce qu'on fait maintenant |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Journal des décisions et leurs raisons | Historique |
 | `docs/research/` | Recherches datées | Contexte, pas des règles |
+| `docs/fiches/` | Fiches de conception, une par étape de production | Ce qu'on va produire et comment, validé avant |
 
 Ordre de lecture pour une tâche : ROADMAP (étape en cours), puis le fichier concerné. Lire RULES dès qu'on touche au jeu.
 
@@ -30,6 +31,8 @@ Ordre de lecture pour une tâche : ROADMAP (étape en cours), puis le fichier co
 8. **Pas d'asset externe** (modèles, sons, packs) sans l'accord du propriétaire, avec la licence vérifiée.
 9. **Calcul sur le GPU** (NVIDIA RTX 3070, bien plus rapide que le CPU) : rendus et bakes Blender en EEVEE ou Cycles **GPU OptiX** (repli CUDA), jamais Cycles CPU ; tout calcul lourd qui peut tourner sur GPU y tourne.
 10. Ne pas mettre d'avancement, de compte rendu ou d'astuce d'outil dans les docs de conception. Ça va dans les commits ou dans ROADMAP (une ligne).
+11. **Rechercher avant de choisir** (D-119) : tout nouvel outil, nouvelle technique ou choix de méthode passe par Internet (doc officielle, changelog, forums récents), résumé avec sources dans `docs/research/`. Skill `dubito-conception`.
+12. **Concevoir avant de produire** (D-120) : chaque étape de production a sa fiche `docs/fiches/<étape>.md` (objectif, méthode, mesures chiffrées, coût, critère de validation) validée par le propriétaire avant de dépenser temps ou crédits.
 
 ## Claude et Codex
 
@@ -37,7 +40,8 @@ Le propriétaire parle à **Claude** (Claude Code). **Codex** est branché à Cl
 
 - **Claude, chef d'équipe** : dialogue avec le propriétaire, conception, découpage en tâches, intégration, docs, vérification finale.
 - **Codex** : grosses tâches de code bien délimitées, **modélisation 3D dans Blender** (D-38), recherches, travail mécanique, et relecture du travail de Claude (`dubito-cross-review`).
-- Une tâche confiée à Codex reçoit un brief complet (Codex ne voit pas la conversation) : fichiers, sections de RULES, critère de fin. Claude vérifie le résultat (tests, diff) avant de le déclarer fait.
+- Une tâche confiée à Codex reçoit un brief complet (Codex ne voit pas la conversation) : la fiche de conception validée, fichiers, sections de RULES, critère de fin. Claude vérifie le résultat (tests, diff) avant de le déclarer fait.
+- Codex peut et doit chercher sur Internet (doc officielle, forums) quand il bloque ou choisit une technique, et cite ses sources dans son rapport (D-121).
 - Deux agents n'écrivent jamais dans les mêmes fichiers en même temps.
 - Ne jamais écrire à un agent Codex pendant qu'il travaille (un second tour parallèle écrase ses fichiers) ; l'arrêter puis relancer un agent neuf (`dubito-3d-pipeline` §6).
 - En cas de doute sur qui fait quoi, Claude pose la question au propriétaire (`dubito-ask-owner`).
