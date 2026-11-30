@@ -1,0 +1,23 @@
+{
+ "id": "01a22d85-5335-70bc-961d-4c6c539b538e",
+ "type": "multi-image-to-3d",
+ "name": "",
+ "art_style": "",
+ "object_prompt": "",
+ "style_prompt": "",
+ "negative_prompt": "",
+ "texture_prompt": "",
+ "text_style_prompt": "",
+ "status": "SUCCEEDED",
+ "created_at": 1796060044896,
+ "progress": 100,
+ "started_at": 1796060044909,
+ "finished_at": 1796060239441,
+ "expires_at": 1796319439441,
+ "task_error": null,
+ "ultra_mode": true,
+ "geometry_resolution": "2k",
+ "hd_texture": true,
+ "texture_resolution": "4k",
+ "consumed_credits": 35
+}
