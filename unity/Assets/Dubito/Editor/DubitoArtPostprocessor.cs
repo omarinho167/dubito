@@ -65,8 +65,8 @@ namespace Dubito.EditorTools
             {
                 importer.animationType = ModelImporterAnimationType.Human;
                 importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
-                // Authored one-frame hand poses (Pose_*, D-110) played on the masked hands layer.
-                importer.importAnimation = true;
+                // D-124: hand poses are Unity muscle clips, the FBX carries only the Meshy rig.
+                importer.importAnimation = false;
                 importer.resampleCurves = false;
                 importer.importBlendShapes = false;
                 importer.bakeAxisConversion = true;

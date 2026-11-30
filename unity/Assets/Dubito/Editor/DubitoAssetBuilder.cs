@@ -68,7 +68,10 @@ namespace Dubito.EditorTools
         }
 
         [MenuItem("Dubito/Build Phase 2 Assets")]
-        public static void BuildAll()
+        public static void BuildAll() => BuildAll(true);
+
+        // Production integration can rebuild prefabs without creating/saving a review scene.
+        public static void BuildAll(bool buildReviewScene)
         {
             EnsureFolder(MaterialsFolder);
             EnsureFolder(CardMaterialsFolder);
@@ -90,7 +93,7 @@ namespace Dubito.EditorTools
             var opponent = BuildOpponentPrefab(controller);
 
             AssetDatabase.SaveAssets();
-            BuildReviewScene(table, chair, lamp, card, opponent, library);
+            if (buildReviewScene) BuildReviewScene(table, chair, lamp, card, opponent, library);
             Debug.Log("[Dubito] Phase 2 assets built.");
         }
 
@@ -271,12 +274,43 @@ namespace Dubito.EditorTools
                 back.duration = 0.3f;
             }
             BuildHandsLayer(controller);
+            PruneUnusedControllerObjects(controller);
             EditorUtility.SetDirty(controller);
             return controller;
         }
 
-        // D-110: authored hand poses (CHR_Juge.fbx clips Pose_*) on a layer masked to arms and fingers.
+        // D-124: Unity-authored Humanoid muscle clips on a layer masked to arms and fingers.
         static readonly string[] HandPoseClips = { "paquet_bas", "paquet_leve", "pince", "pointe", "poing", "main_posee" };
+
+        // Removing a layer does not remove its states/transitions from the controller asset.
+        // Keep rebuilds idempotent, including controllers rebuilt by older versions of this builder.
+        static void PruneUnusedControllerObjects(AnimatorController controller)
+        {
+            var used = new HashSet<UnityEngine.Object>();
+            void Visit(AnimatorStateMachine machine)
+            {
+                if (!used.Add(machine)) return;
+                foreach (var b in machine.behaviours) used.Add(b);
+                foreach (var t in machine.anyStateTransitions) used.Add(t);
+                foreach (var t in machine.entryTransitions) used.Add(t);
+                foreach (var child in machine.states)
+                {
+                    used.Add(child.state);
+                    foreach (var b in child.state.behaviours) used.Add(b);
+                    foreach (var t in child.state.transitions) used.Add(t);
+                }
+                foreach (var child in machine.stateMachines)
+                {
+                    foreach (var t in machine.GetStateMachineTransitions(child.stateMachine)) used.Add(t);
+                    Visit(child.stateMachine);
+                }
+            }
+            foreach (var layer in controller.layers) Visit(layer.stateMachine);
+            foreach (var asset in AssetDatabase.LoadAllAssetsAtPath(AssetDatabase.GetAssetPath(controller)))
+                if ((asset is AnimatorStateMachine || asset is AnimatorState || asset is AnimatorTransitionBase
+                     || asset is StateMachineBehaviour) && !used.Contains(asset))
+                    UnityEngine.Object.DestroyImmediate(asset, true);
+        }
 
         static void BuildHandsLayer(AnimatorController controller)
         {
@@ -297,12 +331,12 @@ namespace Dubito.EditorTools
 
             var sm = new AnimatorStateMachine { name = SeatedOpponentHands.HandsLayer, hideFlags = HideFlags.HideInHierarchy };
             AssetDatabase.AddObjectToAsset(sm, controller);
-            var clips = AssetDatabase.LoadAllAssetsAtPath(DubitoArtPostprocessor.JudgeModelPath).OfType<AnimationClip>()
-                .Where(c => !c.name.StartsWith("__preview__", StringComparison.Ordinal)).ToList();
+            JudgeHandPoseBuilder.Build();
             for (int i = 0; i < HandPoseClips.Length; i++)
             {
                 var state = sm.AddState(HandPoseClips[i], new Vector3(300, 60 * i, 0));
-                state.motion = clips.FirstOrDefault(c => c.name.EndsWith("Pose_" + HandPoseClips[i], StringComparison.Ordinal));
+                state.motion = AssetDatabase.LoadAssetAtPath<AnimationClip>(
+                    JudgeHandPoseBuilder.Folder + "/Pose_" + HandPoseClips[i] + ".anim");
                 if (state.motion == null) Debug.LogError($"[Dubito] Hand pose clip missing: Pose_{HandPoseClips[i]}");
                 if (i == 0) sm.defaultState = state;
                 var enter = sm.AddAnyStateTransition(state);

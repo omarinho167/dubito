@@ -1,0 +1,12 @@
+using UnityEngine;
+using UnityEditor;
+using UnityEngine.UI;
+using Dubito.Presentation;
+if(!Application.isPlaying) throw new System.InvalidOperationException("Review requires Play Mode");
+Object.FindObjectsByType<Button>(FindObjectsSortMode.None).Single(b=>b.name=="Jeu local (hot-seat)").onClick.Invoke();
+var a=Object.FindObjectsByType<Animator>(FindObjectsSortMode.None).OrderByDescending(x=>x.transform.position.z).First();
+var hand=a.GetBoneTransform(HumanBodyBones.RightHand);
+var c=new GameObject("ReviewHands").AddComponent<Camera>(); c.enabled=false; c.nearClipPlane=.01f; c.fieldOfView=35f;
+c.transform.position=hand.position+new Vector3(.20f,.30f,-.35f); c.transform.LookAt(hand.position+new Vector3(0,0,-.02f));
+var l=new GameObject("ReviewLight").AddComponent<Light>(); l.type=LightType.Directional; l.intensity=2f; l.transform.rotation=Quaternion.Euler(35,0,0);
+return new {frame=Time.frameCount, hand=hand.position.ToString(), muscles=HumanTrait.MuscleName};

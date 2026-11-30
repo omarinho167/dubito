@@ -1,0 +1,17 @@
+{
+  "triangles": 206427,
+  "vertices": 165092,
+  "source_bones": 66,
+  "bones": 68,
+  "source_bone_max_roundoff": 1.3113021850585938e-05,
+  "weights_before": "4d680ce3ae4ca1c0568b415a7f102714095644d956adf9bd6a66666384de6573",
+  "weights_after": "4d680ce3ae4ca1c0568b415a7f102714095644d956adf9bd6a66666384de6573",
+  "dimensions": [
+    1.2237746715545654,
+    0.4648192524909973,
+    1.820000171661377
+  ],
+  "painted_texels": 72019,
+  "unweighted": 0,
+  "max_influences": 4
+}

@@ -1,0 +1,8 @@
+{
+  "engine": "CYCLES",
+  "device": "GPU",
+  "backend": "OPTIX",
+  "devices": [
+    "NVIDIA GeForce RTX 3070"
+  ]
+}
