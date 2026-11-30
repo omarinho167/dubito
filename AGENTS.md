@@ -39,6 +39,7 @@ Le propriétaire parle à **Claude** (Claude Code). **Codex** est branché à Cl
 - **Codex** : grosses tâches de code bien délimitées, **modélisation 3D dans Blender** (D-38), recherches, travail mécanique, et relecture du travail de Claude (`dubito-cross-review`).
 - Une tâche confiée à Codex reçoit un brief complet (Codex ne voit pas la conversation) : fichiers, sections de RULES, critère de fin. Claude vérifie le résultat (tests, diff) avant de le déclarer fait.
 - Deux agents n'écrivent jamais dans les mêmes fichiers en même temps.
+- Ne jamais écrire à un agent Codex pendant qu'il travaille (un second tour parallèle écrase ses fichiers) ; l'arrêter puis relancer un agent neuf (`dubito-3d-pipeline` §6).
 - En cas de doute sur qui fait quoi, Claude pose la question au propriétaire (`dubito-ask-owner`).
 - Si Codex travaille seul (sans Claude), il suit ce même fichier et demande au propriétaire de faire relire par Claude.
 

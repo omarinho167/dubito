@@ -24,7 +24,7 @@ Ce skill ne fait qu'orienter. Il ne remplace ni `AGENTS.md` ni les docs.
 | 8 | crée ou modifie l'apparence des cartes (faces, dos) | `dubito-card-faces` |
 | 9 | importe un personnage ou des animations (Mixamo, Humanoid, assis) | `dubito-character-import` |
 | 10 | touche au réseau : Mirror, protocole, vues privées, lobby ou invitations Steam | `dubito-mirror-steam` |
-| 11 | crée un modèle 3D dans Blender, d'après photos ou non | `blender-model-from-reference` |
+| 11 | crée un modèle 3D (objet, décor, personnage) : image → Meshy → Blender → Unity | `dubito-3d-pipeline` (méthode et réglages), puis `blender-model-from-reference` pour un modèle fait à la main d'après photos |
 | 12 | nettoie, rigge ou exporte un modèle de Blender vers Unity | `blender-to-unity` |
 | 13 | quelque chose qui se voit à l'écran est prêt à être validé | `dubito-visual-review` |
 | 15 | génère, itère, classe ou fait valider des images de référence (style, personnages, objets, interface) avec Nano Banana Pro | `dubito-art-direction` |
