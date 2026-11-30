@@ -1,0 +1,629 @@
+{
+  "whole_body_faces": 5771,
+  "whole_body_face_sizes": {
+    "4": 5767,
+    "5": 2,
+    "3": 2
+  },
+  "armature_bones": 1494,
+  "skin_materials": [
+    "snow.skin"
+  ],
+  "shape_keys": [
+    "Basis",
+    "ElbowTweak",
+    "ShouldersDownExt.L",
+    "ShouldersDownExt.R",
+    "ElbowsBend.L",
+    "ElbowsBend.R",
+    "ElbowsBendExt.L",
+    "ElbowsBendExt.R",
+    "FingerBend_Index1.L",
+    "FingerBend_Index1.R",
+    "FingerBend_Index2.L",
+    "FingerBend_Index2.R",
+    "FingerBend_Index3.L",
+    "FingerBend_Index3.R",
+    "FingerBend_Middle1.L",
+    "FingerBend_Middle1.R",
+    "FingerBend_Middle2.L",
+    "FingerBend_Middle2.R",
+    "FingerBend_Middle3.L",
+    "FingerBend_Middle3.R",
+    "FingerBend_Ring1.L",
+    "FingerBend_Ring1.R",
+    "FingerBend_Ring2.L",
+    "FingerBend_Ring2.R",
+    "FingerBend_Ring3.L",
+    "FingerBend_Ring3.R",
+    "FingerBend_Pinky1.L",
+    "FingerBend_Pinky1.R",
+    "FingerBend_Pinky2.L",
+    "FingerBend_Pinky2.R",
+    "FingerBend_Pinky3.L",
+    "FingerBend_Pinky3.R"
+  ],
+  "dimensions": [
+    1.7873995304107666,
+    0.19956770539283752,
+    0.49327242374420166
+  ],
+  "deform_bones": [
+    {
+      "name": "DEF-Finger_Thumb1.L",
+      "parent": "STR-Finger_Thumb1.L",
+      "length": 0.05349801480770111,
+      "bbone_segments": 13
+    },
+    {
+      "name": "DEF-Finger_Thumb2.L",
+      "parent": "DEF-Finger_Thumb1.L",
+      "length": 0.03197137638926506,
+      "bbone_segments": 8
+    },
+    {
+      "name": "DEF-Finger_Thumb3.L",
+      "parent": "DEF-Finger_Thumb2.L",
+      "length": 0.04082867130637169,
+      "bbone_segments": 10
+    },
+    {
+      "name": "DEF-Finger_Index_Carpal.L",
+      "parent": "STR-Finger_Index_Carpal.L",
+      "length": 0.05850663781166077,
+      "bbone_segments": 10
+    },
+    {
+      "name": "DEF-Finger_Index1.L",
+      "parent": "STR-Finger_Index1.L",
+      "length": 0.046516939997673035,
+      "bbone_segments": 13
+    },
+    {
+      "name": "DEF-Finger_Index2.L",
+      "parent": "DEF-Finger_Index1.L",
+      "length": 0.03155478462576866,
+      "bbone_segments": 9
+    },
+    {
+      "name": "DEF-Finger_Index3.L",
+      "parent": "DEF-Finger_Index2.L",
+      "length": 0.033163171261548996,
+      "bbone_segments": 9
+    },
+    {
+      "name": "DEF-Finger_Middle_Carpal.L",
+      "parent": "STR-Finger_Middle_Carpal.L",
+      "length": 0.05792141705751419,
+      "bbone_segments": 10
+    },
+    {
+      "name": "DEF-Finger_Middle1.L",
+      "parent": "STR-Finger_Middle1.L",
+      "length": 0.05396370589733124,
+      "bbone_segments": 13
+    },
+    {
+      "name": "DEF-Finger_Middle2.L",
+      "parent": "DEF-Finger_Middle1.L",
+      "length": 0.03485840559005737,
+      "bbone_segments": 9
+    },
+    {
+      "name": "DEF-Finger_Middle3.L",
+      "parent": "DEF-Finger_Middle2.L",
+      "length": 0.03353727236390114,
+      "bbone_segments": 8
+    },
+    {
+      "name": "DEF-Finger_Ring_Carpal.L",
+      "parent": "STR-Finger_Ring_Carpal.L",
+      "length": 0.056937046349048615,
+      "bbone_segments": 10
+    },
+    {
+      "name": "DEF-Finger_Ring1.L",
+      "parent": "STR-Finger_Ring1.L",
+      "length": 0.05154198780655861,
+      "bbone_segments": 13
+    },
+    {
+      "name": "DEF-Finger_Ring2.L",
+      "parent": "DEF-Finger_Ring1.L",
+      "length": 0.03327476978302002,
+      "bbone_segments": 9
+    },
+    {
+      "name": "DEF-Finger_Ring3.L",
+      "parent": "DEF-Finger_Ring2.L",
+      "length": 0.031148415058851242,
+      "bbone_segments": 8
+    },
+    {
+      "name": "DEF-Finger_Pinky_Carpal.L",
+      "parent": "STR-Finger_Pinky_Carpal.L",
+      "length": 0.05432881787419319,
+      "bbone_segments": 10
+    },
+    {
+      "name": "DEF-Finger_Pinky1.L",
+      "parent": "STR-Finger_Pinky1.L",
+      "length": 0.04475051909685135,
+      "bbone_segments": 14
+    },
+    {
+      "name": "DEF-Finger_Pinky2.L",
+      "parent": "DEF-Finger_Pinky1.L",
+      "length": 0.021221021190285683,
+      "bbone_segments": 7
+    },
+    {
+      "name": "DEF-Finger_Pinky3.L",
+      "parent": "DEF-Finger_Pinky2.L",
+      "length": 0.026999875903129578,
+      "bbone_segments": 9
+    },
+    {
+      "name": "DEF-Wrist.L",
+      "parent": "DEF-Forearm_2.L",
+      "length": 0.06459884345531464,
+      "bbone_segments": 7
+    },
+    {
+      "name": "DEF-Finger_Thumb1.R",
+      "parent": "STR-Finger_Thumb1.R",
+      "length": 0.053498029708862305,
+      "bbone_segments": 13
+    },
+    {
+      "name": "DEF-Finger_Thumb2.R",
+      "parent": "DEF-Finger_Thumb1.R",
+      "length": 0.03197137638926506,
+      "bbone_segments": 8
+    },
+    {
+      "name": "DEF-Finger_Thumb3.R",
+      "parent": "DEF-Finger_Thumb2.R",
+      "length": 0.040828678756952286,
+      "bbone_segments": 10
+    },
+    {
+      "name": "DEF-Finger_Index_Carpal.R",
+      "parent": "STR-Finger_Index_Carpal.R",
+      "length": 0.058506645262241364,
+      "bbone_segments": 10
+    },
+    {
+      "name": "DEF-Finger_Index1.R",
+      "parent": "STR-Finger_Index1.R",
+      "length": 0.04651694744825363,
+      "bbone_segments": 13
+    },
+    {
+      "name": "DEF-Finger_Index2.R",
+      "parent": "DEF-Finger_Index1.R",
+      "length": 0.03155478835105896,
+      "bbone_segments": 9
+    },
+    {
+      "name": "DEF-Finger_Index3.R",
+      "parent": "DEF-Finger_Index2.R",
+      "length": 0.03316317871212959,
+      "bbone_segments": 9
+    },
+    {
+      "name": "DEF-Finger_Middle_Carpal.R",
+      "parent": "STR-Finger_Middle_Carpal.R",
+      "length": 0.057921431958675385,
+      "bbone_segments": 10
+    },
+    {
+      "name": "DEF-Finger_Middle1.R",
+      "parent": "STR-Finger_Middle1.R",
+      "length": 0.05396370589733124,
+      "bbone_segments": 13
+    },
+    {
+      "name": "DEF-Finger_Middle2.R",
+      "parent": "DEF-Finger_Middle1.R",
+      "length": 0.03485840559005737,
+      "bbone_segments": 9
+    },
+    {
+      "name": "DEF-Finger_Middle3.R",
+      "parent": "DEF-Finger_Middle2.R",
+      "length": 0.03353727608919144,
+      "bbone_segments": 8
+    },
+    {
+      "name": "DEF-Finger_Ring_Carpal.R",
+      "parent": "STR-Finger_Ring_Carpal.R",
+      "length": 0.05693703889846802,
+      "bbone_segments": 10
+    },
+    {
+      "name": "DEF-Finger_Ring1.R",
+      "parent": "STR-Finger_Ring1.R",
+      "length": 0.051541976630687714,
+      "bbone_segments": 13
+    },
+    {
+      "name": "DEF-Finger_Ring2.R",
+      "parent": "DEF-Finger_Ring1.R",
+      "length": 0.03327476605772972,
+      "bbone_segments": 9
+    },
+    {
+      "name": "DEF-Finger_Ring3.R",
+      "parent": "DEF-Finger_Ring2.R",
+      "length": 0.031148413196206093,
+      "bbone_segments": 8
+    },
+    {
+      "name": "DEF-Finger_Pinky_Carpal.R",
+      "parent": "STR-Finger_Pinky_Carpal.R",
+      "length": 0.054328832775354385,
+      "bbone_segments": 10
+    },
+    {
+      "name": "DEF-Finger_Pinky1.R",
+      "parent": "STR-Finger_Pinky1.R",
+      "length": 0.044750526547431946,
+      "bbone_segments": 14
+    },
+    {
+      "name": "DEF-Finger_Pinky2.R",
+      "parent": "DEF-Finger_Pinky1.R",
+      "length": 0.02122102491557598,
+      "bbone_segments": 7
+    },
+    {
+      "name": "DEF-Finger_Pinky3.R",
+      "parent": "DEF-Finger_Pinky2.R",
+      "length": 0.026999881491065025,
+      "bbone_segments": 9
+    },
+    {
+      "name": "DEF-Wrist.R",
+      "parent": "DEF-Forearm_2.R",
+      "length": 0.06459883600473404,
+      "bbone_segments": 7
+    }
+  ],
+  "texture_missing": [],
+  "qa_hands": {
+    "L": {
+      "components": [
+        1313
+      ],
+      "boundary_edges": 24,
+      "nonmanifold_over_2": 0,
+      "degenerate_faces": 0,
+      "bounds_min": [
+        0.6671871542930603,
+        -0.09576357901096344,
+        1.2697947025299072
+      ],
+      "bounds_max": [
+        0.8936992883682251,
+        0.05394574627280235,
+        1.3527146577835083
+      ],
+      "dimensions": [
+        0.2265121340751648,
+        0.1497093252837658,
+        0.08291995525360107
+      ]
+    },
+    "R": {
+      "components": [
+        1313
+      ],
+      "boundary_edges": 24,
+      "nonmanifold_over_2": 0,
+      "degenerate_faces": 0,
+      "bounds_min": [
+        -0.8936992883682251,
+        -0.09576357901096344,
+        1.2697947025299072
+      ],
+      "bounds_max": [
+        -0.6671871542930603,
+        0.05394574627280235,
+        1.3527146577835083
+      ],
+      "dimensions": [
+        0.2265121340751648,
+        0.1497093252837658,
+        0.08291995525360107
+      ]
+    }
+  },
+  "judge_sha256": "3788691c335259c0e627b3e6469c59c0d688c08641364665851c96715176caf5",
+  "judge_armatures": [
+    {
+      "name": "SmartRigArmature",
+      "bones": 66,
+      "all_bone_names": [
+        "Hips",
+        "Spine",
+        "Chest",
+        "UpperChest",
+        "Neck",
+        "Head",
+        "HeadEnd",
+        "headfront",
+        "LeftShoulder",
+        "LeftUpperArm",
+        "LeftLowerArm",
+        "LeftHand",
+        "LeftThumbProximal",
+        "LeftThumbIntermediate",
+        "LeftThumbDistal",
+        "LeftThumbDistalEnd",
+        "LeftLittleProximal",
+        "LeftLittleIntermediate",
+        "LeftLittleDistal",
+        "LeftLittleDistalEnd",
+        "LeftRingProximal",
+        "LeftRingIntermediate",
+        "LeftRingDistal",
+        "LeftRingDistalEnd",
+        "LeftIndexProximal",
+        "LeftIndexIntermediate",
+        "LeftIndexDistal",
+        "LeftIndexDistalEnd",
+        "LeftMiddleProximal",
+        "LeftMiddleIntermediate",
+        "LeftMiddleDistal",
+        "LeftMiddleDistalEnd",
+        "RightShoulder",
+        "RightUpperArm",
+        "RightLowerArm",
+        "RightHand",
+        "RightThumbProximal",
+        "RightThumbIntermediate",
+        "RightThumbDistal",
+        "RightThumbDistalEnd",
+        "RightLittleProximal",
+        "RightLittleIntermediate",
+        "RightLittleDistal",
+        "RightLittleDistalEnd",
+        "RightRingProximal",
+        "RightRingIntermediate",
+        "RightRingDistal",
+        "RightRingDistalEnd",
+        "RightIndexProximal",
+        "RightIndexIntermediate",
+        "RightIndexDistal",
+        "RightIndexDistalEnd",
+        "RightMiddleProximal",
+        "RightMiddleIntermediate",
+        "RightMiddleDistal",
+        "RightMiddleDistalEnd",
+        "LeftUpperLeg",
+        "LeftLowerLeg",
+        "LeftFoot",
+        "LeftToes",
+        "LeftToesEnd",
+        "RightUpperLeg",
+        "RightLowerLeg",
+        "RightFoot",
+        "RightToes",
+        "RightToesEnd"
+      ],
+      "fingers": [
+        {
+          "name": "LeftHand",
+          "parent": "LeftLowerArm",
+          "length_world": 0.1296274620128801
+        },
+        {
+          "name": "LeftThumbProximal",
+          "parent": "LeftHand",
+          "length_world": 0.024874235106749954
+        },
+        {
+          "name": "LeftThumbIntermediate",
+          "parent": "LeftThumbProximal",
+          "length_world": 0.024530114896648192
+        },
+        {
+          "name": "LeftThumbDistal",
+          "parent": "LeftThumbIntermediate",
+          "length_world": 0.024778818439532842
+        },
+        {
+          "name": "LeftThumbDistalEnd",
+          "parent": "LeftThumbDistal",
+          "length_world": 0.024778709573679614
+        },
+        {
+          "name": "LeftLittleProximal",
+          "parent": "LeftHand",
+          "length_world": 0.01793023638325672
+        },
+        {
+          "name": "LeftLittleIntermediate",
+          "parent": "LeftLittleProximal",
+          "length_world": 0.017612480461414354
+        },
+        {
+          "name": "LeftLittleDistal",
+          "parent": "LeftLittleIntermediate",
+          "length_world": 0.01759286209852397
+        },
+        {
+          "name": "LeftLittleDistalEnd",
+          "parent": "LeftLittleDistal",
+          "length_world": 0.01759281013669951
+        },
+        {
+          "name": "LeftRingProximal",
+          "parent": "LeftHand",
+          "length_world": 0.023800518665469044
+        },
+        {
+          "name": "LeftRingIntermediate",
+          "parent": "LeftRingProximal",
+          "length_world": 0.02370548653057159
+        },
+        {
+          "name": "LeftRingDistal",
+          "parent": "LeftRingIntermediate",
+          "length_world": 0.02380054996208414
+        },
+        {
+          "name": "LeftRingDistalEnd",
+          "parent": "LeftRingDistal",
+          "length_world": 0.023800539147756126
+        },
+        {
+          "name": "LeftIndexProximal",
+          "parent": "LeftHand",
+          "length_world": 0.027475997741231065
+        },
+        {
+          "name": "LeftIndexIntermediate",
+          "parent": "LeftIndexProximal",
+          "length_world": 0.027359837415710533
+        },
+        {
+          "name": "LeftIndexDistal",
+          "parent": "LeftIndexIntermediate",
+          "length_world": 0.027280723191443482
+        },
+        {
+          "name": "LeftIndexDistalEnd",
+          "parent": "LeftIndexDistal",
+          "length_world": 0.027280657239418027
+        },
+        {
+          "name": "LeftMiddleProximal",
+          "parent": "LeftHand",
+          "length_world": 0.029545536211371744
+        },
+        {
+          "name": "LeftMiddleIntermediate",
+          "parent": "LeftMiddleProximal",
+          "length_world": 0.029444008398363246
+        },
+        {
+          "name": "LeftMiddleDistal",
+          "parent": "LeftMiddleIntermediate",
+          "length_world": 0.029247910139112713
+        },
+        {
+          "name": "LeftMiddleDistalEnd",
+          "parent": "LeftMiddleDistal",
+          "length_world": 0.02924791604736308
+        },
+        {
+          "name": "RightHand",
+          "parent": "RightLowerArm",
+          "length_world": 0.11942538263306772
+        },
+        {
+          "name": "RightThumbProximal",
+          "parent": "RightHand",
+          "length_world": 0.024874121466431847
+        },
+        {
+          "name": "RightThumbIntermediate",
+          "parent": "RightThumbProximal",
+          "length_world": 0.02453042203776732
+        },
+        {
+          "name": "RightThumbDistal",
+          "parent": "RightThumbIntermediate",
+          "length_world": 0.02477857178391323
+        },
+        {
+          "name": "RightThumbDistalEnd",
+          "parent": "RightThumbDistal",
+          "length_world": 0.024778543190788992
+        },
+        {
+          "name": "RightLittleProximal",
+          "parent": "RightHand",
+          "length_world": 0.01793021147771732
+        },
+        {
+          "name": "RightLittleIntermediate",
+          "parent": "RightLittleProximal",
+          "length_world": 0.0176127716138235
+        },
+        {
+          "name": "RightLittleDistal",
+          "parent": "RightLittleIntermediate",
+          "length_world": 0.017592667323283576
+        },
+        {
+          "name": "RightLittleDistalEnd",
+          "parent": "RightLittleDistal",
+          "length_world": 0.017592588051644167
+        },
+        {
+          "name": "RightRingProximal",
+          "parent": "RightHand",
+          "length_world": 0.02429362212516357
+        },
+        {
+          "name": "RightRingIntermediate",
+          "parent": "RightRingProximal",
+          "length_world": 0.02419421857440735
+        },
+        {
+          "name": "RightRingDistal",
+          "parent": "RightRingIntermediate",
+          "length_world": 0.024293750011639855
+        },
+        {
+          "name": "RightRingDistalEnd",
+          "parent": "RightRingDistal",
+          "length_world": 0.02429376333934899
+        },
+        {
+          "name": "RightIndexProximal",
+          "parent": "RightHand",
+          "length_world": 0.025256003280792867
+        },
+        {
+          "name": "RightIndexIntermediate",
+          "parent": "RightIndexProximal",
+          "length_world": 0.025135251924554444
+        },
+        {
+          "name": "RightIndexDistal",
+          "parent": "RightIndexIntermediate",
+          "length_world": 0.025083690826898906
+        },
+        {
+          "name": "RightIndexDistalEnd",
+          "parent": "RightIndexDistal",
+          "length_world": 0.025083672557257627
+        },
+        {
+          "name": "RightMiddleProximal",
+          "parent": "RightHand",
+          "length_world": 0.02926124645221944
+        },
+        {
+          "name": "RightMiddleIntermediate",
+          "parent": "RightMiddleProximal",
+          "length_world": 0.029160317793322992
+        },
+        {
+          "name": "RightMiddleDistal",
+          "parent": "RightMiddleIntermediate",
+          "length_world": 0.029150612566593875
+        },
+        {
+          "name": "RightMiddleDistalEnd",
+          "parent": "RightMiddleDistal",
+          "length_world": 0.029150598713857504
+        }
+      ]
+    }
+  ]
+}

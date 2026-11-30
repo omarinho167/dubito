@@ -1,0 +1,7 @@
+{
+  "engine": "BLENDER_EEVEE",
+  "samples": 128,
+  "renderer": "NVIDIA GeForce RTX 3070",
+  "vendor": "NVIDIA Corporation",
+  "version": "NVIDIA 617.14"
+}

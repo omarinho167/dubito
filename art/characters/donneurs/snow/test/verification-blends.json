@@ -1,0 +1,33 @@
+{
+  "snow-intact-travail.blend": {
+    "geometry_weights_bind_and_shape_keys_sha256": "7827ada6ffde211b28cc0ce960182cab69342c984a441f213e4d23c0a8ea5d2e",
+    "bytes_before_save": 8423278,
+    "missing_textures": []
+  },
+  "snow-pose-index.blend": {
+    "geometry_weights_bind_and_shape_keys_sha256": "7827ada6ffde211b28cc0ce960182cab69342c984a441f213e4d23c0a8ea5d2e",
+    "bytes_before_save": 8403657,
+    "missing_textures": []
+  },
+  "snow-pose-pince.blend": {
+    "geometry_weights_bind_and_shape_keys_sha256": "7827ada6ffde211b28cc0ce960182cab69342c984a441f213e4d23c0a8ea5d2e",
+    "bytes_before_save": 8406215,
+    "missing_textures": []
+  },
+  "snow-pose-plat.blend": {
+    "geometry_weights_bind_and_shape_keys_sha256": "7827ada6ffde211b28cc0ce960182cab69342c984a441f213e4d23c0a8ea5d2e",
+    "bytes_before_save": 8406524,
+    "missing_textures": []
+  },
+  "snow-pose-poing.blend": {
+    "geometry_weights_bind_and_shape_keys_sha256": "7827ada6ffde211b28cc0ce960182cab69342c984a441f213e4d23c0a8ea5d2e",
+    "bytes_before_save": 8406568,
+    "missing_textures": []
+  },
+  "snow-pose-repos.blend": {
+    "geometry_weights_bind_and_shape_keys_sha256": "7827ada6ffde211b28cc0ce960182cab69342c984a441f213e4d23c0a8ea5d2e",
+    "bytes_before_save": 8405994,
+    "missing_textures": []
+  },
+  "source_unchanged": true
+}

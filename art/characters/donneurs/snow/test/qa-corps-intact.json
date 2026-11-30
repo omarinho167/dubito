@@ -1,0 +1,59 @@
+{
+  "ok": true,
+  "pass": false,
+  "errors": [
+    "snow.skin: skin_roughness.1001.png feeds ['Roughness'] but is sRGB (must be Non-Color)",
+    "floating/detached part in GEO-snow-body (252 verts at [0.0, -0.004, 1.672])"
+  ],
+  "warnings": [
+    "GEO-snow-body: 792 verts with no deform weights",
+    "GEO-snow-body: 20 verts with >4 bone influences",
+    "asset lowest point z=-0.0113 (not resting on ground plane z=0)"
+  ],
+  "ground_z": -0.0113,
+  "zfighting": [],
+  "floating": [
+    {
+      "object": "GEO-snow-body",
+      "island_verts": 252,
+      "center": [
+        0.0,
+        -0.004,
+        1.672
+      ]
+    }
+  ],
+  "back_to_back": [],
+  "enclosed": [],
+  "objects": {
+    "GEO-snow-body": {
+      "verts": 5828,
+      "faces": 5771,
+      "tris": 11542,
+      "ngons": 2,
+      "boundary_edges": 110,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 2,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 1,
+      "unweighted_verts": 792,
+      "verts_over_4_influences": 20,
+      "uv_maps": 2,
+      "uv_oob_pct": 95.69,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.0,
+      "uv_coverage_pct": 4.5
+    }
+  }
+}
