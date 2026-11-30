@@ -1,0 +1,9 @@
+00:01.641  blend            | Read blend: "C:\Users\sleep\Desktop\Dubito\art\props\banc-public\banc-public.blend"
+C:\Users\sleep\Desktop\Dubito\art\props\scripts\retexture_wood.py:43: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes = True
+00:02.484  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Info: Baking map saved to internal image, save it externally or pack it
+baked C:\Users\sleep\Desktop\Dubito\art\props\banc-public\textures\T_BancPublic_BC.png result {'ok': True, 'device': 'OPTIX', 'extrusion': 0.05454, 'res': 2048, 'maps': {'emit': '//..\\..\\..\\..\\..\\AppData\\Local\\Temp\\tmp8ujfz8e9\\T_BancPublic_E.png'}}
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

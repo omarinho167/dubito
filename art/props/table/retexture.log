@@ -1,0 +1,9 @@
+00:01.656  blend            | Read blend: "C:\Users\sleep\Desktop\Dubito\art\props\table\table.blend"
+C:\Users\sleep\Desktop\Dubito\art\props\scripts\retexture_wood.py:43: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes = True
+00:02.500  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Info: Baking map saved to internal image, save it externally or pack it
+baked C:\Users\sleep\Desktop\Dubito\art\props\table\textures\T_Table_BC.png result {'ok': True, 'device': 'OPTIX', 'extrusion': 0.04768, 'res': 2048, 'maps': {'emit': '//..\\..\\..\\..\\..\\AppData\\Local\\Temp\\tmpcevhd62_\\T_Table_E.png'}}
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

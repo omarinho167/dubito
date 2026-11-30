@@ -111,6 +111,13 @@ elif mode=='finish':
     high.hide_render=False;high.hide_set(False)
     result=bake(low,name,high,extrusion={'table':.012,'rideaux':.026,'banc-public':.018}[kind]);write('bake.json',result)
     high.hide_render=True;high.hide_set(True);finish([low])
+elif mode=='render':
+    # Re-render review views only (after a texture-only change such as retexture_wood.py).
+    bpy.ops.wm.open_mainfile(filepath=str(folder/(kind+'.blend')))
+    low=bpy.data.objects['SM_'+name];bpy.data.images.foreach(lambda i:None) if False else None
+    for im in bpy.data.images:
+        if im.source=='FILE':im.reload()
+    render([low])
 elif mode=='verify':
     code=Path(__file__).with_name('verify_fbx.py').read_text(encoding='utf8')
     code=code.replace("['chaise','banc-juge','marteau','horloge','lampe']","[kind]").replace("{'banc-juge':'BancJuge'}","{'banc-public':'BancPublic'}")

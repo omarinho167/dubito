@@ -31,3 +31,7 @@ Meshy 7 multi-vues PBR (90 crédits : `01a22d11-0f71-77a3-be16-44370435e93a`, `0
 | [Banc du public](banc-public/review/comparison.png) | 4 982 | 2,40 × 0,82 × 1,00 ; assise 0,45, face +Z Unity | Taches triangulaires de cuisson sur le bois (vu de loin). Petits îlots isolés supprimés au `prepare`. |
 
 Import Unity 6000.3.29f1 : URP/Lit, dimensions conformes, zéro erreur console.
+
+### Retouche D-116 (texture Nano Banana Pro)
+
+Texture de noyer verni tuilable générée avec Flow (Nano Banana Pro, 1 variante), raccords fondus par script : `textures/T_Noyer_BC.png`. `scripts/retexture_wood.py` la recuit (OptiX, script du skill `bake_maps`) : plateau de la table seulement (le pied garde son bois Meshy), banc du public entier en projection boîte avec occlusion ; normal map du banc aplanie (elle portait les taches triangulaires). Sauvegardes `*.before-D116.png`. Rendus refaits avec `decor_props.py -- <objet> render`. Restent sur le banc quelques ondulations de la forme simplifiée, en haut du dossier.
