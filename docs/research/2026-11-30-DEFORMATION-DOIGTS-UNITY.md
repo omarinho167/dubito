@@ -30,3 +30,7 @@ Question : les mains de Snow (Blender Studio) doivent leur qualité à des outil
 - [Méthodes de déformation supplémentaires en jeu : helper joints, blend shapes (Sol Brennan)](https://sol-g-brennan.medium.com/rigging-tips-methods-for-extra-character-deformation-in-game-dev-e4c0e89e7b00)
 - [Topologie des mains et jointures (Tripo, 2026)](https://www.tripo3d.ai/blog/explore/smart-mesh-topology-for-hands-fingers-low-poly)
 - [Optimiser la topologie d'un personnage de jeu (DiVA, mémoire)](https://www.diva-portal.org/smash/get/diva2:1218697/FULLTEXT01.pdf)
+
+## Résultat du test (2026-11-30)
+
+Main droite de Snow en poing et index pointé, trois versions (`art/characters/donneurs/snow/test/planche-unity-proxy.png`, script `unity_proxy_test.py`) : Blender complet ; « Unity sans aide » (os rigides, skinning linéaire, sans correctives ni lissage, subdivision avant le squelette) ; « Unity + correctives pilotées ». Les trois sont visuellement très proches : 0,3 à 1,2 % de pixels différents de plus de 10 niveaux, uniquement des nuances d'ombre aux jointures ; les correctives pilotées réduisent l'écart de 30 à 50 %. **La qualité des mains de Snow tient avec le skinning d'Unity** ; les correctives pilotées sont un plus, pas une condition.
