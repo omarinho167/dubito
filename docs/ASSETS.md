@@ -52,8 +52,8 @@ Un seul personnage, le juge (D-83, D-89), sur toutes les places, varié par text
 
 | Élément | Exigence |
 |---|---|
-| Silhouette | Celle du juge actuel : maigre, voûté, perruque à rouleaux, lunettes, veste noire, ceinture rouge. |
-| Mains | **Grandes et simples**, sans détail fin : main ouverte ≈ 2 × la hauteur d'une carte. 5 doigts épais et bien séparés, comme sur la vue cible (D-93). Mêmes mains pour les adversaires et pour **tes mains à l'écran** (D-88). |
+| Silhouette | Celle du juge actuel : maigre, voûté, perruque à rouleaux, lunettes rondes à monture moyenne (D-118), veste noire, ceinture rouge. |
+| Mains | **Taille réelle** (D-118) et simples, sans détail fin : main de la longueur du visage (menton → racine des cheveux), main ouverte ≈ 2 × la hauteur d'une carte ; jamais géantes. 5 doigts bien séparés. Mêmes mains pour les adversaires et pour **tes mains à l'écran** (D-88). |
 | Os | Squelette Humanoid + 3 os par doigt. Poses de main préparées : tenir le paquet, main à plat, pointer, poing, tapoter. |
 | Cartes des adversaires | **Paquet serré tenu dans une main** (D-92), attaché à l'os de la main, épaisseur selon le nombre ; l'autre main libre. Nombre exact affiché en 3D au-dessus du joueur (RULES §9). |
 | Tes cartes | Tenues par tes mains visibles, effet loupe à la souris (UX, D-91). |
