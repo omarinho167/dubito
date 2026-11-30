@@ -39,7 +39,7 @@ python tools/meshy/meshy_api.py multi art/<x>/meshy/task-multi.json <face.png> <
 python tools/meshy/meshy_api.py download multi <task_id> art/<x>/meshy/
 ```
 
-Réglages du script : `ai_model meshy-7.1` (`latest` = 7.1 ; `meshy-7` retiré le 31/12/2026), `geometry_resolution 2k` (Ultra, +5 ; `4k` refusé en multi-vues), `texture_model meshy-7`, `enable_pbr`, `texture_resolution 4k`, `pose_mode a-pose`, `should_remesh` à 200 000 triangles (limite du rig : 380 000) avec `save_pre_remeshed_model` (version complète gardée pour la cuisson). Coût : 30 + 5 = **35 crédits**. Un objet sans rig peut aussi passer par le connecteur (`multi_image_to_3d`, `ai_model: latest`).
+Réglages du script : `ai_model meshy-7.1` (`latest` = 7.1 ; `meshy-7` retiré le 31/12/2026), `geometry_resolution 2k` (Ultra, +5 ; `4k` refusé en multi-vues), `texture_model meshy-7`, `enable_pbr`, `texture_resolution 4k`, `pose_mode a-pose`, `should_remesh` à 200 000 triangles (limite du rig : 380 000) avec `save_pre_remeshed_model` (version complète gardée pour la cuisson). Coût : 30 + 5 = **35 crédits**. À `texture_resolution 4k`, seules la couleur et la normal map sont en 4096 ; métal et rugosité restent en 2048. Un objet sans rig peut aussi passer par le connecteur (`multi_image_to_3d`, `ai_model: latest`).
 
 **Télécharger tout de suite** (Meshy garde 3 jours) dans `art/<x>/meshy/`. Première image envoyée = la face.
 
@@ -51,6 +51,8 @@ python tools/meshy/meshy_api.py rig art/<x>/meshy/task-rig.json <task_id_multi> 
 ```
 
 `check` (1 crédit) dit si le modèle est riggable (bras écartés, debout, de face). `rig` (5 crédits) : `include_fingers: true`, squelette `unity_humanoid` (Avatar Humanoid direct), marche et course en bonus. Ensuite `dubito-character-import`.
+
+**Les poids des doigts de Meshy ne suffisent pas pour des gros plans** (juge v3 : plis, arêtes étirées jusqu'à 4,3 fois en poing). Toujours tester poing et index pointé avec les axes locaux des phalanges et mesurer l'étirement des arêtes (`art/characters/juge-v3/check_deformation.py`, cible ≤ 1,5 fois) ; sinon refaire les poids des mains (D-123, recherche `docs/research/2026-11-30-POIDS-DOIGTS.md`).
 
 ## 4. Finition Blender
 
