@@ -1,0 +1,1471 @@
+{
+  "geometry_sha256": "2cfc8bee062f553f1913970b03b1362075033d704aa74b344ec339053f663c7c",
+  "sides": {
+    "Left": {
+      "hand_vertices": 8675,
+      "modified_region_vertices": 9475,
+      "pairs": {
+        "proximal_half:Thumb-Index": {
+          "minimum_gap_mm": 27.821412310004234,
+          "shaft_vertices_a": 562,
+          "shaft_vertices_b": 533,
+          "vertices_within_0_5mm": 0,
+          "vertices_within_1mm": 0,
+          "coincident_vertices_between_shafts": 0,
+          "edges_between_shafts": 0,
+          "closest_vertex_pairs": [
+            [
+              122073,
+              122146,
+              27.821412310004234
+            ],
+            [
+              122072,
+              122146,
+              27.944549918174744
+            ],
+            [
+              122074,
+              122146,
+              27.979949489235878
+            ]
+          ]
+        },
+        "proximal_half:Thumb-Middle": {
+          "minimum_gap_mm": 48.2984185218811,
+          "shaft_vertices_a": 562,
+          "shaft_vertices_b": 507,
+          "vertices_within_0_5mm": 0,
+          "vertices_within_1mm": 0,
+          "coincident_vertices_between_shafts": 0,
+          "edges_between_shafts": 0,
+          "closest_vertex_pairs": [
+            [
+              122079,
+              122496,
+              48.2984185218811
+            ],
+            [
+              122072,
+              122496,
+              48.926208168268204
+            ],
+            [
+              122069,
+              122496,
+              49.381572753190994
+            ]
+          ]
+        },
+        "proximal_half:Thumb-Ring": {
+          "minimum_gap_mm": 68.29768419265747,
+          "shaft_vertices_a": 562,
+          "shaft_vertices_b": 564,
+          "vertices_within_0_5mm": 0,
+          "vertices_within_1mm": 0,
+          "coincident_vertices_between_shafts": 0,
+          "edges_between_shafts": 0,
+          "closest_vertex_pairs": [
+            [
+              117471,
+              123121,
+              68.29768419265747
+            ],
+            [
+              122079,
+              123121,
+              69.31429356336594
+            ],
+            [
+              122067,
+              123121,
+              70.02754509449005
+            ]
+          ]
+        },
+        "proximal_half:Thumb-Little": {
+          "minimum_gap_mm": 86.68462932109833,
+          "shaft_vertices_a": 562,
+          "shaft_vertices_b": 355,
+          "vertices_within_0_5mm": 0,
+          "vertices_within_1mm": 0,
+          "coincident_vertices_between_shafts": 0,
+          "edges_between_shafts": 0,
+          "closest_vertex_pairs": [
+            [
+              117471,
+              123763,
+              86.68462932109833
+            ],
+            [
+              117351,
+              123763,
+              92.11961179971695
+            ],
+            [
+              122067,
+              123763,
+              94.08006817102432
+            ]
+          ]
+        },
+        "proximal_half:Index-Middle": {
+          "minimum_gap_mm": 0.8229802479036152,
+          "shaft_vertices_a": 533,
+          "shaft_vertices_b": 507,
+          "vertices_within_0_5mm": 0,
+          "vertices_within_1mm": 1,
+          "coincident_vertices_between_shafts": 0,
+          "edges_between_shafts": 31,
+          "closest_vertex_pairs": [
+            [
+              122517,
+              122590,
+              0.8229802479036152
+            ],
+            [
+              122620,
+              122640,
+              1.4733478892594576
+            ],
+            [
+              122619,
+              122640,
+              1.4733478892594576
+            ]
+          ]
+        },
+        "proximal_half:Index-Ring": {
+          "minimum_gap_mm": 32.72072225809097,
+          "shaft_vertices_a": 533,
+          "shaft_vertices_b": 564,
+          "vertices_within_0_5mm": 0,
+          "vertices_within_1mm": 0,
+          "coincident_vertices_between_shafts": 0,
+          "edges_between_shafts": 0,
+          "closest_vertex_pairs": [
+            [
+              122487,
+              123121,
+              32.72072225809097
+            ],
+            [
+              122517,
+              123401,
+              32.73740038275719
+            ],
+            [
+              122655,
+              123401,
+              33.282749354839325
+            ]
+          ]
+        },
+        "proximal_half:Index-Little": {
+          "minimum_gap_mm": 62.92892247438431,
+          "shaft_vertices_a": 533,
+          "shaft_vertices_b": 355,
+          "vertices_within_0_5mm": 0,
+          "vertices_within_1mm": 0,
+          "coincident_vertices_between_shafts": 0,
+          "edges_between_shafts": 0,
+          "closest_vertex_pairs": [
+            [
+              122487,
+              123827,
+              62.92892247438431
+            ],
+            [
+              122517,
+              123827,
+              63.46172094345093
+            ],
+            [
+              122497,
+              123827,
+              64.3903836607933
+            ]
+          ]
+        },
+        "proximal_half:Middle-Ring": {
+          "minimum_gap_mm": 7.46116042137146,
+          "shaft_vertices_a": 507,
+          "shaft_vertices_b": 564,
+          "vertices_within_0_5mm": 0,
+          "vertices_within_1mm": 0,
+          "coincident_vertices_between_shafts": 0,
+          "edges_between_shafts": 0,
+          "closest_vertex_pairs": [
+            [
+              123233,
+              123401,
+              7.46116042137146
+            ],
+            [
+              123221,
+              123401,
+              7.592419628053904
+            ],
+            [
+              123181,
+              124688,
+              8.665142580866814
+            ]
+          ]
+        },
+        "proximal_half:Middle-Little": {
+          "minimum_gap_mm": 39.15993869304657,
+          "shaft_vertices_a": 507,
+          "shaft_vertices_b": 355,
+          "vertices_within_0_5mm": 0,
+          "vertices_within_1mm": 0,
+          "coincident_vertices_between_shafts": 0,
+          "edges_between_shafts": 0,
+          "closest_vertex_pairs": [
+            [
+              123221,
+              123934,
+              39.15993869304657
+            ],
+            [
+              123233,
+              123934,
+              39.527613669633865
+            ],
+            [
+              123124,
+              123827,
+              39.707668125629425
+            ]
+          ]
+        },
+        "proximal_half:Ring-Little": {
+          "minimum_gap_mm": 8.647634647786617,
+          "shaft_vertices_a": 564,
+          "shaft_vertices_b": 355,
+          "vertices_within_0_5mm": 0,
+          "vertices_within_1mm": 0,
+          "coincident_vertices_between_shafts": 0,
+          "edges_between_shafts": 0,
+          "closest_vertex_pairs": [
+            [
+              123751,
+              123934,
+              8.647634647786617
+            ],
+            [
+              123697,
+              123859,
+              8.983906358480453
+            ],
+            [
+              124751,
+              123859,
+              8.983906358480453
+            ]
+          ]
+        },
+        "distal_shafts:Thumb-Index": {
+          "minimum_gap_mm": 45.01744732260704,
+          "shaft_vertices_a": 521,
+          "shaft_vertices_b": 350,
+          "vertices_within_0_5mm": 0,
+          "vertices_within_1mm": 0,
+          "coincident_vertices_between_shafts": 0,
+          "edges_between_shafts": 0,
+          "closest_vertex_pairs": [
+            [
+              122072,
+              122194,
+              45.01744732260704
+            ],
+            [
+              122073,
+              122182,
+              45.05746439099312
+            ],
+            [
+              122074,
+              122182,
+              45.39588466286659
+            ]
+          ]
+        },
+        "distal_shafts:Thumb-Middle": {
+          "minimum_gap_mm": 63.795238733291626,
+          "shaft_vertices_a": 521,
+          "shaft_vertices_b": 365,
+          "vertices_within_0_5mm": 0,
+          "vertices_within_1mm": 0,
+          "coincident_vertices_between_shafts": 0,
+          "edges_between_shafts": 0,
+          "closest_vertex_pairs": [
+            [
+              122072,
+              123023,
+              63.795238733291626
+            ],
+            [
+              122079,
+              123023,
+              63.908323645591736
+            ],
+            [
+              122073,
+              123023,
+              64.12635743618011
+            ]
+          ]
+        },
+        "distal_shafts:Thumb-Ring": {
+          "minimum_gap_mm": 81.27464354038239,
+          "shaft_vertices_a": 521,
+          "shaft_vertices_b": 393,
+          "vertices_within_0_5mm": 0,
+          "vertices_within_1mm": 0,
+          "coincident_vertices_between_shafts": 0,
+          "edges_between_shafts": 0,
+          "closest_vertex_pairs": [
+            [
+              122079,
+              123502,
+              81.27464354038239
+            ],
+            [
+              122069,
+              123502,
+              82.4638307094574
+            ],
+            [
+              122072,
+              123502,
+              82.74298906326294
+            ]
+          ]
+        },
+        "distal_shafts:Thumb-Little": {
+          "minimum_gap_mm": 103.2722070813179,
+          "shaft_vertices_a": 521,
+          "shaft_vertices_b": 296,
+          "vertices_within_0_5mm": 0,
+          "vertices_within_1mm": 0,
+          "coincident_vertices_between_shafts": 0,
+          "edges_between_shafts": 0,
+          "closest_vertex_pairs": [
+            [
+              122067,
+              124087,
+              103.2722070813179
+            ],
+            [
+              122079,
+              124087,
+              103.38038206100464
+            ],
+            [
+              122069,
+              124087,
+              104.5779436826706
+            ]
+          ]
+        },
+        "distal_shafts:Index-Middle": {
+          "minimum_gap_mm": 12.410367839038372,
+          "shaft_vertices_a": 350,
+          "shaft_vertices_b": 365,
+          "vertices_within_0_5mm": 0,
+          "vertices_within_1mm": 0,
+          "coincident_vertices_between_shafts": 0,
+          "edges_between_shafts": 0,
+          "closest_vertex_pairs": [
+            [
+              122898,
+              123039,
+              12.410367839038372
+            ],
+            [
+              122500,
+              123039,
+              12.410367839038372
+            ],
+            [
+              122586,
+              123048,
+              12.807480990886688
+            ]
+          ]
+        },
+        "distal_shafts:Index-Ring": {
+          "minimum_gap_mm": 47.908466309309006,
+          "shaft_vertices_a": 350,
+          "shaft_vertices_b": 393,
+          "vertices_within_0_5mm": 0,
+          "vertices_within_1mm": 0,
+          "coincident_vertices_between_shafts": 0,
+          "edges_between_shafts": 0,
+          "closest_vertex_pairs": [
+            [
+              122898,
+              123502,
+              47.908466309309006
+            ],
+            [
+              122500,
+              123502,
+              47.908466309309006
+            ],
+            [
+              122604,
+              123579,
+              48.24461415410042
+            ]
+          ]
+        },
+        "distal_shafts:Index-Little": {
+          "minimum_gap_mm": 80.36728948354721,
+          "shaft_vertices_a": 350,
+          "shaft_vertices_b": 296,
+          "vertices_within_0_5mm": 0,
+          "vertices_within_1mm": 0,
+          "coincident_vertices_between_shafts": 0,
+          "edges_between_shafts": 0,
+          "closest_vertex_pairs": [
+            [
+              122898,
+              124087,
+              80.36728948354721
+            ],
+            [
+              122500,
+              124087,
+              80.36728948354721
+            ],
+            [
+              122406,
+              124087,
+              80.63144236803055
+            ]
+          ]
+        },
+        "distal_shafts:Middle-Ring": {
+          "minimum_gap_mm": 14.763033017516136,
+          "shaft_vertices_a": 365,
+          "shaft_vertices_b": 393,
+          "vertices_within_0_5mm": 0,
+          "vertices_within_1mm": 0,
+          "coincident_vertices_between_shafts": 0,
+          "edges_between_shafts": 0,
+          "closest_vertex_pairs": [
+            [
+              124700,
+              123678,
+              14.763033017516136
+            ],
+            [
+              123360,
+              123678,
+              14.763033017516136
+            ],
+            [
+              123615,
+              123927,
+              15.367597341537476
+            ]
+          ]
+        },
+        "distal_shafts:Middle-Little": {
+          "minimum_gap_mm": 52.237313240766525,
+          "shaft_vertices_a": 365,
+          "shaft_vertices_b": 296,
+          "vertices_within_0_5mm": 0,
+          "vertices_within_1mm": 0,
+          "coincident_vertices_between_shafts": 0,
+          "edges_between_shafts": 0,
+          "closest_vertex_pairs": [
+            [
+              123147,
+              124127,
+              52.237313240766525
+            ],
+            [
+              124700,
+              124279,
+              52.722107619047165
+            ],
+            [
+              123360,
+              124279,
+              52.722107619047165
+            ]
+          ]
+        },
+        "distal_shafts:Ring-Little": {
+          "minimum_gap_mm": 16.519561409950256,
+          "shaft_vertices_a": 393,
+          "shaft_vertices_b": 296,
+          "vertices_within_0_5mm": 0,
+          "vertices_within_1mm": 0,
+          "coincident_vertices_between_shafts": 0,
+          "edges_between_shafts": 0,
+          "closest_vertex_pairs": [
+            [
+              123976,
+              124099,
+              16.519561409950256
+            ],
+            [
+              124092,
+              124099,
+              17.680199816823006
+            ],
+            [
+              124093,
+              124187,
+              18.002117052674294
+            ]
+          ]
+        }
+      },
+      "bones": {
+        "Thumb": [
+          {
+            "name": "LeftThumbProximal",
+            "head": [
+              0.47988319396972656,
+              -0.017773667350411415,
+              0.8353514671325684
+            ],
+            "tail": [
+              0.46972835063934326,
+              -0.027928510680794716,
+              0.815041720867157
+            ]
+          },
+          {
+            "name": "LeftThumbIntermediate",
+            "head": [
+              0.46972841024398804,
+              -0.02792847529053688,
+              0.8150416612625122
+            ],
+            "tail": [
+              0.4627932012081146,
+              -0.03486361727118492,
+              0.7925575971603394
+            ]
+          },
+          {
+            "name": "LeftThumbDistal",
+            "head": [
+              0.4627932012081146,
+              -0.034863654524087906,
+              0.7925575971603394
+            ],
+            "tail": [
+              0.45855513215065,
+              -0.039101772010326385,
+              0.7685145735740662
+            ]
+          }
+        ],
+        "Index": [
+          {
+            "name": "LeftIndexProximal",
+            "head": [
+              0.5296489000320435,
+              -0.02488301694393158,
+              0.7713670134544373
+            ],
+            "tail": [
+              0.5296489000320435,
+              -0.030271505936980247,
+              0.74442458152771
+            ]
+          },
+          {
+            "name": "LeftIndexIntermediate",
+            "head": [
+              0.5296489000320435,
+              -0.030271505936980247,
+              0.74442458152771
+            ],
+            "tail": [
+              0.5296489000320435,
+              -0.03199240192770958,
+              0.7171189188957214
+            ]
+          },
+          {
+            "name": "LeftIndexDistal",
+            "head": [
+              0.5296489000320435,
+              -0.03199240192770958,
+              0.7171189188957214
+            ],
+            "tail": [
+              0.5296490788459778,
+              -0.034570641815662384,
+              0.6899603009223938
+            ]
+          }
+        ],
+        "Middle": [
+          {
+            "name": "LeftMiddleProximal",
+            "head": [
+              0.5509769320487976,
+              -0.0035548692103475332,
+              0.7713669538497925
+            ],
+            "tail": [
+              0.5557698607444763,
+              -0.008347781375050545,
+              0.742609441280365
+            ]
+          },
+          {
+            "name": "LeftMiddleIntermediate",
+            "head": [
+              0.5557697415351868,
+              -0.008347687311470509,
+              0.7426093816757202
+            ],
+            "tail": [
+              0.5610801577568054,
+              -0.010664135217666626,
+              0.7137410044670105
+            ]
+          },
+          {
+            "name": "LeftMiddleDistal",
+            "head": [
+              0.5610800385475159,
+              -0.01066422276198864,
+              0.7137410044670105
+            ],
+            "tail": [
+              0.5651955008506775,
+              -0.00858791172504425,
+              0.6848586201667786
+            ]
+          }
+        ],
+        "Ring": [
+          {
+            "name": "LeftRingProximal",
+            "head": [
+              0.5651959180831909,
+              0.017773283645510674,
+              0.7784762382507324
+            ],
+            "tail": [
+              0.5740351676940918,
+              0.017773287370800972,
+              0.7563779950141907
+            ]
+          },
+          {
+            "name": "LeftRingIntermediate",
+            "head": [
+              0.5740351676940918,
+              0.017773287370800972,
+              0.7563779950141907
+            ],
+            "tail": [
+              0.5812416672706604,
+              0.017773300409317017,
+              0.7337944507598877
+            ]
+          },
+          {
+            "name": "LeftRingDistal",
+            "head": [
+              0.5812416672706604,
+              0.017773300409317017,
+              0.7337944507598877
+            ],
+            "tail": [
+              0.5859092473983765,
+              0.017773304134607315,
+              0.7104560732841492
+            ]
+          }
+        ],
+        "Little": [
+          {
+            "name": "LeftLittleProximal",
+            "head": [
+              0.5794145464897156,
+              0.03910134732723236,
+              0.7855856418609619
+            ],
+            "tail": [
+              0.5889986753463745,
+              0.04389340057969093,
+              0.7712094783782959
+            ]
+          },
+          {
+            "name": "LeftLittleIntermediate",
+            "head": [
+              0.5889986753463745,
+              0.04389340057969093,
+              0.7712094783782959
+            ],
+            "tail": [
+              0.5965611934661865,
+              0.04621066898107529,
+              0.7554729580879211
+            ]
+          },
+          {
+            "name": "LeftLittleDistal",
+            "head": [
+              0.5965614914894104,
+              0.04621075093746185,
+              0.7554730772972107
+            ],
+            "tail": [
+              0.6026648879051208,
+              0.04813292250037193,
+              0.7390851974487305
+            ]
+          }
+        ]
+      }
+    },
+    "Right": {
+      "hand_vertices": 6975,
+      "modified_region_vertices": 7165,
+      "pairs": {
+        "proximal_half:Thumb-Index": {
+          "minimum_gap_mm": 34.24565866589546,
+          "shaft_vertices_a": 457,
+          "shaft_vertices_b": 314,
+          "vertices_within_0_5mm": 0,
+          "vertices_within_1mm": 0,
+          "coincident_vertices_between_shafts": 0,
+          "edges_between_shafts": 0,
+          "closest_vertex_pairs": [
+            [
+              144196,
+              149988,
+              34.24565866589546
+            ],
+            [
+              150041,
+              149988,
+              34.24565866589546
+            ],
+            [
+              150040,
+              149988,
+              35.41884571313858
+            ]
+          ]
+        },
+        "proximal_half:Thumb-Middle": {
+          "minimum_gap_mm": 51.444102078676224,
+          "shaft_vertices_a": 457,
+          "shaft_vertices_b": 397,
+          "vertices_within_0_5mm": 0,
+          "vertices_within_1mm": 0,
+          "coincident_vertices_between_shafts": 0,
+          "edges_between_shafts": 0,
+          "closest_vertex_pairs": [
+            [
+              150041,
+              149768,
+              51.444102078676224
+            ],
+            [
+              144196,
+              149768,
+              51.444102078676224
+            ],
+            [
+              150040,
+              149768,
+              51.90448835492134
+            ]
+          ]
+        },
+        "proximal_half:Thumb-Ring": {
+          "minimum_gap_mm": 64.55092132091522,
+          "shaft_vertices_a": 457,
+          "shaft_vertices_b": 411,
+          "vertices_within_0_5mm": 0,
+          "vertices_within_1mm": 0,
+          "coincident_vertices_between_shafts": 0,
+          "edges_between_shafts": 0,
+          "closest_vertex_pairs": [
+            [
+              144087,
+              149527,
+              64.55092132091522
+            ],
+            [
+              144118,
+              149527,
+              68.30450147390366
+            ],
+            [
+              150040,
+              149527,
+              69.65115666389465
+            ]
+          ]
+        },
+        "proximal_half:Thumb-Little": {
+          "minimum_gap_mm": 85.82910895347595,
+          "shaft_vertices_a": 457,
+          "shaft_vertices_b": 290,
+          "vertices_within_0_5mm": 0,
+          "vertices_within_1mm": 0,
+          "coincident_vertices_between_shafts": 0,
+          "edges_between_shafts": 0,
+          "closest_vertex_pairs": [
+            [
+              144087,
+              149194,
+              85.82910895347595
+            ],
+            [
+              144139,
+              149194,
+              91.7823314666748
+            ],
+            [
+              144118,
+              149194,
+              92.23931282758713
+            ]
+          ]
+        },
+        "proximal_half:Index-Middle": {
+          "minimum_gap_mm": 0.8404558757320046,
+          "shaft_vertices_a": 314,
+          "shaft_vertices_b": 397,
+          "vertices_within_0_5mm": 0,
+          "vertices_within_1mm": 1,
+          "coincident_vertices_between_shafts": 0,
+          "edges_between_shafts": 36,
+          "closest_vertex_pairs": [
+            [
+              149720,
+              150454,
+              0.8404558757320046
+            ],
+            [
+              149766,
+              149746,
+              1.3998785289004445
+            ],
+            [
+              149765,
+              149746,
+              1.3998785289004445
+            ]
+          ]
+        },
+        "proximal_half:Index-Ring": {
+          "minimum_gap_mm": 31.97168931365013,
+          "shaft_vertices_a": 314,
+          "shaft_vertices_b": 411,
+          "vertices_within_0_5mm": 0,
+          "vertices_within_1mm": 0,
+          "coincident_vertices_between_shafts": 0,
+          "edges_between_shafts": 0,
+          "closest_vertex_pairs": [
+            [
+              150478,
+              149527,
+              31.97168931365013
+            ],
+            [
+              149834,
+              149527,
+              31.97168931365013
+            ],
+            [
+              149810,
+              149527,
+              32.0267491042614
+            ]
+          ]
+        },
+        "proximal_half:Index-Little": {
+          "minimum_gap_mm": 62.79795616865158,
+          "shaft_vertices_a": 314,
+          "shaft_vertices_b": 290,
+          "vertices_within_0_5mm": 0,
+          "vertices_within_1mm": 0,
+          "coincident_vertices_between_shafts": 0,
+          "edges_between_shafts": 0,
+          "closest_vertex_pairs": [
+            [
+              149810,
+              149029,
+              62.79795616865158
+            ],
+            [
+              149834,
+              149029,
+              62.86848336458206
+            ],
+            [
+              150478,
+              149029,
+              62.86848336458206
+            ]
+          ]
+        },
+        "proximal_half:Middle-Ring": {
+          "minimum_gap_mm": 3.0702173244208097,
+          "shaft_vertices_a": 397,
+          "shaft_vertices_b": 411,
+          "vertices_within_0_5mm": 0,
+          "vertices_within_1mm": 0,
+          "coincident_vertices_between_shafts": 0,
+          "edges_between_shafts": 10,
+          "closest_vertex_pairs": [
+            [
+              149392,
+              149433,
+              3.0702173244208097
+            ],
+            [
+              149482,
+              149433,
+              3.798061516135931
+            ],
+            [
+              149509,
+              149462,
+              4.055562429130077
+            ]
+          ]
+        },
+        "proximal_half:Middle-Little": {
+          "minimum_gap_mm": 32.00583904981613,
+          "shaft_vertices_a": 397,
+          "shaft_vertices_b": 290,
+          "vertices_within_0_5mm": 0,
+          "vertices_within_1mm": 0,
+          "coincident_vertices_between_shafts": 0,
+          "edges_between_shafts": 0,
+          "closest_vertex_pairs": [
+            [
+              149392,
+              149029,
+              32.00583904981613
+            ],
+            [
+              149401,
+              149029,
+              33.121317625045776
+            ],
+            [
+              149482,
+              149029,
+              33.42545032501221
+            ]
+          ]
+        },
+        "proximal_half:Ring-Little": {
+          "minimum_gap_mm": 0.9935463313013315,
+          "shaft_vertices_a": 411,
+          "shaft_vertices_b": 290,
+          "vertices_within_0_5mm": 0,
+          "vertices_within_1mm": 1,
+          "coincident_vertices_between_shafts": 0,
+          "edges_between_shafts": 7,
+          "closest_vertex_pairs": [
+            [
+              149022,
+              149029,
+              0.9935463313013315
+            ],
+            [
+              149070,
+              149029,
+              2.715839073061943
+            ],
+            [
+              149124,
+              149074,
+              3.2210417557507753
+            ]
+          ]
+        },
+        "distal_shafts:Thumb-Index": {
+          "minimum_gap_mm": 47.43391275405884,
+          "shaft_vertices_a": 427,
+          "shaft_vertices_b": 243,
+          "vertices_within_0_5mm": 0,
+          "vertices_within_1mm": 0,
+          "coincident_vertices_between_shafts": 0,
+          "edges_between_shafts": 0,
+          "closest_vertex_pairs": [
+            [
+              144196,
+              150493,
+              47.43391275405884
+            ],
+            [
+              150041,
+              150493,
+              47.43391275405884
+            ],
+            [
+              150038,
+              150493,
+              48.129841685295105
+            ]
+          ]
+        },
+        "distal_shafts:Thumb-Middle": {
+          "minimum_gap_mm": 71.41802459955215,
+          "shaft_vertices_a": 427,
+          "shaft_vertices_b": 245,
+          "vertices_within_0_5mm": 0,
+          "vertices_within_1mm": 0,
+          "coincident_vertices_between_shafts": 0,
+          "edges_between_shafts": 0,
+          "closest_vertex_pairs": [
+            [
+              144196,
+              149583,
+              71.41802459955215
+            ],
+            [
+              150041,
+              149583,
+              71.41802459955215
+            ],
+            [
+              150040,
+              149583,
+              71.817047894001
+            ]
+          ]
+        },
+        "distal_shafts:Thumb-Ring": {
+          "minimum_gap_mm": 87.56571263074875,
+          "shaft_vertices_a": 427,
+          "shaft_vertices_b": 264,
+          "vertices_within_0_5mm": 0,
+          "vertices_within_1mm": 0,
+          "coincident_vertices_between_shafts": 0,
+          "edges_between_shafts": 0,
+          "closest_vertex_pairs": [
+            [
+              144196,
+              149191,
+              87.56571263074875
+            ],
+            [
+              150041,
+              149191,
+              87.56571263074875
+            ],
+            [
+              150040,
+              149191,
+              87.57732063531876
+            ]
+          ]
+        },
+        "distal_shafts:Thumb-Little": {
+          "minimum_gap_mm": 107.77787119150162,
+          "shaft_vertices_a": 427,
+          "shaft_vertices_b": 222,
+          "vertices_within_0_5mm": 0,
+          "vertices_within_1mm": 0,
+          "coincident_vertices_between_shafts": 0,
+          "edges_between_shafts": 0,
+          "closest_vertex_pairs": [
+            [
+              144207,
+              148938,
+              107.77787119150162
+            ],
+            [
+              144205,
+              148938,
+              108.02963376045227
+            ],
+            [
+              150040,
+              148938,
+              108.02963376045227
+            ]
+          ]
+        },
+        "distal_shafts:Index-Middle": {
+          "minimum_gap_mm": 13.146679848432541,
+          "shaft_vertices_a": 243,
+          "shaft_vertices_b": 245,
+          "vertices_within_0_5mm": 0,
+          "vertices_within_1mm": 0,
+          "coincident_vertices_between_shafts": 0,
+          "edges_between_shafts": 0,
+          "closest_vertex_pairs": [
+            [
+              149665,
+              149530,
+              13.146679848432541
+            ],
+            [
+              149664,
+              149530,
+              13.482055626809597
+            ],
+            [
+              149743,
+              149530,
+              14.015763998031616
+            ]
+          ]
+        },
+        "distal_shafts:Index-Ring": {
+          "minimum_gap_mm": 48.43389615416527,
+          "shaft_vertices_a": 243,
+          "shaft_vertices_b": 264,
+          "vertices_within_0_5mm": 0,
+          "vertices_within_1mm": 0,
+          "coincident_vertices_between_shafts": 0,
+          "edges_between_shafts": 0,
+          "closest_vertex_pairs": [
+            [
+              149815,
+              149191,
+              48.43389615416527
+            ],
+            [
+              149848,
+              149191,
+              48.762716352939606
+            ],
+            [
+              149664,
+              149053,
+              49.25105348229408
+            ]
+          ]
+        },
+        "distal_shafts:Index-Little": {
+          "minimum_gap_mm": 80.74092864990234,
+          "shaft_vertices_a": 243,
+          "shaft_vertices_b": 222,
+          "vertices_within_0_5mm": 0,
+          "vertices_within_1mm": 0,
+          "coincident_vertices_between_shafts": 0,
+          "edges_between_shafts": 0,
+          "closest_vertex_pairs": [
+            [
+              149848,
+              148897,
+              80.74092864990234
+            ],
+            [
+              149815,
+              148897,
+              80.82824945449829
+            ],
+            [
+              149814,
+              148897,
+              83.06010812520981
+            ]
+          ]
+        },
+        "distal_shafts:Middle-Ring": {
+          "minimum_gap_mm": 13.788516633212566,
+          "shaft_vertices_a": 245,
+          "shaft_vertices_b": 264,
+          "vertices_within_0_5mm": 0,
+          "vertices_within_1mm": 0,
+          "coincident_vertices_between_shafts": 0,
+          "edges_between_shafts": 0,
+          "closest_vertex_pairs": [
+            [
+              149318,
+              149053,
+              13.788516633212566
+            ],
+            [
+              149249,
+              148954,
+              14.588864520192146
+            ],
+            [
+              149250,
+              148990,
+              14.93867952376604
+            ]
+          ]
+        },
+        "distal_shafts:Middle-Little": {
+          "minimum_gap_mm": 50.504233688116074,
+          "shaft_vertices_a": 245,
+          "shaft_vertices_b": 222,
+          "vertices_within_0_5mm": 0,
+          "vertices_within_1mm": 0,
+          "coincident_vertices_between_shafts": 0,
+          "edges_between_shafts": 0,
+          "closest_vertex_pairs": [
+            [
+              149318,
+              148809,
+              50.504233688116074
+            ],
+            [
+              149221,
+              148809,
+              51.46975815296173
+            ],
+            [
+              149400,
+              148823,
+              51.96061730384827
+            ]
+          ]
+        },
+        "distal_shafts:Ring-Little": {
+          "minimum_gap_mm": 15.99927805364132,
+          "shaft_vertices_a": 264,
+          "shaft_vertices_b": 222,
+          "vertices_within_0_5mm": 0,
+          "vertices_within_1mm": 0,
+          "coincident_vertices_between_shafts": 0,
+          "edges_between_shafts": 0,
+          "closest_vertex_pairs": [
+            [
+              148935,
+              148897,
+              15.99927805364132
+            ],
+            [
+              148865,
+              148734,
+              17.61501096189022
+            ],
+            [
+              149010,
+              148897,
+              17.968256026506424
+            ]
+          ]
+        }
+      },
+      "bones": {
+        "Thumb": [
+          {
+            "name": "RightThumbProximal",
+            "head": [
+              -0.47277331352233887,
+              -0.01777353510260582,
+              0.8353516459465027
+            ],
+            "tail": [
+              -0.46261847019195557,
+              -0.027928339317440987,
+              0.8150420188903809
+            ]
+          },
+          {
+            "name": "RightThumbIntermediate",
+            "head": [
+              -0.46261849999427795,
+              -0.027928410097956657,
+              0.8150420188903809
+            ],
+            "tail": [
+              -0.45568326115608215,
+              -0.03486364334821701,
+              0.7925576567649841
+            ]
+          },
+          {
+            "name": "RightThumbDistal",
+            "head": [
+              -0.45568326115608215,
+              -0.03486364334821701,
+              0.7925576567649841
+            ],
+            "tail": [
+              -0.45144525170326233,
+              -0.0391017310321331,
+              0.76851487159729
+            ]
+          }
+        ],
+        "Index": [
+          {
+            "name": "RightIndexProximal",
+            "head": [
+              -0.5225388407707214,
+              -0.024882951751351357,
+              0.7713671922683716
+            ],
+            "tail": [
+              -0.5225388407707214,
+              -0.029836053028702736,
+              0.7466016411781311
+            ]
+          },
+          {
+            "name": "RightIndexIntermediate",
+            "head": [
+              -0.5225388407707214,
+              -0.029836053028702736,
+              0.7466016411781311
+            ],
+            "tail": [
+              -0.5225389003753662,
+              -0.03199230134487152,
+              0.7215590476989746
+            ]
+          },
+          {
+            "name": "RightIndexDistal",
+            "head": [
+              -0.5225388407707214,
+              -0.0319923460483551,
+              0.7215590476989746
+            ],
+            "tail": [
+              -0.5225388407707214,
+              -0.033247869461774826,
+              0.6965067982673645
+            ]
+          }
+        ],
+        "Middle": [
+          {
+            "name": "RightMiddleProximal",
+            "head": [
+              -0.5438671708106995,
+              -0.003554818918928504,
+              0.7713673114776611
+            ],
+            "tail": [
+              -0.5486138463020325,
+              -0.008301611989736557,
+              0.742886483669281
+            ]
+          },
+          {
+            "name": "RightMiddleIntermediate",
+            "head": [
+              -0.5486138463020325,
+              -0.0083015700802207,
+              0.742886483669281
+            ],
+            "tail": [
+              -0.5538588166236877,
+              -0.010664147324860096,
+              0.714299201965332
+            ]
+          },
+          {
+            "name": "RightMiddleDistal",
+            "head": [
+              -0.5538588166236877,
+              -0.010664168745279312,
+              0.714299201965332
+            ],
+            "tail": [
+              -0.5580858588218689,
+              -0.01066416036337614,
+              0.6854566931724548
+            ]
+          }
+        ],
+        "Ring": [
+          {
+            "name": "RightRingProximal",
+            "head": [
+              -0.5580858588218689,
+              0.017773300409317017,
+              0.7784765958786011
+            ],
+            "tail": [
+              -0.5671082735061646,
+              0.017773302271962166,
+              0.7559205293655396
+            ]
+          },
+          {
+            "name": "RightRingIntermediate",
+            "head": [
+              -0.5671082735061646,
+              0.017773302271962166,
+              0.7559205293655396
+            ],
+            "tail": [
+              -0.574324905872345,
+              0.017773296684026718,
+              0.7328276634216309
+            ]
+          },
+          {
+            "name": "RightRingDistal",
+            "head": [
+              -0.574324905872345,
+              0.017773296684026718,
+              0.7328276634216309
+            ],
+            "tail": [
+              -0.5790894627571106,
+              0.017773300409317017,
+              0.7090057134628296
+            ]
+          }
+        ],
+        "Little": [
+          {
+            "name": "RightLittleProximal",
+            "head": [
+              -0.5723047256469727,
+              0.039101459085941315,
+              0.7855859398841858
+            ],
+            "tail": [
+              -0.5818887948989868,
+              0.043893538415431976,
+              0.7712097764015198
+            ]
+          },
+          {
+            "name": "RightLittleIntermediate",
+            "head": [
+              -0.5818887948989868,
+              0.043893538415431976,
+              0.7712097764015198
+            ],
+            "tail": [
+              -0.5894517302513123,
+              0.04621084779500961,
+              0.7554731369018555
+            ]
+          },
+          {
+            "name": "RightLittleDistal",
+            "head": [
+              -0.5894517302513123,
+              0.04621084779500961,
+              0.7554731369018555
+            ],
+            "tail": [
+              -0.5955548882484436,
+              0.0481330081820488,
+              0.7390853762626648
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

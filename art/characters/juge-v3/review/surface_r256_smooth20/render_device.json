@@ -1,0 +1,23 @@
+{
+  "engine": "CYCLES",
+  "device": "GPU",
+  "backend": "OPTIX",
+  "samples": 48,
+  "devices": [
+    {
+      "name": "NVIDIA GeForce RTX 3070",
+      "type": "CUDA",
+      "use": false
+    },
+    {
+      "name": "Intel Core i5-10600KF CPU @ 4.10GHz",
+      "type": "CPU",
+      "use": false
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3070",
+      "type": "OPTIX",
+      "use": true
+    }
+  ]
+}

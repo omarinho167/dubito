@@ -1,0 +1,49 @@
+{
+  "method": "surface",
+  "smoothing_iterations": 20,
+  "sides": {
+    "Left": {
+      "solver_input_vertices": 12551,
+      "solver_vertices": 7386,
+      "faces": 14712,
+      "unweighted": 0,
+      "operator": [
+        "FINISHED"
+      ]
+    },
+    "Right": {
+      "solver_input_vertices": 10232,
+      "solver_vertices": 5945,
+      "faces": 11838,
+      "unweighted": 0,
+      "operator": [
+        "FINISHED"
+      ]
+    }
+  },
+  "addon": {
+    "version": [
+      3,
+      4,
+      2
+    ],
+    "archive_sha256": "B1B3C42BFDB297EB30117343627B5482F183462EF641F3DEFED1FDF3FDC9A333",
+    "parameters": [
+      "256",
+      "5",
+      "64",
+      "4",
+      "0.2",
+      "3",
+      "n"
+    ]
+  },
+  "geometry_before": "2cfc8bee062f553f1913970b03b1362075033d704aa74b344ec339053f663c7c",
+  "geometry_after": "2cfc8bee062f553f1913970b03b1362075033d704aa74b344ec339053f663c7c",
+  "changed_vertices": 16637,
+  "outside_region_changed": 0,
+  "max_influences": 4,
+  "unweighted": 0,
+  "max_normalization_error": 1.3783574104309082e-07,
+  "elapsed_seconds": 5.168609857559204
+}

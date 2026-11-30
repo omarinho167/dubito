@@ -1,14 +1,14 @@
 """Working hand/arm poses of the judge v3 holding his card packet (D-110, 3D.1); Blender 5.3 -b.
 Builds a seated scene at the game's dimensions (ASSETS §2) and renders review images per pose.
 Usage: blender -b --python poses_juge.py -- <pose> [<pose> ...]   (poses: see POSES)"""
-import bpy, sys, math
+import bpy, sys, math, os
 from pathlib import Path
 from mathutils import Vector, Matrix
 
 HERE = Path(__file__).resolve().parent
 REVIEW = HERE/'review'/'poses'
 REVIEW.mkdir(parents=True, exist_ok=True)
-bpy.ops.wm.open_mainfile(filepath=str(HERE/'juge-v3-unity.blend'))
+bpy.ops.wm.open_mainfile(filepath=os.environ.get('JUGE_BLEND', str(HERE/'juge-v3-unity.blend')))
 rig = bpy.data.objects['RIG_Juge']
 sc = bpy.context.scene
 
