@@ -58,6 +58,7 @@ def judge_frame(arm, side):
 
 CUFF_END = {'R': 0.015, 'L': 0.02}   # metres past the Hand bone head where the cuff is cut straight (measured 2026-11-30)
 CUFF_RIM = 0.0                        # inward rim of the cut cuff (0 = none; 4 mm made jagged teeth)
+WRIST_BLEND = (-0.004, 0.016)         # Snow metres along the wrist: Hand weight 0 before, full after (cuff edge ~ +0.012)
 HAND_SCALE = 1.3056   # Snow -> judge, measured on the judge's right hand (hand length = face length, D-118); same for both
 
 def similarity(sd, arm, side):
@@ -149,6 +150,16 @@ def build():
         bmesh.ops.recalc_face_normals(bm, faces=[g for g in ext['geom'] if isinstance(g, bmesh.types.BMFace)])
         bm.to_mesh(judge.data); bm.free()
         print('judge', P, 'cuff cut edges', len(cut))
+        # the sleeve and the shirt cuff stay on the forearm (their Hand weights go to LowerArm)
+        hg = judge.vertex_groups[P + 'Hand']; lg = judge.vertex_groups[P + 'LowerArm']; moved = 0
+        for v in judge.data.vertices:
+            wh = next((ge.weight for ge in v.groups if ge.group == hg.index), 0.0)
+            if wh <= 0: continue
+            q = JW @ v.co - h; t = q.dot(d)
+            if not (-0.20 < t < 0.10 and (q - d * t).length < 0.10): continue
+            wl = next((ge.weight for ge in v.groups if ge.group == lg.index), 0.0)
+            hg.remove([v.index]); lg.add([v.index], wl + wh, 'REPLACE'); moved += 1
+        print('judge', P, 'sleeve weights moved to forearm', moved)
 
     # 3. Snow hand pieces
     mat = bpy.data.materials.new('M_MainsSnow')
@@ -195,6 +206,21 @@ def build():
         for g in list(body.vertex_groups):
             if not g.name.endswith('__new'): body.vertex_groups.remove(g)
         for g in body.vertex_groups: g.name = g.name[:-5]
+        # inside the sleeve the skin follows the forearm; it bends with the hand only past the cuff edge
+        # (otherwise the hidden overlap swings through the sleeve when the wrist bends)
+        P = SIDES[side]
+        hg = body.vertex_groups.get(P + 'Hand'); lg = body.vertex_groups.get(P + 'LowerArm') or body.vertex_groups.new(name=P + 'LowerArm')
+        moved = 0
+        for v in body.data.vertices:
+            t = ((BW @ v.co) - w0).dot(wdir)
+            f = min(1.0, max(0.0, (t - WRIST_BLEND[0]) / (WRIST_BLEND[1] - WRIST_BLEND[0])))
+            f = f * f * (3 - 2 * f)
+            if f >= 1.0: continue
+            wh = next((ge.weight for ge in v.groups if ge.group == hg.index), 0.0)
+            if wh <= 0: continue
+            wl = next((ge.weight for ge in v.groups if ge.group == lg.index), 0.0)
+            hg.add([v.index], wh * f, 'REPLACE'); lg.add([v.index], wl + wh * (1 - f), 'REPLACE'); moved += 1
+        print('snow hand', side, 'wrist weights moved to forearm', moved)
         body.data.transform(Msim @ BW)
         body.matrix_world = Matrix.Identity(4)
         body.data.transform(judge.matrix_world.inverted())

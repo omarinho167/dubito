@@ -377,6 +377,10 @@ namespace Dubito.EditorTools
             var hands = body.AddComponent<SeatedOpponentHands>();
             hands.EditorSetup(fan, Bone("CardSocketBas"), Bone("CardSocketLeve"));
 
+            // The grafted hands' imported bounds miss the mesh entirely (culled at some angles): recompute them each frame.
+            foreach (var r in body.GetComponentsInChildren<SkinnedMeshRenderer>().Where(r => r.name.StartsWith("MainSnow")))
+                r.updateWhenOffscreen = true;
+
             // Tint only the placeholder. The judge keeps its original texture (D-80).
             var renderers = body.GetComponentsInChildren<SkinnedMeshRenderer>()
                 .Where(r => r.sharedMaterial != null && r.sharedMaterial.name == "M_Mannequin")
