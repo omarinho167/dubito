@@ -28,9 +28,10 @@ namespace Dubito.EditorTools
         const string AnimationsFolder = DubitoArtPostprocessor.MannequinFolder + "Animations";
 
         const string CardModelPath = Art + "Cards/Model/SM_Card.fbx";
-        const string TableModelPath = Art + "Props/Table/SM_Table.fbx";
-        const string ChairModelPath = Art + "Props/Chair/SM_Chair.fbx";
-        const string LampModelPath = Art + "Props/Lamp/SM_Lamp.fbx";
+        // 3D.2 / 3D.3 (D-115, D-117): textured courtroom props, each with its own URP materials (never remapped).
+        const string TableModelPath = Art + "Props/Table/Table.fbx";
+        const string ChairModelPath = Art + "Props/Chaise/Chaise.fbx";
+        const string LampModelPath = Art + "Props/Lampe/Lampe.fbx";
 
         // ASSETS §2
         const float TableHeight = 0.75f;
@@ -40,7 +41,9 @@ namespace Dubito.EditorTools
         // Hip joint sits about 0.1 m above the seat surface, buttocks against the backrest.
         const float HipHeight = SeatHeight + 0.10f;
         const float ChairCenterRadius = 1.12f;
-        internal const float LampHangHeight = 2.9f; // cable top; shade bottom 1.25 m lower = 0.9 m above the table
+        // Lampe.fbx pivot = top of its rod, shade bottom 0.357 m lower: shade bottom 1.0 m above the table (layout EMPTY_Lampe).
+        internal const float LampHangHeight = TableHeight + 1.0f + 0.357f;
+        const float CeilingHeight = 6f; // courtroom kit walls (art/decor/REPORT.md)
 
         static readonly (string state, string clip, OpponentReaction? reaction)[] OpponentStates =
         {
@@ -54,6 +57,16 @@ namespace Dubito.EditorTools
             ("Victory", "Sitting Victory", OpponentReaction.Victory),
         };
 
+        [MenuItem("Dubito/Rebuild Prop Prefabs")]
+        public static void RebuildPropPrefabs()
+        {
+            SimplePrefab("PF_Table", TableModelPath);
+            SimplePrefab("PF_Chair", ChairModelPath);
+            BuildLampPrefab();
+            AssetDatabase.SaveAssets();
+            Debug.Log("[Dubito] Prop prefabs rebuilt.");
+        }
+
         [MenuItem("Dubito/Build Phase 2 Assets")]
         public static void BuildAll()
         {
@@ -63,9 +76,6 @@ namespace Dubito.EditorTools
             EnsureFolder(ScenesFolder);
 
             var mats = BuildMaterials();
-            RemapModelMaterials(TableModelPath, mats);
-            RemapModelMaterials(ChairModelPath, mats);
-            RemapModelMaterials(LampModelPath, mats);
             RemapModelMaterials(CardModelPath, mats);
             RemapModelMaterials(DubitoArtPostprocessor.MannequinModelPath, mats);
             var library = BuildCardLibrary();
@@ -389,13 +399,25 @@ namespace Dubito.EditorTools
             // Warm key light inside the shade: the table is the brightest place (ASSETS §1, D-45).
             var lightGo = new GameObject("KeyLight");
             lightGo.transform.SetParent(root.transform, false);
-            lightGo.transform.localPosition = new Vector3(0f, -1.12f, 0f);
+            lightGo.transform.localPosition = new Vector3(0f, -0.28f, 0f); // inside the shade
+
+            // Brass cable from the rod up to the ceiling.
+            var cable = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            cable.name = "Cable";
+            UnityEngine.Object.DestroyImmediate(cable.GetComponent<Collider>());
+            cable.transform.SetParent(root.transform, false);
+            float cableLength = CeilingHeight - LampHangHeight;
+            cable.transform.localPosition = new Vector3(0f, cableLength / 2f, 0f);
+            cable.transform.localScale = new Vector3(0.012f, cableLength / 2f, 0.012f);
+            var brass = mesh.GetComponentInChildren<Renderer>().sharedMaterials;
+            cable.GetComponent<MeshRenderer>().sharedMaterial = brass.Length > 0 ? brass[0] : null;
+            cable.GetComponent<MeshRenderer>().shadowCastingMode = ShadowCastingMode.Off;
             lightGo.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
             var light = lightGo.AddComponent<Light>();
             light.type = LightType.Spot;
-            light.color = new Color(1f, 0.86f, 0.68f);
-            light.intensity = 6f;
-            light.range = 4f;
+            light.color = Hex("#F2C27B");
+            light.intensity = 9f;
+            light.range = 6f;
             light.spotAngle = 120f;
             light.innerSpotAngle = 70f;
             light.shadows = LightShadows.Soft;
@@ -499,20 +521,28 @@ namespace Dubito.EditorTools
         {
             RenderSettings.skybox = null;
             RenderSettings.ambientMode = AmbientMode.Flat;
-            RenderSettings.ambientLight = new Color(0.32f, 0.31f, 0.33f);
+            // Courtroom at night (ASSETS §6-7): cool shadows #3E4357, dark but never black (D-54).
+            RenderSettings.ambientLight = new Color(0.27f, 0.28f, 0.35f);
             RenderSettings.defaultReflectionMode = DefaultReflectionMode.Custom;
 
             var fill = new GameObject("FillLight").AddComponent<Light>();
             fill.transform.SetParent(parent, false);
             fill.type = LightType.Directional;
-            fill.color = new Color(0.85f, 0.88f, 1f);
-            fill.intensity = 0.35f;
+            // Moonlight through the arched windows on +X (D-96): cool, soft, no shadows (the walls would block it).
+            fill.name = "MoonLight";
+            fill.color = new Color(0.55f, 0.64f, 1f);
+            fill.intensity = 0.6f;
             fill.shadows = LightShadows.None;
-            fill.transform.rotation = Quaternion.Euler(50f, 30f, 0f);
+            fill.transform.rotation = Quaternion.Euler(35f, 90f, 0f); // windows end up on -X once the room is turned
         }
 
         internal static void BuildRoom()
         {
+            if (DubitoCourtroomBuilder.HasLayout)
+            {
+                DubitoCourtroomBuilder.Build();
+                return;
+            }
             var room = new GameObject("Room").transform;
             var floorMat = AssetDatabase.LoadAssetAtPath<Material>(MaterialsFolder + "/M_RoomFloor.mat");
             var wallMat = AssetDatabase.LoadAssetAtPath<Material>(MaterialsFolder + "/M_RoomWall.mat");

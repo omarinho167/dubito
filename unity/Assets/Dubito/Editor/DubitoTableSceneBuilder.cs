@@ -50,6 +50,7 @@ namespace Dubito.EditorTools
             BuildVolume(lighting);
 
             DubitoAssetBuilder.Spawn(tablePrefab, "Table", Vector3.zero, Quaternion.identity);
+            DubitoCourtroomBuilder.PlaceGavel(null, SeatLayout.TableHeight);
             var pile = new GameObject("Pile").transform;
             pile.position = new Vector3(0f, SeatLayout.TableHeight, 0f);
 
@@ -61,7 +62,7 @@ namespace Dubito.EditorTools
             cam.clearFlags = CameraClearFlags.SolidColor;
             cam.backgroundColor = new Color(0.02f, 0.02f, 0.025f);
             cam.nearClipPlane = 0.05f;
-            cam.fieldOfView = 60f;
+            cam.fieldOfView = 68f; // D-90: wider view, neighbours readable
             camGo.AddComponent<AudioListener>();
             var camData = camGo.GetComponent<UniversalAdditionalCameraData>() ?? camGo.AddComponent<UniversalAdditionalCameraData>();
             camData.renderPostProcessing = true;
