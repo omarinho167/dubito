@@ -1,0 +1,43 @@
+{
+  "asset": "Lampe",
+  "original_triangles": 3184,
+  "triangles": 3184,
+  "dimensions_m": [
+    0.44999998807907104,
+    0.44999998807907104,
+    0.40811532735824585
+  ],
+  "pivot": "top of vertical stem",
+  "seat_height_m": null,
+  "shade_diameter_m": 0.45,
+  "materials": [
+    "M_Lampe_Laiton",
+    "M_Lampe_Ampoule"
+  ],
+  "scale": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "qa_pass": true,
+  "qa_errors": [],
+  "qa_warnings": [
+    "hidden back-to-back faces: SM_Lampe (5 pairs) - delete to save tris",
+    "asset lowest point z=-0.4081 (not resting on ground plane z=0)"
+  ],
+  "source_texture_medians": [
+    [
+      0.760784387588501,
+      0.5803921818733215,
+      0.32549020648002625
+    ]
+  ],
+  "cleanup_merged_vertices": 563,
+  "repairs": [
+    "smoothed brass revolution-profile normals without changing geometry"
+  ],
+  "mesh_source": "Meshy meshy-t2 + meshy-n1",
+  "credits": 15,
+  "qa_eps_m": 0.001,
+  "qa_contact_tolerance_m": 0.002
+}

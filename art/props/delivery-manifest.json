@@ -1,0 +1,232 @@
+{
+  "date": "2026-11-30",
+  "reference_approval": "D-112",
+  "geometry_model": "meshy-t2",
+  "texture_model": "meshy-n1",
+  "initial_balance": 1015,
+  "final_balance": 985,
+  "planned_credits": 30,
+  "spent_credits": 30,
+  "free_retries_used": 0,
+  "tasks": {
+    "chaise": {
+      "task_id": "01a22cbd-13e0-72e1-a407-baece57de127",
+      "request_id": "ea647a3e-9151-4d39-b642-1f1ad37f621d",
+      "target_polycount": 6000,
+      "credits": 15
+    },
+    "lampe": {
+      "task_id": "01a22cbd-3097-76dd-b06a-964a4a099112",
+      "request_id": "5e49a478-2cb4-4531-9d38-01dd93841ab8",
+      "target_polycount": 3000,
+      "credits": 15
+    }
+  },
+  "references": {
+    "chaise": "9b823aa692b9c9d2659c49d6cbeb173d26bbcb79fc34e438c9f738e45702ee9c",
+    "lampe": "296c5ec6204ccd85a2fe3aafae602ffe4a0d2052783f3ef4236da79ae1cbabcf"
+  },
+  "lfs_verified_files": 40,
+  "files": [
+    {
+      "path": "art/props/chaise/chaise.blend",
+      "bytes": 7282934,
+      "sha256": "542d16477926f35f0ae601e16909c92106142fcec15b6be652409270697a1aa8"
+    },
+    {
+      "path": "art/props/chaise/meshy/chaise.glb",
+      "bytes": 3625988,
+      "sha256": "165a8c6ece578897029537e86a2aacc7befdb3f4d1d10e9899bee586a84e775d"
+    },
+    {
+      "path": "art/props/chaise/review/back.png",
+      "bytes": 443609,
+      "sha256": "4ce0a6a2750c8f79466739e24b7bc7ad4ea074c3580ca500315f6c7850ed72de"
+    },
+    {
+      "path": "art/props/chaise/review/bottom.png",
+      "bytes": 413281,
+      "sha256": "29731a04f4a1c3290ea13f3e9c26a5af4a9a9ec5ab0e55b1083fae7318be115a"
+    },
+    {
+      "path": "art/props/chaise/review/comparison.png",
+      "bytes": 679078,
+      "sha256": "b4be16065d5c2bff63e9b8542a0397b66f736f26349e184a21ec3660f92f5707"
+    },
+    {
+      "path": "art/props/chaise/review/front.png",
+      "bytes": 445359,
+      "sha256": "72bd427f981727a0b0cb2f8f5f2aa8057b7d55b6d49c4a7de88d72f9dddc26a0"
+    },
+    {
+      "path": "art/props/chaise/review/raw_back.png",
+      "bytes": 364154,
+      "sha256": "1bf3405cab82989b3182fdf09c667676013b07fe9f8a21185165ea10a1d33d08"
+    },
+    {
+      "path": "art/props/chaise/review/raw_bottom.png",
+      "bytes": 334983,
+      "sha256": "a5b2d08fc539438c1269e04d4c8e8471d69c87bd287111b00c8de152bb450f70"
+    },
+    {
+      "path": "art/props/chaise/review/raw_front.png",
+      "bytes": 368794,
+      "sha256": "a853c426f9755cbdc4d3fbea4a41b097ba30510c84dc2eefc68eff2a7808198e"
+    },
+    {
+      "path": "art/props/chaise/review/raw_three_quarter.png",
+      "bytes": 395049,
+      "sha256": "5073a0cc780d8c4c4cf5e1c08822b326f4191d588599eaada4729885c587c4fc"
+    },
+    {
+      "path": "art/props/chaise/review/right.png",
+      "bytes": 384914,
+      "sha256": "ab505aa9da1844d1e3e50769f471c9f179d800587e196d1074488ed831434b11"
+    },
+    {
+      "path": "art/props/chaise/review/technical-sheet.png",
+      "bytes": 555062,
+      "sha256": "9c7206618a81746c1609fcb65430291b2e5eb7ee044373a6cff1b6f5ea7d17b9"
+    },
+    {
+      "path": "art/props/chaise/review/three_quarter.png",
+      "bytes": 476975,
+      "sha256": "38a25227c86a1e56c987e9420c2391a7d65bcf01cb6ca1193f6f922168f4502b"
+    },
+    {
+      "path": "art/props/chaise/review/top.png",
+      "bytes": 407258,
+      "sha256": "7c4cb5d98a05f06c0c7bdbc0cb3e6ca09ad4bfa7e11dee7c197afd50e2008276"
+    },
+    {
+      "path": "art/props/chaise/review/wire.png",
+      "bytes": 525199,
+      "sha256": "df5c70a9cfd122159776f06c181a0a89d8db6438faabecd579fa75be7e05e0c0"
+    },
+    {
+      "path": "art/props/chaise/textures/T_Chaise_BaseColor.png",
+      "bytes": 3870070,
+      "sha256": "91d5d0043209cfb959b2c067150e461a673ff58c8bc746bdea6e8cb2943f3fd1"
+    },
+    {
+      "path": "art/props/chaise/meshy/fbx/Meshy_AI_model_20261130_image-to-3d-texture_fbx/Meshy_AI_model_20261130_image-to-3d-texture.fbx",
+      "bytes": 3617852,
+      "sha256": "f1a806ef5c19f04c7136b19f3350729de089d3ac40c7fdbf28697aa98d821d39"
+    },
+    {
+      "path": "art/props/chaise/meshy/fbx/Meshy_AI_model_20261130_image-to-3d-texture_fbx/Meshy_AI_model_20261130_image-to-3d-texture.png",
+      "bytes": 3380109,
+      "sha256": "7d791290dfab190ffd93415d3f23c1a91d36341cc52ab5582164ce4932252482"
+    },
+    {
+      "path": "unity/Assets/Dubito/Art/Props/Chaise/Chaise.fbx",
+      "bytes": 593612,
+      "sha256": "43c9211c600bd58c6de3883d53cbb10df5ec66e01e7ba2da60e4f0554692802f"
+    },
+    {
+      "path": "unity/Assets/Dubito/Art/Props/Chaise/T_Chaise_BaseColor.png",
+      "bytes": 3870070,
+      "sha256": "91d5d0043209cfb959b2c067150e461a673ff58c8bc746bdea6e8cb2943f3fd1"
+    },
+    {
+      "path": "art/props/lampe/lampe.blend",
+      "bytes": 3546107,
+      "sha256": "949513bb45a7d57a4f57fba33a2f0382994c6dc709916d037282f8d680b36814"
+    },
+    {
+      "path": "art/props/lampe/meshy/lampe.glb",
+      "bytes": 1720300,
+      "sha256": "b48caf0c54b39419a8b9053323aaab0251450f5b4c4f40865b973ca3bbec0f89"
+    },
+    {
+      "path": "art/props/lampe/review/back.png",
+      "bytes": 450194,
+      "sha256": "342e77331cc265acd17f2c149aecdd59d8939aa18d46e7fe34f9e4bfad1423c8"
+    },
+    {
+      "path": "art/props/lampe/review/bottom.png",
+      "bytes": 594792,
+      "sha256": "1d0c9af60ba2d59ff686410029b2f73c98f4cd79b1632eb3441101174f069f17"
+    },
+    {
+      "path": "art/props/lampe/review/comparison.png",
+      "bytes": 703811,
+      "sha256": "64ebe526646a8e5d23591a23c0c717414f39d6ed4d03aea108a414dedcf9d365"
+    },
+    {
+      "path": "art/props/lampe/review/front.png",
+      "bytes": 450953,
+      "sha256": "6773af88b43ae22364895f82e44dfba65db81369f8faae7aadfedb07a049179f"
+    },
+    {
+      "path": "art/props/lampe/review/raw_back.png",
+      "bytes": 346021,
+      "sha256": "a1f052af5c6fd1133b05bda71e27d82154e0eab3432e046ced8a318cf1e487d2"
+    },
+    {
+      "path": "art/props/lampe/review/raw_bottom.png",
+      "bytes": 475616,
+      "sha256": "d7cdd9a4cdccd1a229cba5ffe3f1a920b2cdf86115ac85fcf12fde4f733819ae"
+    },
+    {
+      "path": "art/props/lampe/review/raw_front.png",
+      "bytes": 347683,
+      "sha256": "bb9f698cfae7e8274cee0ff8b96f8828337d12f05a28e289d7ed8a629dbcc1e0"
+    },
+    {
+      "path": "art/props/lampe/review/raw_three_quarter.png",
+      "bytes": 369669,
+      "sha256": "308954ec3e7dc2749c4d0bfff801122d71921b94740277e0811007f681eada18"
+    },
+    {
+      "path": "art/props/lampe/review/right.png",
+      "bytes": 449756,
+      "sha256": "b624e48f430949aed0f704553e92e421b573afb351602e2769b4bf679c29bae1"
+    },
+    {
+      "path": "art/props/lampe/review/technical-sheet.png",
+      "bytes": 837791,
+      "sha256": "a814b83ec184eaff1eefee86efb2a7bbe27af7974e04bbebbeb1999dc7f0a4a1"
+    },
+    {
+      "path": "art/props/lampe/review/three_quarter.png",
+      "bytes": 492021,
+      "sha256": "7ba8d66998fb71fe5df71ddf6f0f60f84d1970661fc80c50f72dbdec4c9d6ab6"
+    },
+    {
+      "path": "art/props/lampe/review/top.png",
+      "bytes": 593196,
+      "sha256": "69713bbed2db52f7e70b5d6620b4138bee1f57b515bf7657df87e75f136eece6"
+    },
+    {
+      "path": "art/props/lampe/review/wire.png",
+      "bytes": 562680,
+      "sha256": "92d1385734005f9660186ce86566b5e608af242d3f7f9ed2efd96ce4e4d45f74"
+    },
+    {
+      "path": "art/props/lampe/textures/T_Lampe_BaseColor.png",
+      "bytes": 1614440,
+      "sha256": "7ad3c6ce622b356d0755697292f2893e059fd1ee6043db5c20c17f022481b0fe"
+    },
+    {
+      "path": "art/props/lampe/meshy/fbx/Meshy_AI_model_20261130_image-to-3d-texture_fbx/Meshy_AI_model_20261130_image-to-3d-texture.fbx",
+      "bytes": 1734348,
+      "sha256": "a4b866e435398b0c9688de9f1207b41a3f0df019cd63ea5d43373615455d065e"
+    },
+    {
+      "path": "art/props/lampe/meshy/fbx/Meshy_AI_model_20261130_image-to-3d-texture_fbx/Meshy_AI_model_20261130_image-to-3d-texture.png",
+      "bytes": 1600449,
+      "sha256": "2276784d4f9a5a20df310071de4c7d9bcfb0386efa0e546fb59a5e6cac236fa9"
+    },
+    {
+      "path": "unity/Assets/Dubito/Art/Props/Lampe/Lampe.fbx",
+      "bytes": 292876,
+      "sha256": "04ef4ba43236573e1fe5516a002461173356b4f09c80eda91967366b9f2e87fb"
+    },
+    {
+      "path": "unity/Assets/Dubito/Art/Props/Lampe/T_Lampe_BaseColor.png",
+      "bytes": 1614440,
+      "sha256": "7ad3c6ce622b356d0755697292f2893e059fd1ee6043db5c20c17f022481b0fe"
+    }
+  ]
+}

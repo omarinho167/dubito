@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "preset": "unity",
+  "format": "fbx",
+  "files": [
+    {
+      "file": "C:\\Users\\sleep\\Desktop\\Dubito\\unity\\Assets\\Dubito\\Art\\Props\\Lampe\\Lampe.fbx",
+      "ok": true,
+      "kb": 286.0,
+      "objects": [
+        "SM_Lampe"
+      ]
+    }
+  ],
+  "warnings": []
+}

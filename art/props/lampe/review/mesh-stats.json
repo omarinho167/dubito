@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "objects": {
+    "SM_Lampe": {
+      "tris": 3184,
+      "verts": 1667,
+      "materials": 2,
+      "modifiers": [],
+      "uv_maps": 1,
+      "shape_keys": 0
+    }
+  },
+  "total_tris": 3184,
+  "total_verts": 1667,
+  "draw_calls_est": 2,
+  "unique_materials": 2,
+  "textures": [
+    {
+      "name": "T_Lampe_BaseColor",
+      "size": [
+        2048,
+        2048
+      ],
+      "mb": 21.3
+    }
+  ],
+  "texture_vram_mb_uncompressed": 21.3,
+  "bones": 0,
+  "kind": "prop",
+  "budget": {
+    "name": "pc",
+    "limits": {
+      "char_tris": 150000,
+      "prop_tris": 50000,
+      "materials": 6,
+      "tex": 4096,
+      "bones": 300
+    },
+    "over": [],
+    "pass": true
+  }
+}

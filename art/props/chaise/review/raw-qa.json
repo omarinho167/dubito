@@ -1,0 +1,57 @@
+{
+  "ok": true,
+  "pass": false,
+  "errors": [
+    "geometry_0: 1 zero-area UV faces",
+    "z-fighting: geometry_0 (3 overlapping coplanar tri pairs)"
+  ],
+  "warnings": [
+    "geometry_0: duplicate verts=1460 loose verts=0",
+    "hidden back-to-back faces: geometry_0 (13 pairs) - delete to save tris",
+    "asset lowest point z=-0.5 (not resting on ground plane z=0)"
+  ],
+  "ground_z": -0.5,
+  "zfighting": [
+    {
+      "where": "geometry_0",
+      "tri_pairs": 3
+    }
+  ],
+  "floating": [],
+  "back_to_back": [
+    {
+      "where": "geometry_0",
+      "tri_pairs": 13
+    }
+  ],
+  "enclosed": [],
+  "objects": {
+    "geometry_0": {
+      "verts": 4745,
+      "faces": 6216,
+      "tris": 6216,
+      "ngons": 0,
+      "boundary_edges": 3008,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 1460,
+      "islands": 136,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 1,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 1,
+      "uv_overlap_pct": 0.0,
+      "uv_coverage_pct": 76.3
+    }
+  }
+}

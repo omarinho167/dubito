@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "preset": "unity",
+  "format": "fbx",
+  "files": [
+    {
+      "file": "C:\\Users\\sleep\\Desktop\\Dubito\\unity\\Assets\\Dubito\\Art\\Props\\Chaise\\Chaise.fbx",
+      "ok": true,
+      "kb": 579.7,
+      "objects": [
+        "SM_Chaise"
+      ]
+    }
+  ],
+  "warnings": []
+}
