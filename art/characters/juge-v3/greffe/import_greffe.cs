@@ -28,8 +28,8 @@ foreach (string side in new[] { "R", "L" }) {
     var hp = folder + "M_MainSnow_" + side + ".mat";
     var hm = AssetDatabase.LoadAssetAtPath<Material>(hp);
     if (hm == null) { hm = new Material(Shader.Find("Universal Render Pipeline/Lit")); AssetDatabase.CreateAsset(hm, hp); }
-    hm.shader = Shader.Find("Universal Render Pipeline/Lit"); hm.SetColor("_BaseColor", Color.white);
-    hm.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(tp)); hm.SetFloat("_Smoothness", 0.4f);
+    hm.shader = Shader.Find("Universal Render Pipeline/Lit"); hm.SetColor("_BaseColor", new Color(0.8f, 0.77f, 0.76f));
+    hm.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(tp)); hm.SetFloat("_Smoothness", 0.25f);
     EditorUtility.SetDirty(hm);
     mi.AddRemap(new AssetImporter.SourceAssetIdentifier(typeof(Material), "M_MainSnow_" + side), hm);
 }

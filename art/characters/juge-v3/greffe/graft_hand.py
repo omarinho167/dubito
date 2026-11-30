@@ -56,6 +56,8 @@ def judge_frame(arm, side):
     p = lambda n: A @ arm.data.bones[P + n].head_local
     return frame(p('Hand'), p('MiddleProximal'), p('IndexProximal'), p('LittleProximal')), p('Hand')
 
+CUFF_END = {'R': 0.015, 'L': 0.02}   # metres past the Hand bone head where the cuff is cut straight (measured 2026-11-30)
+CUFF_RIM = 0.0                        # inward rim of the cut cuff (0 = none; 4 mm made jagged teeth)
 HAND_SCALE = 1.3056   # Snow -> judge, measured on the judge's right hand (hand length = face length, D-118); same for both
 
 def similarity(sd, arm, side):
@@ -103,16 +105,50 @@ def build():
                 end.head = e.tail; end.tail = e.tail + d * 0.3
     bpy.ops.object.mode_set(mode='OBJECT')
 
-    # 2. remove the judge's hands
+    # 2. remove the judge's hands: only SKIN vertices (texture colour), so the white cuff and the sleeve stay intact
+    import numpy as np
+    img = bpy.data.images.load(str(ROOT / 'art/characters/juge-v3/meshy/multi/texture_base_color.png'))
+    W, H = img.size; px = np.empty(W * H * 4, np.float32); img.pixels.foreach_get(px); px = px.reshape(H, W, 4)
+    def is_skin(rgb):
+        r, g, b = rgb
+        return r > 0.25 and (r - b) > 0.08 and r > g          # linear values: warm skin; cuff (grey-white) and sleeve (black) excluded
     for side in SIDES:
         P = SIDES[side]
         hand_groups = {g.index for g in judge.vertex_groups if g.name == P + 'Hand' or (g.name.startswith(P) and any(f in g.name for f in ('Thumb', 'Index', 'Middle', 'Ring', 'Little')))}
         bm = bmesh.new(); bm.from_mesh(judge.data)
-        dl = bm.verts.layers.deform.active
-        kill = [v for v in bm.verts if sum(w for g, w in v[dl].items() if g in hand_groups) > 0.5]
+        dl = bm.verts.layers.deform.active; uvl = bm.loops.layers.uv.active
+        def colour(v):
+            cs = [px[min(H - 1, max(0, int(l[uvl].uv[1] * H))), min(W - 1, max(0, int(l[uvl].uv[0] * W))), :3] for l in v.link_loops]
+            return np.mean(cs, axis=0) if cs else np.zeros(3)
+        kill = [v for v in bm.verts if sum(w for g, w in v[dl].items() if g in hand_groups) > 0.3 and is_skin(colour(v))]
         bmesh.ops.delete(bm, geom=kill, context='VERTS')
         bm.to_mesh(judge.data); bm.free()
         print('judge', P, 'hand vertices removed', len(kill))
+
+    # 2b. clean cuff edge: planar cut across the wrist (the shreds left by the skin removal go), then a thin inward rim
+    JW = judge.matrix_world; Jinv = JW.inverted(); Nmat = Jinv.to_3x3().inverted().transposed()
+    for side in SIDES:
+        P = SIDES[side]
+        h = arm.matrix_world @ arm.data.bones[P + 'Hand'].head_local
+        d = (h - arm.matrix_world @ arm.data.bones[P + 'LowerArm'].head_local).normalized()
+        bm = bmesh.new(); bm.from_mesh(judge.data)
+        def near(v):
+            q = JW @ v.co - h; t = q.dot(d)
+            return -0.05 < t < 0.10 and (q - d * t).length < 0.08
+        geom = [f for f in bm.faces if all(near(v) for v in f.verts)]
+        geom = list({e for f in geom for e in f.edges}) + list({v for f in geom for v in f.verts}) + geom
+        res = bmesh.ops.bisect_plane(bm, geom=geom, plane_co=Jinv @ (h + d * CUFF_END[side]),
+                                     plane_no=(Nmat @ d).normalized(), clear_outer=True)
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS')
+        cut = [e for e in res['geom_cut'] if isinstance(e, bmesh.types.BMEdge) and e.is_valid and e.is_boundary]
+        ext = bmesh.ops.extrude_edge_only(bm, edges=cut) if CUFF_RIM else {'geom': []}
+        for v in [g for g in ext['geom'] if isinstance(g, bmesh.types.BMVert)]:
+            p = JW @ v.co; q = p - h; t = q.dot(d); radial = (q - d * t)
+            p = p - radial.normalized() * CUFF_RIM - d * CUFF_RIM
+            v.co = Jinv @ p
+        bmesh.ops.recalc_face_normals(bm, faces=[g for g in ext['geom'] if isinstance(g, bmesh.types.BMFace)])
+        bm.to_mesh(judge.data); bm.free()
+        print('judge', P, 'cuff cut edges', len(cut))
 
     # 3. Snow hand pieces
     mat = bpy.data.materials.new('M_MainsSnow')
