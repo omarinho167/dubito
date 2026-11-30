@@ -20,7 +20,8 @@ Le contenu (valeurs, placements, symboles, dos) est défini dans ASSETS §1. Mé
 
 - Contraste fort, fond clair uni, aucun détail fin qui disparaît à distance.
 - Tester chaque face réduite à 64 px de large : la valeur doit rester lisible.
-- Dos symétrique (identique dans les deux sens), pour qu'aucune carte ne se distingue par son orientation.
+- Dos : cadre symétrique, sceau à l'endroit (D-97). Toutes les cartes utilisent la même texture dans le même sens, donc aucune ne se distingue par son orientation.
+- Figures J, Q, K et sceau : images validées dans `art/cards/ref/`, recalées sur la couleur de fond `FACE_BG` par le script. Une image 2K de Flow peut avoir une bande parasite en bas : la vérifier avant usage.
 
 ## Import dans Unity
 

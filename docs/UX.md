@@ -18,7 +18,7 @@
 - **Main des adversaires** : chacun tient ses cartes de dos en **paquet serré dans une main** (D-92), dont l'épaisseur suit le nombre ; l'autre main reste libre pour les gestes. Le nombre exact est affiché en 3D au-dessus du joueur (`RULES §9`).
 - **Sa propre main** : tenue par **ses mains visibles** en bas de l'écran (D-88), cartes face visible, triées par valeur, en éventail serré. **Effet loupe** (D-91) : quand la souris passe sur l'éventail, les cartes proches du curseur s'écartent, montent et grossissent ; les autres restent serrées. Clic gauche pour sélectionner, comme avant.
 - **Tas** : au centre, cartes de dos. Son nombre de cartes est affiché, ainsi que la **valeur de manche** en grand (ou « Ouverture libre » si le tas est vide).
-- **Dernière annonce** : affichée près du tas : « Léa : 3 × Dame ».
+- **Dernière annonce** : affichée près du tas : « Léa : 3 × Q ».
 - **Joueur actif** : son siège est mis en évidence (lumière, contour) et son chrono est visible au-dessus de lui.
 
 ## 3. Actions possibles
@@ -37,8 +37,8 @@ Message au survol d'une action grisée, exemples : « Ce n'est pas ton tour », 
 
 1. **Clic gauche sur une carte** de sa main (sélection à la souris uniquement, D-57) : elle se soulève (sélectionnée). Nouveau clic : elle redescend. Maximum 4 cartes ; la 5e est refusée avec un message.
 2. Le **panneau d'action** (petit, en bas de l'écran, seulement pendant son tour) affiche l'annonce :
-   - **Ouverture** : choix de la valeur (A à R), le nombre suit la sélection : « 2 × [ Dame ▾ ] ».
-   - **Manche en cours** : valeur fixe, le nombre suit la sélection : « 2 × Dame ».
+   - **Ouverture** : choix de la valeur (A à K), le nombre suit la sélection : « 2 × [ Q ▾ ] ».
+   - **Manche en cours** : valeur fixe, le nombre suit la sélection : « 2 × Q ».
 3. **Confirmer** : les cartes partent vers le tas. Les boutons sont bloqués en attendant la réponse de l'hôte.
 
 ### Douter
@@ -97,5 +97,5 @@ Une seule instance, sans réseau ; une personne joue tous les sièges (D-47).
 - Pendant une révélation, on reste au siège du douteur (ou du répondant pour une révélation automatique) ; on bascule à sa résolution.
 - Après un tour sauté ou une exclusion, on bascule au nouveau joueur actif.
 - Noms locaux « Joueur 1 » à « Joueur 6 » (les noms Steam arrivent en phase 4).
-- Les textes nomment le joueur au lieu de dire « tu » (« Joueur 2 annonce : 2 × Dame », « À Joueur 2 de jouer ») ; à chaque changement de siège, un message « Au tour de Joueur 2 » (D-59).
+- Les textes nomment le joueur au lieu de dire « tu » (« Joueur 2 annonce : 2 × Q », « À Joueur 2 de jouer ») ; à chaque changement de siège, un message « Au tour de Joueur 2 » (D-59).
 - Une touche de debug permet de simuler un départ (déconnexion) du siège affiché, pour tester `RULES §7`. En réseau (phase 3), la même touche (Suppr) fait quitter la partie à ce joueur ; pour l'hôte, la partie s'arrête pour tous.

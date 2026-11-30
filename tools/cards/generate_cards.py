@@ -2,6 +2,8 @@
 
 Run from any directory: python tools/cards/generate_cards.py
 Requires Pillow 12.x and the versioned Liberation Sans font (no system fonts).
+Court figures (J, Q, K) and the back's wax seal come from the validated
+Nano Banana images in art/cards/ref/ (D-97, D-111); indices are drawn here.
 Every run renders twice and checks exact PNG bytes before writing output.
 """
 
@@ -14,20 +16,21 @@ import os
 from pathlib import Path
 import tempfile
 
-from PIL import Image, ImageChops, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageStat
 
 
 # All layout coordinates and font sizes below are in final texture pixels.
 WIDTH, HEIGHT = 504, 704
 SUPERSAMPLE = 4
 SAFE_MARGIN = 24
-CREAM = "#F2E8D5"
-FACE_BG = "#FAF6EC"
+# Parchment cream measured on the reference images' backgrounds, so figures
+# and the seal blend into the card without a visible rectangle.
+FACE_BG = (241, 226, 200)
 RED = "#C0182A"
 BLACK = "#151515"
 BURGUNDY = "#6E1423"
-BACK_ACCENT = "#973448"
-CORNER_X, CORNER_Y = 32, 32
+BACK_GOLD = "#B08A4A"
+CORNER_X, CORNER_Y = 32, 36   # Y leaves room for the tail of Q in the rotated corner
 CORNER_WIDTH = 112
 CORNER_FONT_SIZE = 88
 CENTER_FONT_SIZE = 264
@@ -36,11 +39,15 @@ CENTER_SUIT_SIZE = 140
 ROOT = Path(__file__).resolve().parents[2]
 FONT_PATH = Path(__file__).resolve().parent / "fonts/LiberationSans-Bold.ttf"
 OUTPUT = ROOT / "unity/Assets/Dubito/Art/Cards/Faces"
+REFS = ROOT / "art/cards/ref"
+FIGURES = {"Jack": "figure-J.png", "Queen": "figure-Q.png", "King": "figure-K.png"}
+FIGURE_BOX = (44, 74, WIDTH - 44, HEIGHT - 74)   # left, top, right, bottom
+SEAL_WIDTH = 300
 REVIEW = Path(os.environ.get("TEMP", tempfile.gettempdir())) / "dubito-review/cards"
 RANKS = (
     ("Ace", "A"), ("Two", "2"), ("Three", "3"), ("Four", "4"),
     ("Five", "5"), ("Six", "6"), ("Seven", "7"), ("Eight", "8"),
-    ("Nine", "9"), ("Ten", "10"), ("Jack", "V"), ("Queen", "D"), ("King", "R"),
+    ("Nine", "9"), ("Ten", "10"), ("Jack", "J"), ("Queen", "Q"), ("King", "K"),
 )
 SUITS = ("Clubs", "Diamonds", "Hearts", "Spades")
 
@@ -106,60 +113,98 @@ def suit(draw, name, box, color):
         raise ValueError(name)
 
 
+def reference(name):
+    """Load a reference image with its background shifted exactly onto FACE_BG."""
+    image = Image.open(REFS / name).convert("RGB")
+    w, h = image.size
+    strip = ImageStat.Stat(image.crop((0, 0, w, max(1, h // 25)))).median
+    offsets = [target - got for target, got in zip(FACE_BG, strip)]
+    bands = [band.point(lambda v, o=o: max(0, min(255, v + o))) for band, o in zip(image.split(), offsets)]
+    return Image.merge("RGB", bands)
+
+
+def paste_feathered(base, art, box, feather):
+    """Paste art scaled into box (keeping its ratio), edges faded into the card."""
+    left, top, right, bottom = box
+    scale = min((right - left) / art.width, (bottom - top) / art.height)
+    size = (round(art.width * scale), round(art.height * scale))
+    art = art.resize(size, Image.Resampling.LANCZOS)
+    mask = Image.new("L", size, 0)
+    ImageDraw.Draw(mask).rectangle((feather, feather, size[0] - feather, size[1] - feather), fill=255)
+    mask = mask.filter(ImageFilter.GaussianBlur(feather / 2))
+    x = left + (right - left - size[0]) // 2
+    y = top + (bottom - top - size[1]) // 2
+    base.paste(art, (x, y), mask)
+
+
 def downsample(image):
     return image.resize((WIDTH, HEIGHT), Image.Resampling.LANCZOS)
 
 
-def make_face(value, name):
+def make_face(rank, value, name):
     s = SUPERSAMPLE
     image = Image.new("RGB", (WIDTH*s, HEIGHT*s), FACE_BG)
+    if rank in FIGURES:
+        paste_feathered(image, reference(FIGURES[rank]),
+                        tuple(v * s for v in FIGURE_BOX), 12 * s)
     ink = Image.new("RGB", image.size, FACE_BG)
     draw = ImageDraw.Draw(ink)
     color = RED if name in ("Diamonds", "Hearts") else BLACK
     centered_text(draw, ((CORNER_X + CORNER_WIDTH/2)*s, (CORNER_Y + 32)*s),
                   value, font(CORNER_FONT_SIZE), color)
     suit(draw, name, ((CORNER_X + (CORNER_WIDTH-CORNER_SUIT_SIZE)/2)*s,
-                     113*s, CORNER_SUIT_SIZE*s, CORNER_SUIT_SIZE*s), color)
+                     (CORNER_Y + 81)*s, CORNER_SUIT_SIZE*s, CORNER_SUIT_SIZE*s), color)
     # Rotate the entire corner layer: exact placement and matching typography.
-    image.paste(ink)
+    # Both corners go on top of the figure through masks, never as a full paste.
+    plain = Image.new("RGB", image.size, FACE_BG)
+    image.paste(ink, (0, 0), ImageChops.difference(ink, plain).convert("L").point(lambda p: 255 if p else 0))
     flipped = ink.transpose(Image.Transpose.ROTATE_180)
     mask = ImageChops.difference(flipped, Image.new("RGB", image.size, FACE_BG)).convert("L")
     # Use a binary mask so color is not multiplied by antialiasing twice.
     image.paste(flipped, (0, 0), mask.point(lambda p: 255 if p else 0))
     draw = ImageDraw.Draw(image)
-    centered_text(draw, (WIDTH*s/2, 284*s), value, font(CENTER_FONT_SIZE), color)
-    suit(draw, name, ((WIDTH-CENTER_SUIT_SIZE)*s/2, 410*s,
-                     CENTER_SUIT_SIZE*s, CENTER_SUIT_SIZE*s), color)
+    if rank not in FIGURES:
+        centered_text(draw, (WIDTH*s/2, 284*s), value, font(CENTER_FONT_SIZE), color)
+        suit(draw, name, ((WIDTH-CENTER_SUIT_SIZE)*s/2, 410*s,
+                         CENTER_SUIT_SIZE*s, CENTER_SUIT_SIZE*s), color)
     result = downsample(image)
-    # Including the Lanczos fringe, every piece of ink stays inside the safe area.
-    bbox = ImageChops.difference(result, Image.new("RGB", result.size, FACE_BG)).getbbox()
+    # Including the Lanczos fringe, every piece of ink stays inside the safe area
+    # (differences of a few levels are painted parchment, not ink).
+    diff = ImageChops.difference(result, Image.new("RGB", result.size, FACE_BG)).convert("L")
+    bbox = diff.point(lambda p: 255 if p > 12 else 0).getbbox()
     if not bbox or min(bbox[0], bbox[1], WIDTH-bbox[2], HEIGHT-bbox[3]) < SAFE_MARGIN:
         raise RuntimeError(f"Unsafe face content bounds: {value} {name}: {bbox}")
     return result
 
 
 def make_back():
+    """Parchment, burgundy frame (180-degree symmetric) and the wax seal (D-97).
+
+    The seal's scales are upright, so the back is not rotation-symmetric; every
+    card uses the same texture orientation, so no card can be told apart.
+    """
     s = SUPERSAMPLE
-    image = Image.new("RGB", (WIDTH*s, HEIGHT*s), BURGUNDY)
+    image = Image.new("RGB", (WIDTH*s, HEIGHT*s), FACE_BG)
     draw = ImageDraw.Draw(image)
-    for inset, thickness in ((30, 5), (42, 2)):
-        draw.rectangle((inset*s, inset*s, (WIDTH-inset)*s, (HEIGHT-inset)*s),
-                       outline=CREAM, width=thickness*s)
-    # Original staggered lattice of open diamonds and square knots.
-    for row, cy in enumerate(range(88, HEIGHT-65, 48)):
-        for cx in range(84 + (row % 2)*24, WIDTH-60, 48):
-            coords = [(cx*s, (cy-17)*s), ((cx+17)*s, cy*s),
-                      (cx*s, (cy+17)*s), ((cx-17)*s, cy*s), (cx*s, (cy-17)*s)]
-            draw.line(coords, fill=BACK_ACCENT, width=3*s)
-            draw.rectangle(((cx-3)*s, (cy-3)*s, (cx+3)*s, (cy+3)*s), fill=CREAM)
-    image = downsample(image)
-    # Mirror the top pixel rows after filtering. This construction guarantees
-    # byte-exact 180-degree symmetry, including borders and antialiasing.
-    top = image.crop((0, 0, WIDTH, HEIGHT//2))
-    image.paste(top.transpose(Image.Transpose.ROTATE_180), (0, HEIGHT//2))
-    if image.tobytes() != image.transpose(Image.Transpose.ROTATE_180).tobytes():
-        raise RuntimeError("Back is not pixel-exact rotationally symmetric")
-    return image
+    for inset, thickness, color in ((20, 22, BURGUNDY), (50, 3, BURGUNDY), (58, 2, BACK_GOLD)):
+        draw.rounded_rectangle((inset*s, inset*s, (WIDTH-inset)*s, (HEIGHT-inset)*s),
+                               radius=(14 if inset == 20 else 8)*s,
+                               outline=color, width=thickness*s)
+    # Small diamonds at the four inner corners and mid-sides of the frame.
+    for cx, cy in ((76, 76), (WIDTH-76, 76), (76, HEIGHT-76), (WIDTH-76, HEIGHT-76),
+                   (WIDTH//2, 50), (WIDTH//2, HEIGHT-50), (50, HEIGHT//2), (WIDTH-50, HEIGHT//2)):
+        r = 9
+        draw.polygon([(cx*s, (cy-r)*s), ((cx+r)*s, cy*s), (cx*s, (cy+r)*s), ((cx-r)*s, cy*s)], fill=BURGUNDY)
+    seal = reference("dos-sceau.png")
+    diff = ImageChops.difference(seal, Image.new("RGB", seal.size, FACE_BG)).convert("L")
+    left, top, right, bottom = diff.point(lambda p: 255 if p > 20 else 0).getbbox()
+    pad = (right - left) // 10   # keep the soft shadow
+    seal = seal.crop((max(0, left-pad), max(0, top-pad), min(seal.width, right+pad), min(seal.height, bottom+pad)))
+    w = SEAL_WIDTH * s
+    h = round(seal.height * w / seal.width)
+    cx, cy = WIDTH*s//2, HEIGHT*s//2
+    paste_feathered(image, seal, (cx - w//2, cy - h//2, cx + w//2, cy + h//2), 10 * s)
+    return downsample(image)
 
 
 def png_bytes(image):
@@ -169,7 +214,7 @@ def png_bytes(image):
 
 
 def generate():
-    result = {f"{rank}_{name}.png": png_bytes(make_face(value, name))
+    result = {f"{rank}_{name}.png": png_bytes(make_face(rank, value, name))
               for name in SUITS for rank, value in RANKS}
     result["Back.png"] = png_bytes(make_back())
     return result
@@ -219,9 +264,6 @@ def main():
     images = {name: Image.open(BytesIO(data)).copy() for name, data in first.items()}
     if any(im.size != (WIDTH, HEIGHT) or im.mode != "RGB" for im in images.values()):
         raise RuntimeError("All textures must be 504 x 704 RGB (opaque)")
-    back = images["Back.png"]
-    if back.tobytes() != back.transpose(Image.Transpose.ROTATE_180).tobytes():
-        raise RuntimeError("Encoded back symmetry check failed")
     OUTPUT.mkdir(parents=True, exist_ok=True)
     unexpected = {p.name for p in OUTPUT.glob("*.png")} - expected
     if unexpected:
@@ -237,7 +279,7 @@ def main():
     contact(images, REVIEW/"contact_64px.png", 64, False)
     fan(images, REVIEW/"fan.png")
     print(f"PASS: 53 exact filenames; 53 distinct SHA-256 hashes; 504x704 opaque RGB.")
-    print("PASS: two generations have identical PNG bytes; back equals its 180-degree rotation.")
+    print("PASS: two generations have identical PNG bytes.")
     print(f"PASS: face ink stays >= {SAFE_MARGIN}px from edges; written files verified.")
     print(f"Textures: {OUTPUT}")
     print(f"Review sheets: {REVIEW}")

@@ -34,7 +34,7 @@ namespace Dubito.Tests
             var model = ActionPanelModel.From(view, 2, CardRank.Queen);
             Assert.That(model.Visible, Is.True);
             Assert.That(model.ChooseRank, Is.True);
-            Assert.That(model.Announcement, Is.EqualTo("2 × Dame"));
+            Assert.That(model.Announcement, Is.EqualTo("2 × Q"));
             Assert.That(model.CanPlay, Is.True);
             Assert.That(model.CanDoubt, Is.False);
             Assert.That(model.DoubtReason, Is.EqualTo("Rien à douter : le tas est vide"));
@@ -56,7 +56,7 @@ namespace Dubito.Tests
             var view = session.CurrentView;
             var model = ActionPanelModel.From(view, 2, CardRank.King);
             Assert.That(model.ChooseRank, Is.False);
-            Assert.That(model.Announcement, Is.EqualTo("2 × Dame"));
+            Assert.That(model.Announcement, Is.EqualTo("2 × Q"));
             AssertActions(view, model);
             Assert.That(model.HighlightDoubt, Is.True);
             session.Doubt();

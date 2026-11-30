@@ -6,7 +6,7 @@ namespace Dubito.Tests
 {
     public sealed class CardNamesTests
     {
-        [TestCase(CardRank.Ace, "As")]
+        [TestCase(CardRank.Ace, "A")]
         [TestCase(CardRank.Two, "2")]
         [TestCase(CardRank.Three, "3")]
         [TestCase(CardRank.Four, "4")]
@@ -16,19 +16,19 @@ namespace Dubito.Tests
         [TestCase(CardRank.Eight, "8")]
         [TestCase(CardRank.Nine, "9")]
         [TestCase(CardRank.Ten, "10")]
-        [TestCase(CardRank.Jack, "Valet")]
-        [TestCase(CardRank.Queen, "Dame")]
-        [TestCase(CardRank.King, "Roi")]
-        public void FrenchRank(CardRank rank, string name) => Assert.That(CardNames.Rank(rank), Is.EqualTo(name));
+        [TestCase(CardRank.Jack, "J")]
+        [TestCase(CardRank.Queen, "Q")]
+        [TestCase(CardRank.King, "K")]
+        public void RankLetter(CardRank rank, string name) => Assert.That(CardNames.Rank(rank), Is.EqualTo(name));
 
         [Test]
         public void PlayerNamesAndPlurals()
         {
             Assert.That(CardNames.PlayerName(0), Is.EqualTo("Joueur 1"));
             Assert.That(CardNames.PlayerName(5), Is.EqualTo("Joueur 6"));
-            Assert.That(CardNames.RankPlural(CardRank.Ace, 3), Is.EqualTo("As"));
-            Assert.That(CardNames.RankPlural(CardRank.Queen, 3), Is.EqualTo("Dames"));
-            Assert.That(CardNames.RankPlural(CardRank.King, 1), Is.EqualTo("Roi"));
+            Assert.That(CardNames.RankPlural(CardRank.Ace, 3), Is.EqualTo("A"));
+            Assert.That(CardNames.RankPlural(CardRank.Queen, 3), Is.EqualTo("Q"));
+            Assert.That(CardNames.RankPlural(CardRank.King, 1), Is.EqualTo("K"));
         }
     }
 }

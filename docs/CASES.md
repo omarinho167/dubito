@@ -24,10 +24,10 @@ Notation : J1, J2, J3… dans l'ordre du tour. « Tas : 5 (valeur 7) » = 5 cart
 
 | ID | Situation | Action | Résultat attendu | Règle |
 |---|---|---|---|---|
-| C-PLA-01 | J1 actif, tas vide | Pose 2 cartes, annonce « 2 × Dame » | Tas : 2 (valeur D), J2 actif | §4.1 |
+| C-PLA-01 | J1 actif, tas vide | Pose 2 cartes, annonce « 2 × Q » | Tas : 2 (valeur Q), J2 actif | §4.1 |
 | C-PLA-02 | Tas vide | Annonce une valeur sans en avoir aucune en main | Accepté (ouverture libre) | §4.1 |
 | C-PLA-03 | Tas : 2 (valeur D) | J2 pose 1 carte annoncée « 1 × 5 » | Refusé : l'annonce doit être la valeur de manche | §4.1 |
-| C-PLA-04 | Tas : 2 (valeur D) | J2 pose 3 cartes (un 4, un 9, une D) | Accepté, annonce « 3 × Dame ». Tas : 5 | §4.1 |
+| C-PLA-04 | Tas : 2 (valeur Q) | J2 pose 3 cartes (un 4, un 9, une Q) | Accepté, annonce « 3 × Q ». Tas : 5 | §4.1 |
 | C-PLA-05 | Joueur actif | Pose 0 carte | Refusé | §4.1 |
 | C-PLA-06 | Joueur actif | Pose 5 cartes | Refusé | §4.1 |
 | C-PLA-07 | Joueur actif | Pose une carte qu'il n'a pas en main | Refusé, resynchronisation | §8 |

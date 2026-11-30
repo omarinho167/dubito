@@ -9,7 +9,7 @@
 | Question | Réponse V1 |
 |---|---|
 | Joueurs | 2 à 6 |
-| Paquet | 52 cartes, sans joker. Seule la valeur compte (A, 2…10, V, D, R), jamais la couleur. |
+| Paquet | 52 cartes, sans joker. Seule la valeur compte (A, 2…10, J, Q, K), jamais la couleur. Les textes écrivent toujours la lettre (« 3 × Q »). |
 | Distribution | Toutes les cartes sont distribuées, certains peuvent avoir une carte de plus. |
 | But | Être le premier à vider sa main et survivre au dernier doute. |
 | Poser | 1 à 4 cartes face cachée. **Le nombre est vrai et visible**, seule la valeur peut être un mensonge. |
@@ -63,7 +63,7 @@ Les autres joueurs ne peuvent rien faire. Pendant une révélation ou une fois l
 ### 4.1 Jouer
 
 - Choisir 1 à 4 cartes de sa main et les poser face cachée sur le tas.
-- **Tas vide (ouverture)** : le joueur annonce une valeur, n'importe laquelle de A à R, même s'il n'en a aucune.
+- **Tas vide (ouverture)** : le joueur annonce une valeur, n'importe laquelle de A à K, même s'il n'en a aucune.
   Elle devient la valeur de manche.
 - **Tas non vide** : l'annonce porte obligatoirement sur la valeur de manche.
 - Le nombre de cartes annoncé est **toujours** le nombre réellement posé : tout le monde le voit.

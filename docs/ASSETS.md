@@ -12,7 +12,7 @@
 | **Table** | Ronde, plateau + pied central, couleur unie (tapis de jeu). | Formes simples (Unity ou Blender) | Codex |
 | **Chaise** | Une chaise, dupliquée pour les 6 places. **Test** : modélisée d'après des photos du propriétaire (D-41). Repli : formes simples. | Blender, d'après photos | Codex (photos : propriétaire) |
 | **Carte (modèle)** | Carte fine aux coins arrondis, une face recto et une face verso (deux matériaux). | Blender | Codex |
-| **Faces des cartes** | 52 faces + 1 dos. Valeurs françaises (A, 2…10, V, D, R) en grand au centre et en petit dans deux coins opposés (lisibles en éventail) ; symboles ♣ ♦ ♥ ♠, rouges pour ♦ ♥, noirs pour ♣ ♠ (le symbole suffit, UX §8). Dos original et symétrique, aucun motif emprunté. | Générées par script (D-42) | Codex |
+| **Faces des cartes** | 52 faces + 1 dos. Valeurs A, 2…10, J, Q, K (RULES §1) en grand au centre et en petit dans deux coins opposés (lisibles en éventail) ; pour J, Q, K, la figure illustrée remplace la valeur au centre (greffier, avocate, juge, D-97), sources dans `art/cards/ref/` ; symboles ♣ ♦ ♥ ♠, rouges pour ♦ ♥, noirs pour ♣ ♠ (le symbole suffit, UX §8). Dos : parchemin crème, cadre bordeaux, sceau de cire au centre (D-97). | Générées par script (D-42) | Codex |
 | **Adversaires** | Mannequin **Y Bot** de Mixamo, un par siège, teinté de la couleur du siège, assis au repos. | Mixamo (Adobe), téléchargé par le propriétaire (D-43) | Propriétaire → Claude (import) |
 | **Animations** | Assis au repos (obligatoire) + 2 ou 3 réactions assises (penser, rire, désapprouver). | Mixamo | Propriétaire → Claude |
 | **Interface** | Panneau d'action, annonce, chronos, bannières, noms. Police par défaut de TextMesh Pro (Liberation Sans, licence OFL). | Unity uGUI | Claude |
