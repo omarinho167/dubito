@@ -1,0 +1,14 @@
+{
+  "triangles": 206427,
+  "vertices": 165092,
+  "source_bones": 66,
+  "dimensions": [
+    1.2237746715545654,
+    0.4648192524909973,
+    1.820000171661377
+  ],
+  "weights_sha256_before": "71b6d3be26ee817223a20667f2c890a9bd86660f1defa38a6349d6856d4a865b",
+  "weights_sha256_after": "71b6d3be26ee817223a20667f2c890a9bd86660f1defa38a6349d6856d4a865b",
+  "max_influences": 4,
+  "unweighted": 0
+}
