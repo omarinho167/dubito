@@ -1,0 +1,8 @@
+{
+  "stage_source_z": -0.256990909576416,
+  "desk_width_source": 1.4290160536766052,
+  "desk_width_m": 2.6,
+  "stage_height_m": 0.3,
+  "desk_above_stage_m": 1.2,
+  "public_side": "Blender -Y / Unity +Z"
+}

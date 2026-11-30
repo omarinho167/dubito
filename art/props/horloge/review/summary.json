@@ -1,0 +1,93 @@
+{
+  "asset": "Horloge",
+  "triangles": 2792,
+  "dimensions_blender_m": [
+    0.44999998807907104,
+    0.07000001519918442,
+    0.44999998807907104
+  ],
+  "min": [
+    -0.22499999403953552,
+    -0.024000000208616257,
+    -0.22499999403953552
+  ],
+  "max": [
+    0.22499999403953552,
+    0.04600001499056816,
+    0.22499999403953552
+  ],
+  "objects": [
+    {
+      "name": "SM_Horloge_Frame",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "M_Horloge_Laiton"
+      ]
+    },
+    {
+      "name": "SM_Horloge_Dial",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "M_Horloge_Cadran"
+      ]
+    },
+    {
+      "name": "SM_Horloge_Back",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "M_Horloge_Dos"
+      ]
+    },
+    {
+      "name": "HourHand",
+      "origin": [
+        0.0,
+        -0.009999999776482582,
+        0.0
+      ],
+      "materials": [
+        "M_Horloge_Aiguilles"
+      ]
+    },
+    {
+      "name": "MinuteHand",
+      "origin": [
+        0.0,
+        -0.017000000923871994,
+        0.0
+      ],
+      "materials": [
+        "M_Horloge_Aiguilles"
+      ]
+    },
+    {
+      "name": "SM_Horloge_Arbor",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "M_Horloge_Laiton"
+      ]
+    }
+  ],
+  "qa_pass": true,
+  "qa_errors": [],
+  "qa_warnings": [
+    "hidden back-to-back faces: HourHand<->SM_Horloge_Arbor (15 pairs) - delete to save tris",
+    "asset lowest point z=-0.225 (not resting on ground plane z=0)"
+  ]
+}

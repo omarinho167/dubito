@@ -1,0 +1,52 @@
+{
+  "asset": "Assets/Dubito/Art/Props/Marteau/Marteau.fbx",
+  "guid": "db65b2a8b2b33b342b5dabd268543ceb",
+  "triangles": 4256,
+  "dimensions": {
+    "x": 0.134,
+    "y": 0.28,
+    "z": 0.11
+  },
+  "min": {
+    "x": -0.067,
+    "y": -0.11,
+    "z": -0.055
+  },
+  "rootScale": "(1.00, 1.00, 1.00)",
+  "rootRotation": "(0.00, 0.00, 0.00)",
+  "hands": [],
+  "meshes": [
+    {
+      "name": "SM_Marteau_Handle",
+      "vertices": 1370,
+      "hasNormals": true,
+      "hasUV": true
+    },
+    {
+      "name": "SM_Marteau_Head",
+      "vertices": 2141,
+      "hasNormals": true,
+      "hasUV": true
+    }
+  ],
+  "materials": [
+    {
+      "name": "M_Marteau_Handle",
+      "shader": "Universal Render Pipeline/Lit",
+      "baseColor": "RGBA(1.000, 1.000, 1.000, 1.000)",
+      "baseMap": "Assets/Dubito/Art/Props/Marteau/T_Marteau_Handle_BC.png",
+      "normalMap": "Assets/Dubito/Art/Props/Marteau/T_Marteau_Handle_N.png",
+      "metallicSmoothnessMap": "Assets/Dubito/Art/Props/Marteau/T_Marteau_Handle_MetallicSmoothness.png",
+      "smoothness": 1.0
+    },
+    {
+      "name": "M_Marteau_Head",
+      "shader": "Universal Render Pipeline/Lit",
+      "baseColor": "RGBA(1.000, 1.000, 1.000, 1.000)",
+      "baseMap": "Assets/Dubito/Art/Props/Marteau/T_Marteau_Head_BC.png",
+      "normalMap": "Assets/Dubito/Art/Props/Marteau/T_Marteau_Head_N.png",
+      "metallicSmoothnessMap": "Assets/Dubito/Art/Props/Marteau/T_Marteau_Head_MetallicSmoothness.png",
+      "smoothness": 1.0
+    }
+  ]
+}

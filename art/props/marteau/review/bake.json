@@ -1,0 +1,26 @@
+[
+  {
+    "ok": true,
+    "device": "OPTIX",
+    "extrusion": 0.01,
+    "res": 2048,
+    "maps": {
+      "normal": "//textures\\T_Marteau_Head_N.png",
+      "basecolor": "//textures\\T_Marteau_Head_BC.png",
+      "roughness": "//textures\\T_Marteau_Head_R.png",
+      "metallic": "//textures\\T_Marteau_Head_M.png"
+    }
+  },
+  {
+    "ok": true,
+    "device": "OPTIX",
+    "extrusion": 0.01,
+    "res": 2048,
+    "maps": {
+      "normal": "//textures\\T_Marteau_Handle_N.png",
+      "basecolor": "//textures\\T_Marteau_Handle_BC.png",
+      "roughness": "//textures\\T_Marteau_Handle_R.png",
+      "metallic": "//textures\\T_Marteau_Handle_M.png"
+    }
+  }
+]

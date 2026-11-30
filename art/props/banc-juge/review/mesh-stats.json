@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "objects": {
+    "SM_BancJuge": {
+      "tris": 14998,
+      "verts": 7497,
+      "materials": 1,
+      "modifiers": [],
+      "uv_maps": 1,
+      "shape_keys": 0
+    }
+  },
+  "total_tris": 14998,
+  "total_verts": 7497,
+  "draw_calls_est": 1,
+  "unique_materials": 1,
+  "textures": [
+    {
+      "name": "T_BancJuge_N",
+      "size": [
+        2048,
+        2048
+      ],
+      "mb": 21.3
+    },
+    {
+      "name": "T_BancJuge_R",
+      "size": [
+        2048,
+        2048
+      ],
+      "mb": 21.3
+    },
+    {
+      "name": "T_BancJuge_BC",
+      "size": [
+        2048,
+        2048
+      ],
+      "mb": 21.3
+    },
+    {
+      "name": "T_BancJuge_M",
+      "size": [
+        2048,
+        2048
+      ],
+      "mb": 21.3
+    }
+  ],
+  "texture_vram_mb_uncompressed": 85.3,
+  "bones": 0,
+  "kind": "prop",
+  "budget": {
+    "name": "pc",
+    "limits": {
+      "char_tris": 150000,
+      "prop_tris": 50000,
+      "materials": 6,
+      "tex": 4096,
+      "bones": 300
+    },
+    "over": [],
+    "pass": true
+  }
+}

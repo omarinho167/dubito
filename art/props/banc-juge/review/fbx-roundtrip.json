@@ -1,0 +1,27 @@
+{
+  "file": "unity\\Assets\\Dubito\\Art\\Props\\BancJuge\\BancJuge.fbx",
+  "triangles": 14998,
+  "dimensions_blender_m": [
+    3.462193489074707,
+    1.5792946815490723,
+    1.499552845954895
+  ],
+  "objects": [
+    {
+      "name": "SM_BancJuge",
+      "triangles": 14998,
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "animations": 0,
+  "pass": true
+}

@@ -1,0 +1,48 @@
+{
+  "asset": "Marteau",
+  "triangles": 4256,
+  "dimensions_blender_m": [
+    0.1340000033378601,
+    0.10999999940395355,
+    0.2800000011920929
+  ],
+  "min": [
+    -0.06700000166893005,
+    -0.054999999701976776,
+    -0.10999999940395355
+  ],
+  "max": [
+    0.06700000166893005,
+    0.054999999701976776,
+    0.17000000178813934
+  ],
+  "objects": [
+    {
+      "name": "SM_Marteau_Head",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "M_Marteau_Head"
+      ]
+    },
+    {
+      "name": "SM_Marteau_Handle",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "M_Marteau_Handle"
+      ]
+    }
+  ],
+  "qa_pass": true,
+  "qa_errors": [],
+  "qa_warnings": [
+    "asset lowest point z=-0.11 (not resting on ground plane z=0)"
+  ]
+}

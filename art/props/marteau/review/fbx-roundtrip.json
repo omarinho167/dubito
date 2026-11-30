@@ -1,0 +1,41 @@
+{
+  "file": "unity\\Assets\\Dubito\\Art\\Props\\Marteau\\Marteau.fbx",
+  "triangles": 4256,
+  "dimensions_blender_m": [
+    0.1340000033378601,
+    0.10999999940395355,
+    0.2800000011920929
+  ],
+  "objects": [
+    {
+      "name": "SM_Marteau_Handle",
+      "triangles": 1664,
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "SM_Marteau_Head",
+      "triangles": 2592,
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "animations": 0,
+  "pass": true
+}

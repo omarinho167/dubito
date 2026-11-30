@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "preset": "unity",
+  "format": "fbx",
+  "files": [
+    {
+      "file": "C:\\Users\\sleep\\Desktop\\Dubito\\unity\\Assets\\Dubito\\Art\\Props\\Marteau\\Marteau.fbx",
+      "ok": true,
+      "kb": 327.2,
+      "objects": [
+        "SM_Marteau_Head",
+        "SM_Marteau_Handle"
+      ]
+    }
+  ],
+  "warnings": []
+}

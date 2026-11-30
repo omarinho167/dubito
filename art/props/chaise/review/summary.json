@@ -1,50 +1,35 @@
 {
   "asset": "Chaise",
-  "original_triangles": 6216,
-  "triangles": 6216,
-  "dimensions_m": [
-    0.5232347846031189,
-    0.5501073002815247,
-    1.2025728225708008
+  "triangles": 8000,
+  "dimensions_blender_m": [
+    0.4776287078857422,
+    0.5296542048454285,
+    1.2092655897140503
   ],
-  "pivot": "floor center",
-  "seat_height_m": 0.45,
-  "shade_diameter_m": null,
-  "materials": [
-    "M_Chaise_BoisVerni",
-    "M_Chaise_VeloursRouge"
+  "min": [
+    -0.23884440958499908,
+    -0.26492753624916077,
+    5.5556454753968865e-05
   ],
-  "scale": [
-    1.0,
-    1.0,
-    1.0
+  "max": [
+    0.2387842983007431,
+    0.2647266685962677,
+    1.209321141242981
+  ],
+  "objects": [
+    {
+      "name": "SM_Chaise",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "M_Chaise"
+      ]
+    }
   ],
   "qa_pass": true,
   "qa_errors": [],
-  "qa_warnings": [
-    "hidden back-to-back faces: SM_Chaise (6 pairs) - delete to save tris"
-  ],
-  "source_texture_medians": [
-    [
-      0.29019609093666077,
-      0.12941177189350128,
-      0.03529411926865578
-    ],
-    [
-      0.686274528503418,
-      0.1098039299249649,
-      0.19607844948768616
-    ]
-  ],
-  "cleanup_merged_vertices": 1561,
-  "repairs": [
-    "separated crest side faces from back posts",
-    "reversed closed component normals",
-    "restored upper back wood rail from existing Meshy component",
-    "repaired collapsed UV triangle"
-  ],
-  "mesh_source": "Meshy meshy-t2 + meshy-n1",
-  "credits": 15,
-  "qa_eps_m": 0.001,
-  "qa_contact_tolerance_m": 0.002
+  "qa_warnings": []
 }

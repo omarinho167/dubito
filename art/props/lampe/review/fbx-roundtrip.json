@@ -1,36 +1,41 @@
 {
-  "pass": true,
-  "file": "C:\\Users\\sleep\\Desktop\\Dubito\\unity\\Assets\\Dubito\\Art\\Props\\Lampe\\Lampe.fbx",
-  "dimensions_m": [
+  "file": "unity\\Assets\\Dubito\\Art\\Props\\Lampe\\Lampe.fbx",
+  "triangles": 2896,
+  "dimensions_blender_m": [
     0.44999998807907104,
-    0.4500000476837158,
-    0.4081153869628906
-  ],
-  "min": [
-    -0.22396928071975708,
-    -0.2254873514175415,
-    -0.40811535716056824
-  ],
-  "max": [
-    0.22603070735931396,
-    0.22451268136501312,
-    1.7023818799088986e-08
+    0.44999998807907104,
+    0.3570000231266022
   ],
   "objects": [
     {
       "name": "SM_Lampe",
+      "triangles": 2560,
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
       "scale": [
         1.0,
         1.0,
         1.0
-      ],
-      "rotation": [
-        1.570796251296997,
-        -0.0,
+      ]
+    },
+    {
+      "name": "SM_Lampe_Bulb",
+      "triangles": 336,
+      "origin": [
+        0.0,
+        0.0,
         0.0
       ],
-      "triangles": 3184
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
     }
   ],
-  "animations": 0
+  "animations": 0,
+  "pass": true
 }

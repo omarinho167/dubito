@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "preset": "unity",
+  "format": "fbx",
+  "files": [
+    {
+      "file": "C:\\Users\\sleep\\Desktop\\Dubito\\unity\\Assets\\Dubito\\Art\\Props\\Horloge\\Horloge.fbx",
+      "ok": true,
+      "kb": 226.3,
+      "objects": [
+        "SM_Horloge_Frame",
+        "SM_Horloge_Dial",
+        "SM_Horloge_Back",
+        "HourHand",
+        "MinuteHand",
+        "SM_Horloge_Arbor"
+      ]
+    }
+  ],
+  "warnings": []
+}

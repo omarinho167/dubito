@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "preset": "unity",
+  "format": "fbx",
+  "files": [
+    {
+      "file": "C:\\Users\\sleep\\Desktop\\Dubito\\unity\\Assets\\Dubito\\Art\\Props\\BancJuge\\BancJuge.fbx",
+      "ok": true,
+      "kb": 1235.6,
+      "objects": [
+        "SM_BancJuge"
+      ]
+    }
+  ],
+  "warnings": []
+}

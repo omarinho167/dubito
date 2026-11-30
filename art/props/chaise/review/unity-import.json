@@ -1,0 +1,37 @@
+{
+  "asset": "Assets/Dubito/Art/Props/Chaise/Chaise.fbx",
+  "guid": "5c4fc9bbb8504ab489a835eef3f1b164",
+  "triangles": 8000,
+  "dimensions": {
+    "x": 0.4776287,
+    "y": 1.20926559,
+    "z": 0.5296542
+  },
+  "min": {
+    "x": -0.2387843,
+    "y": 5.555153e-05,
+    "z": -0.264726669
+  },
+  "rootScale": "(1.00, 1.00, 1.00)",
+  "rootRotation": "(0.00, 0.00, 0.00)",
+  "hands": [],
+  "meshes": [
+    {
+      "name": "SM_Chaise",
+      "vertices": 6946,
+      "hasNormals": true,
+      "hasUV": true
+    }
+  ],
+  "materials": [
+    {
+      "name": "M_Chaise",
+      "shader": "Universal Render Pipeline/Lit",
+      "baseColor": "RGBA(1.000, 1.000, 1.000, 1.000)",
+      "baseMap": "Assets/Dubito/Art/Props/Chaise/T_Chaise_BC.png",
+      "normalMap": "Assets/Dubito/Art/Props/Chaise/T_Chaise_N.png",
+      "metallicSmoothnessMap": "Assets/Dubito/Art/Props/Chaise/T_Chaise_MetallicSmoothness.png",
+      "smoothness": 1.0
+    }
+  ]
+}

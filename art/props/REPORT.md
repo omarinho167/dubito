@@ -1,33 +1,21 @@
-# Chaise et lampe — livraison technique du 30 novembre 2026
+﻿# Objets — livraison technique du 30 novembre 2026
 
-Références validées : D-112, `ref/chaise.png` et `ref/lampe.png`.
+3D.2, D-112 à D-114. Cinq FBX à jour dans `unity/Assets/Dubito/Art/Props/<Nom>/<Nom>.fbx`. Validation visuelle du propriétaire encore nécessaire.
 
-| Objet | Triangles | Dimensions L × P × H, mètres | Repère |
-|---|---:|---|---|
-| Chaise | 6 216 | 0,5232 × 0,5501 × 1,2026 | Assise centrale à 0,4500 m ; pivot au sol, centré |
-| Lampe | 3 184 | 0,4500 × 0,4500 × 0,4081 | Abat-jour Ø 0,4500 m ; pivot au sommet de la tige conservée |
+| Objet / planche | Méthode, triangles | Dimensions L × P × H (m) | Textures ; défauts restants |
+|---|---|---|---|
+| [Chaise](chaise/review/comparison.png) | Meshy 7 : 258 362 → **8 000** ; nettoyage voxel 2 mm, décimation, nouveaux UV, cuisson HIGH → jeu OptiX | **0,478 × 0,530 × 1,209** ; assise calibrée à 0,45 ; pivot sol, face +Z Unity | PBR 2K. Pieds tournés ronds conservés. Reflets irréguliers hérités du modèle dense au dos et sur certains montants ; tissu plus lisse et moins rouge que la référence. |
+| [Banc du juge](banc-juge/review/comparison.png) | Meshy 7 : 333 950 → **14 998** ; voxel 4 mm, décimation, nouveaux UV, cuisson HIGH → jeu OptiX | Ensemble **3,462 × 1,579 × 1,500** ; bureau 2,60 de large, haut de 1,20 au-dessus de l’estrade de 0,30 ; pivot sol, face sculptée +Z | PBR 2K. Reflets triangulaires sur les frises latérales, également présents sur la source dense ; intérieur simplifié par Meshy. |
+| [Marteau](marteau/review/comparison.png) | Manuel rainuré rétabli : **4 256** ; tête 48 segments, manche 32 ; veinage procédural cuit sur OptiX | **0,134 × 0,110 × 0,280** ; pivot centre du manche | Deux jeux PBR 2K ; brun chaud dominé par **#6B3F22–#8B5A3C**, variations plus sombres, fini verni. Veinage synthétique ; deux bagues de laiton conservées, contre une bande large sur la référence. |
+| [Horloge](horloge/review/comparison.png) | Manuel conservé : **2 792** ; cadran crème réappliqué, réexporté | **0,450 × 0,070 × 0,450** ; pivot central ; `HourHand` et `MinuteHand` séparées, centrées | Cadran original 2K **#E8DCC0**, autres matériaux unis. Dos simple, aiguilles anguleuses ; sans mécanisme ni animation. |
+| [Lampe](lampe/review/comparison.png) | Manuel : **2 896** ; concordance source/FBX vérifiée, source et export conservés | **0,450 × 0,450 × 0,357** ; pivot sommet de la tige | Trois matériaux unis, sans texture. Tige tronquée selon la référence ; ampoule opaque émissive simplifiée ; facettes possibles en gros plan (40 segments). |
 
-**Meshy : coût prévu 30 crédits, coût effectif 30 crédits** (15 par objet : géométrie `meshy-t2` 5 + texture `meshy-n1` 10). Solde 1 015 → 985. Aucune relance ni génération d'image Meshy. Cibles demandées : 6 000 / 3 000 triangles ; sorties smart topology : 6 216 / 3 184.
+PBR 2K : base color sRGB, normales tangentes OpenGL, roughness et metallic linéaires conservées dans les sources ; Unity utilise base color, normal et R=metallic/A=1−roughness. Matériaux **URP/Lit**. Cuissons **OptiX**, rendus EEVEE GPU ; aucun Cycles CPU.
 
-## Fichiers livrés
+**QA : cinq passes, zéro erreur** sur les maillages du jeu, notamment aucun z-fighting, morceau flottant ou chevauchement UV détecté. Avertissements acceptés : points bas négatifs dus aux pivots du marteau, de l’horloge et de la lampe ; 15 paires de faces opposées au raccord aiguille/axe, nécessaires au recouvrement des pièces indépendantes. Sources denses : contrôles pair à pair limités à 100 000 triangles ; trois sommets très proches sur le HIGH de chaise, absents du modèle de jeu.
 
-- FBX, textures 2K et matériaux URP/Lit associés : `unity/Assets/Dubito/Art/Props/Chaise/` et `Lampe/`, depuis la racine du dépôt.
-- Sources Blender : [chaise/chaise.blend](chaise/chaise.blend), [lampe/lampe.blend](lampe/lampe.blend). Sources Meshy intactes dans leurs sous-dossiers `meshy/` : GLB + FBX et texture extraite. Collection `HIGH` masquée dans chaque blend.
-- Comparaisons référence/rendu : [chaise](chaise/review/comparison.png), [lampe](lampe/review/comparison.png).
-- Planches multi-angles et filaire EEVEE : [chaise](chaise/review/technical-sheet.png), [lampe](lampe/review/technical-sheet.png).
-- Rapports détaillés : `review/qa.json`, `summary.json`, `mesh-stats.json`, `export.json` et `fbx-roundtrip.json` pour chaque objet. Contrôle de l'import réel : `unity-import.json`, `unity-console.json`.
+Réimports des cinq FBX dans un Blender vide et **Unity 6000.3.29f1** : triangles/dimensions concordants, échelles 1, rotations racines nulles, normales/UV présents ; rotation indépendante des aiguilles autour de Z vérifiée. **Zéro erreur console**, aucune compilation en échec ; un avertissement préexistant inchangé. GUID existants conservés, dont Chaise : `5c4fc9bbb8504ab489a835eef3f1b164`. Attributs **Git LFS vérifiés pour 156 binaires**. Ni scène ni prefab modifié ; aucun commit ni staging, aucun processus Blender restant.
 
-## Vérifications et corrections
+Preuves par objet dans `review/` : QA, mesures, cuisson si applicable, réimport FBX/Unity, `comparison.png` et filaire `technical-sheet.png`. Synthèse/SHA-256 : [delivery-manifest.json](delivery-manifest.json) ; console : [unity-console.json](unity-console.json). Scripts courants : [scripts/](scripts/). Chaise t2 déplacée dans `chaise/meshy-t2-ancien/` ; banc t2 conservé dans `banc-juge/meshy-t2-abandon/`. Anciens matériaux/textures Unity inutiles et leurs `.meta` supprimés ; scripts concurrents, doublons et journaux obsolètes retirés.
 
-Sommets dupliqués soudés en préservant les UV, transformations appliquées, palette harmonisée vers bois #8B5A3C, velours #9E2A2B et laiton #C9A24A. Sur la chaise : normales du fronton remises vers l'extérieur, triangle UV du pied réparé, traverse supérieure existante élargie en hauteur pour fermer l'ajour erroné, contacts du fronton séparés pour éviter le scintillement. Sur la lampe : normales lissées suivant le profil de révolution, sans changer la géométrie.
-
-QA `game` passée pour les deux objets avec les tolérances par défaut (coplanarité 1 mm, contact 2 mm) : aucune erreur, aucun z-fighting, morceau flottant, doublon de sommet, face dégénérée, normale inversée ou UV écrasé détecté. Réimport FBX dans Blender : dimensions conservées et zéro animation. Import Unity 6000.3.29f1 : échelle racine (1,1,1), rotation (0,0,0), deux matériaux URP/Lit par objet, dimensions confirmées, zéro erreur console. Les `.meta` proviennent de Unity.
-
-## Défauts et limites restant à examiner
-
-- La lampe conserve de petites irrégularités et facettes Meshy dans le bord de l'abat-jour et les reflets du laiton. L'ampoule Meshy est simplifiée. La lumière Unity sera placée à l'étape 3D.5.
-- La texture Meshy sous l'assise de la chaise présente des étirements, visibles sur la vue de dessous ; l'arrière extrapolé comporte également du velours. Ces zones n'étaient pas décrites par la référence unique.
-- Maillages statiques non étanches : 100 arêtes de bord sur la chaise, 142 sur la lampe. Pas de collision fournie. Leur utilisation comme volumes fermés ou maillages physiques demanderait un traitement dédié.
-- Avertissements QA conservés : 6 paires de faces opposées proches sur la chaise et 5 sur la lampe, aux assemblages et parois fines. Aucun chevauchement de faces dans le même sens détecté. Le point bas négatif de la lampe est attendu pour un pivot en haut de tige.
-
-Validation visuelle du propriétaire encore requise. Aucun placement dans la salle, aucune scène ni prefab modifié, aucun commit. Scripts de préparation confinés à `art/props/`. Références consultées pour l'import : `unity-cli/references/integration-advanced.md`, documentation locale Pipeline `commands/scripts.md`, `blender-export-pipelines/references/unity.md`.
+Crédits journée : chaise t2 + lampe t2 **30** ; banc t2 ×2 **30** (`01a22ccf-cb75-7169-ad01-c9dc6d68ddaf`, `01a22cd0-8cf9-72f4-bc3e-e3d892ffe430`) ; chaise/banc Meshy 7 multivues **60** (`01a22cdf-584c-700b-8440-caf85f75abc5`, `01a22cdf-75ff-7777-8004-442013a2cb51`). **Total 120 ; solde fourni 895. Cette reprise : aucun appel Meshy, 0 crédit.**

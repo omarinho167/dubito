@@ -1,135 +1,313 @@
 {
   "date": "2026-11-30",
-  "reference_approval": "D-112",
-  "geometry_model": "meshy-t2",
-  "texture_model": "meshy-n1",
-  "initial_balance": 1015,
-  "final_balance": 985,
-  "planned_credits": 30,
-  "spent_credits": 30,
-  "free_retries_used": 0,
-  "tasks": {
-    "chaise": {
-      "task_id": "01a22cbd-13e0-72e1-a407-baece57de127",
-      "request_id": "ea647a3e-9151-4d39-b642-1f1ad37f621d",
-      "target_polycount": 6000,
-      "credits": 15
+  "assets": [
+    {
+      "asset": "Chaise",
+      "triangles": 8000,
+      "dimensions_unity_m": {
+        "x": 0.4776287,
+        "y": 1.20926559,
+        "z": 0.5296542
+      },
+      "guid": "5c4fc9bbb8504ab489a835eef3f1b164",
+      "qa_pass": true,
+      "roundtrip_pass": true,
+      "warnings": []
     },
-    "lampe": {
-      "task_id": "01a22cbd-3097-76dd-b06a-964a4a099112",
-      "request_id": "5e49a478-2cb4-4531-9d38-01dd93841ab8",
-      "target_polycount": 3000,
-      "credits": 15
+    {
+      "asset": "BancJuge",
+      "triangles": 14998,
+      "dimensions_unity_m": {
+        "x": 3.46219349,
+        "y": 1.49955285,
+        "z": 1.5792948
+      },
+      "guid": "7b462a3a3e84adb438f489e943e0b5ba",
+      "qa_pass": true,
+      "roundtrip_pass": true,
+      "warnings": []
+    },
+    {
+      "asset": "Marteau",
+      "triangles": 4256,
+      "dimensions_unity_m": {
+        "x": 0.134,
+        "y": 0.28,
+        "z": 0.11
+      },
+      "guid": "db65b2a8b2b33b342b5dabd268543ceb",
+      "qa_pass": true,
+      "roundtrip_pass": true,
+      "warnings": [
+        "asset lowest point z=-0.11 (not resting on ground plane z=0)"
+      ]
+    },
+    {
+      "asset": "Horloge",
+      "triangles": 2792,
+      "dimensions_unity_m": {
+        "x": 0.45,
+        "y": 0.45,
+        "z": 0.0700000152
+      },
+      "guid": "4e21fa27a674dae4aa746b6225287562",
+      "qa_pass": true,
+      "roundtrip_pass": true,
+      "warnings": [
+        "hidden back-to-back faces: HourHand<->SM_Horloge_Arbor (15 pairs) - delete to save tris",
+        "asset lowest point z=-0.225 (not resting on ground plane z=0)"
+      ]
+    },
+    {
+      "asset": "Lampe",
+      "triangles": 2896,
+      "dimensions_unity_m": {
+        "x": 0.45,
+        "y": 0.357,
+        "z": 0.45
+      },
+      "guid": "21323b01db72dde438fc7682d3e15952",
+      "qa_pass": true,
+      "roundtrip_pass": true,
+      "warnings": [
+        "asset lowest point z=-0.357 (not resting on ground plane z=0)"
+      ]
     }
-  },
-  "references": {
-    "chaise": "9b823aa692b9c9d2659c49d6cbeb173d26bbcb79fc34e438c9f738e45702ee9c",
-    "lampe": "296c5ec6204ccd85a2fe3aafae602ffe4a0d2052783f3ef4236da79ae1cbabcf"
-  },
-  "lfs_verified_files": 40,
+  ],
+  "console_errors": 0,
+  "console_warnings": 1,
+  "new_meshy_spend": 0,
+  "reported_daily_meshy_credits": 120,
+  "reported_meshy_balance": 895,
+  "lfs_files": 156,
   "files": [
     {
+      "path": "art/props/banc-juge/banc-juge.blend",
+      "bytes": 29796046,
+      "sha256": "720ec7e6e5aad292c984118f509aa64810fca6ce98b79d6cf60121ad86fc7475"
+    },
+    {
       "path": "art/props/chaise/chaise.blend",
-      "bytes": 7282934,
-      "sha256": "542d16477926f35f0ae601e16909c92106142fcec15b6be652409270697a1aa8"
+      "bytes": 24600885,
+      "sha256": "a4e9b86381c41bb99f60b3c9d6c16686eb358401407163fd207f8adb53bd4345"
     },
     {
-      "path": "art/props/chaise/meshy/chaise.glb",
-      "bytes": 3625988,
-      "sha256": "165a8c6ece578897029537e86a2aacc7befdb3f4d1d10e9899bee586a84e775d"
-    },
-    {
-      "path": "art/props/chaise/review/back.png",
-      "bytes": 443609,
-      "sha256": "4ce0a6a2750c8f79466739e24b7bc7ad4ea074c3580ca500315f6c7850ed72de"
-    },
-    {
-      "path": "art/props/chaise/review/bottom.png",
-      "bytes": 413281,
-      "sha256": "29731a04f4a1c3290ea13f3e9c26a5af4a9a9ec5ab0e55b1083fae7318be115a"
-    },
-    {
-      "path": "art/props/chaise/review/comparison.png",
-      "bytes": 679078,
-      "sha256": "b4be16065d5c2bff63e9b8542a0397b66f736f26349e184a21ec3660f92f5707"
-    },
-    {
-      "path": "art/props/chaise/review/front.png",
-      "bytes": 445359,
-      "sha256": "72bd427f981727a0b0cb2f8f5f2aa8057b7d55b6d49c4a7de88d72f9dddc26a0"
-    },
-    {
-      "path": "art/props/chaise/review/raw_back.png",
-      "bytes": 364154,
-      "sha256": "1bf3405cab82989b3182fdf09c667676013b07fe9f8a21185165ea10a1d33d08"
-    },
-    {
-      "path": "art/props/chaise/review/raw_bottom.png",
-      "bytes": 334983,
-      "sha256": "a5b2d08fc539438c1269e04d4c8e8471d69c87bd287111b00c8de152bb450f70"
-    },
-    {
-      "path": "art/props/chaise/review/raw_front.png",
-      "bytes": 368794,
-      "sha256": "a853c426f9755cbdc4d3fbea4a41b097ba30510c84dc2eefc68eff2a7808198e"
-    },
-    {
-      "path": "art/props/chaise/review/raw_three_quarter.png",
-      "bytes": 395049,
-      "sha256": "5073a0cc780d8c4c4cf5e1c08822b326f4191d588599eaada4729885c587c4fc"
-    },
-    {
-      "path": "art/props/chaise/review/right.png",
-      "bytes": 384914,
-      "sha256": "ab505aa9da1844d1e3e50769f471c9f179d800587e196d1074488ed831434b11"
-    },
-    {
-      "path": "art/props/chaise/review/technical-sheet.png",
-      "bytes": 555062,
-      "sha256": "9c7206618a81746c1609fcb65430291b2e5eb7ee044373a6cff1b6f5ea7d17b9"
-    },
-    {
-      "path": "art/props/chaise/review/three_quarter.png",
-      "bytes": 476975,
-      "sha256": "38a25227c86a1e56c987e9420c2391a7d65bcf01cb6ca1193f6f922168f4502b"
-    },
-    {
-      "path": "art/props/chaise/review/top.png",
-      "bytes": 407258,
-      "sha256": "7c4cb5d98a05f06c0c7bdbc0cb3e6ca09ad4bfa7e11dee7c197afd50e2008276"
-    },
-    {
-      "path": "art/props/chaise/review/wire.png",
-      "bytes": 525199,
-      "sha256": "df5c70a9cfd122159776f06c181a0a89d8db6438faabecd579fa75be7e05e0c0"
-    },
-    {
-      "path": "art/props/chaise/textures/T_Chaise_BaseColor.png",
-      "bytes": 3870070,
-      "sha256": "91d5d0043209cfb959b2c067150e461a673ff58c8bc746bdea6e8cb2943f3fd1"
-    },
-    {
-      "path": "art/props/chaise/meshy/fbx/Meshy_AI_model_20261130_image-to-3d-texture_fbx/Meshy_AI_model_20261130_image-to-3d-texture.fbx",
-      "bytes": 3617852,
-      "sha256": "f1a806ef5c19f04c7136b19f3350729de089d3ac40c7fdbf28697aa98d821d39"
-    },
-    {
-      "path": "art/props/chaise/meshy/fbx/Meshy_AI_model_20261130_image-to-3d-texture_fbx/Meshy_AI_model_20261130_image-to-3d-texture.png",
-      "bytes": 3380109,
-      "sha256": "7d791290dfab190ffd93415d3f23c1a91d36341cc52ab5582164ce4932252482"
-    },
-    {
-      "path": "unity/Assets/Dubito/Art/Props/Chaise/Chaise.fbx",
-      "bytes": 593612,
-      "sha256": "43c9211c600bd58c6de3883d53cbb10df5ec66e01e7ba2da60e4f0554692802f"
-    },
-    {
-      "path": "unity/Assets/Dubito/Art/Props/Chaise/T_Chaise_BaseColor.png",
-      "bytes": 3870070,
-      "sha256": "91d5d0043209cfb959b2c067150e461a673ff58c8bc746bdea6e8cb2943f3fd1"
+      "path": "art/props/horloge/horloge.blend",
+      "bytes": 386212,
+      "sha256": "d384fac00488653a268b3cb937e60c4d9572a68464c4a23cad054b4611de5f6f"
     },
     {
       "path": "art/props/lampe/lampe.blend",
+      "bytes": 158231,
+      "sha256": "b07c1b545414938511ef104004769c7dd335a27d35c1de8536f9d72dfc70b9ca"
+    },
+    {
+      "path": "art/props/marteau/marteau.blend",
+      "bytes": 10100180,
+      "sha256": "4d41d2d849a98832b4d9dc44ef2f4c9f6221592e813c33f5da6f7d40dbf82285"
+    },
+    {
+      "path": "art/props/ref/banc-juge.png",
+      "bytes": 713460,
+      "sha256": "999a0c0e4ee40501b6e4204d6015431fb2c868a9326bc6fa1bf9a45bb4e76f39"
+    },
+    {
+      "path": "art/props/ref/chaise.png",
+      "bytes": 2676363,
+      "sha256": "9b823aa692b9c9d2659c49d6cbeb173d26bbcb79fc34e438c9f738e45702ee9c"
+    },
+    {
+      "path": "art/props/ref/horloge.png",
+      "bytes": 728666,
+      "sha256": "1fecff9eaef1ff8ee0f2ab635524fc9eee436ed07afaf97ee52445e9ce339e89"
+    },
+    {
+      "path": "art/props/ref/lampe.png",
+      "bytes": 2195184,
+      "sha256": "296c5ec6204ccd85a2fe3aafae602ffe4a0d2052783f3ef4236da79ae1cbabcf"
+    },
+    {
+      "path": "art/props/ref/marteau.png",
+      "bytes": 832755,
+      "sha256": "d18d331cbe7d24aa51d886ac85b1441d37514cbe926adb6efb79a79618eeae15"
+    },
+    {
+      "path": "art/props/_gen/banc-dos-20261130152629-1.jpg",
+      "bytes": 413881,
+      "sha256": "5b48e0460d99b02674409611508621c4e8828b40c28c94911ce948efbdc18ec5"
+    },
+    {
+      "path": "art/props/_gen/banc-face-20261130152334-1.jpg",
+      "bytes": 410006,
+      "sha256": "522b55731b0239a78968568c0de1e37acef7f84b9ba9d39f4f1eb0b3d2d976b5"
+    },
+    {
+      "path": "art/props/_gen/banc-juge-20261130150248-1.jpg",
+      "bytes": 342743,
+      "sha256": "cb34b268790ee177e71929ebb1849da1aae23cb2d26f7b3289553b092d7d9b3a"
+    },
+    {
+      "path": "art/props/_gen/banc-profil-20261130152505-1.jpg",
+      "bytes": 395885,
+      "sha256": "18baedafd3602944a6df1a72b08fd151aac4564d5211dcb534ff6d063bc56641"
+    },
+    {
+      "path": "art/props/_gen/chaise-20261130144406-1.jpg",
+      "bytes": 296659,
+      "sha256": "d7aa5fa490875c73edbf2d0a967837397f069d43e55e54167eeb72e9aef1cc10"
+    },
+    {
+      "path": "art/props/_gen/chaise-dos-20261130152151-1.jpg",
+      "bytes": 406288,
+      "sha256": "331d038fd149aab1714a627cd3192277e91ce0373afbcd5fa094407d713d99db"
+    },
+    {
+      "path": "art/props/_gen/chaise-face-20261130151853-1.jpg",
+      "bytes": 379952,
+      "sha256": "8ce1f262464d51e1e1812ebe66127271b67043842735e039e41a4350701d2407"
+    },
+    {
+      "path": "art/props/_gen/chaise-profil-20261130152025-1.jpg",
+      "bytes": 381681,
+      "sha256": "3c1d5521495d3611462daf6ecf8241bd71d2bcad770db82252e8be49a6c52203"
+    },
+    {
+      "path": "art/props/_gen/horloge-20261130150357-1.jpg",
+      "bytes": 347795,
+      "sha256": "d7527ba071b80afa176aaaa718134deddf3f1c0714453686c46fa83669e88026"
+    },
+    {
+      "path": "art/props/_gen/lampe-20261130144519-1.jpg",
+      "bytes": 382004,
+      "sha256": "c7099ceefda6f965a2dae8acf023ebb0815530b81ab4df084ce48b873910ef57"
+    },
+    {
+      "path": "art/props/_gen/marteau-20261130150128-1.jpg",
+      "bytes": 403958,
+      "sha256": "72a6a9b1897357b00e6cbc66a1c0ac8344c0cc09ae996b5609dfcf4dd03514e4"
+    },
+    {
+      "path": "art/props/ref/vues/banc-juge-dos.png",
+      "bytes": 759769,
+      "sha256": "7b527316c66431f6637040e1d50233ccacb51e3022555d12ac5b3c74fc174492"
+    },
+    {
+      "path": "art/props/ref/vues/banc-juge-profil.png",
+      "bytes": 773405,
+      "sha256": "e959b9ffef5fd63d0fd10a463ac4541127833eac089f7d355a45867814871da8"
+    },
+    {
+      "path": "art/props/ref/vues/chaise-dos.png",
+      "bytes": 748241,
+      "sha256": "dedd0a626870608bb46d3d1601923c92b0f62c2337a763a41077aa4c5604b66f"
+    },
+    {
+      "path": "art/props/ref/vues/chaise-face.png",
+      "bytes": 780348,
+      "sha256": "7452d91390a8870315554db232ac3f53c72360d378d5aa44302066a9968e9a7a"
+    },
+    {
+      "path": "art/props/ref/vues/chaise-profil.png",
+      "bytes": 720896,
+      "sha256": "a293e98005222aff10d04246deeaf509494b834202bdee9533da8db0ec7e7df4"
+    },
+    {
+      "path": "art/props/marteau/review/back.png",
+      "bytes": 471714,
+      "sha256": "e99b9e4d721a4b1e2755a6e77bcd7ac20fa059071e58555a85e920559935180e"
+    },
+    {
+      "path": "art/props/marteau/review/bottom.png",
+      "bytes": 417357,
+      "sha256": "d23aae25d4cf60c88dc322a420adb7fdf8ce24f14f1057f7c7bdf6f4aaaefb08"
+    },
+    {
+      "path": "art/props/marteau/review/comparison.png",
+      "bytes": 1022439,
+      "sha256": "7c81cba6f77b80db4b2ae8524abd6b13093cb4620a20c8834481cc9228f47627"
+    },
+    {
+      "path": "art/props/marteau/review/front.png",
+      "bytes": 466521,
+      "sha256": "69fad5a7a8db482bfa4148496f598baf634a7218f10ed6675b8ed9199dcfac74"
+    },
+    {
+      "path": "art/props/marteau/review/right.png",
+      "bytes": 449979,
+      "sha256": "a0f641df8097f8db6ca3e5da554e152702a918912d34bb6ad0678268639703a1"
+    },
+    {
+      "path": "art/props/marteau/review/technical-sheet.png",
+      "bytes": 622139,
+      "sha256": "e911f9cf3e410e4e7de69ff1bf552c2172ecbe442212afabef71b5fc5ad02a6b"
+    },
+    {
+      "path": "art/props/marteau/review/three_quarter.png",
+      "bytes": 492434,
+      "sha256": "e7a6f48afec713f9e4d86f13b53af360f3911cf1b09f011358a695b44c8f3d1f"
+    },
+    {
+      "path": "art/props/marteau/review/top.png",
+      "bytes": 432274,
+      "sha256": "4caed29274fb357a464f1006a26311ce1c0f6025d348830c1ee14f2f375adb43"
+    },
+    {
+      "path": "art/props/marteau/review/wire.png",
+      "bytes": 541840,
+      "sha256": "e13ac636582f42c11ee3093d1f1b1c3657173d412555e0e21b922be458b05ecb"
+    },
+    {
+      "path": "art/props/marteau/textures/T_Marteau_Handle_BC.png",
+      "bytes": 3148737,
+      "sha256": "3312c209362a66cba495350e11017e8bf44e77c31e758d796b1b2a5d4f9ce48e"
+    },
+    {
+      "path": "art/props/marteau/textures/T_Marteau_Handle_M.png",
+      "bytes": 55235,
+      "sha256": "5630edf42913f842e57308503a7e0977e721d09027a12c453b8878c22108cd37"
+    },
+    {
+      "path": "art/props/marteau/textures/T_Marteau_Handle_MetallicSmoothness.png",
+      "bytes": 1367090,
+      "sha256": "ca22c6f6d79c4fb86520fce86f2534704d9d89cb14e1215e80c21b8436db17a5"
+    },
+    {
+      "path": "art/props/marteau/textures/T_Marteau_Handle_N.png",
+      "bytes": 1531535,
+      "sha256": "f4bf82b4bb0581fca768facc25a20dfb9a80d64c7d85d8eada6ce4fa9169a433"
+    },
+    {
+      "path": "art/props/marteau/textures/T_Marteau_Handle_R.png",
+      "bytes": 1270261,
+      "sha256": "0f37d893c7010e4a98b470143d1da57dc716b717c9f60df23d7f10557a5e888d"
+    },
+    {
+      "path": "art/props/marteau/textures/T_Marteau_Head_BC.png",
+      "bytes": 2357469,
+      "sha256": "921f92f70cf5ceffd64835b2ece281d8bd89a99d6c38578e1c3967da1a199779"
+    },
+    {
+      "path": "art/props/marteau/textures/T_Marteau_Head_M.png",
+      "bytes": 91340,
+      "sha256": "fe44899e72ef5d030d64c4f63b6336f071ddde8d7f2a50a0781f78d8589b831b"
+    },
+    {
+      "path": "art/props/marteau/textures/T_Marteau_Head_MetallicSmoothness.png",
+      "bytes": 1107562,
+      "sha256": "de81645c173fe5534fee9fe6afe09bdc97db29be9486b5a7365cfb69749748ee"
+    },
+    {
+      "path": "art/props/marteau/textures/T_Marteau_Head_N.png",
+      "bytes": 508774,
+      "sha256": "2be32b350febc011e84ec6e01478eb3cbbca4ba7e2bff92af301a0e9faf47776"
+    },
+    {
+      "path": "art/props/marteau/textures/T_Marteau_Head_R.png",
+      "bytes": 1020692,
+      "sha256": "5ce463856aff13be9d6232672bfa13a75574c87cff7a70b5624f0528b8b8c6b5"
+    },
+    {
+      "path": "art/props/lampe/meshy/lampe-cleaned-before-D113.blend",
       "bytes": 3546107,
       "sha256": "949513bb45a7d57a4f57fba33a2f0382994c6dc709916d037282f8d680b36814"
     },
@@ -140,71 +318,51 @@
     },
     {
       "path": "art/props/lampe/review/back.png",
-      "bytes": 450194,
-      "sha256": "342e77331cc265acd17f2c149aecdd59d8939aa18d46e7fe34f9e4bfad1423c8"
+      "bytes": 423349,
+      "sha256": "70c243d13bfd70f00dca147c128508458db03aa181d0b8513b140372b4aa3b9d"
     },
     {
       "path": "art/props/lampe/review/bottom.png",
-      "bytes": 594792,
-      "sha256": "1d0c9af60ba2d59ff686410029b2f73c98f4cd79b1632eb3441101174f069f17"
+      "bytes": 615210,
+      "sha256": "b58b7e5bc736892cc33e63cfc769a65ed1e8c373e16c41134920e5152a588e85"
     },
     {
       "path": "art/props/lampe/review/comparison.png",
-      "bytes": 703811,
-      "sha256": "64ebe526646a8e5d23591a23c0c717414f39d6ed4d03aea108a414dedcf9d365"
+      "bytes": 979851,
+      "sha256": "f72a605963075a2b513107e9da933a64823fb0d303aaaa4dfc45a4f905ba5ae9"
     },
     {
       "path": "art/props/lampe/review/front.png",
-      "bytes": 450953,
-      "sha256": "6773af88b43ae22364895f82e44dfba65db81369f8faae7aadfedb07a049179f"
-    },
-    {
-      "path": "art/props/lampe/review/raw_back.png",
-      "bytes": 346021,
-      "sha256": "a1f052af5c6fd1133b05bda71e27d82154e0eab3432e046ced8a318cf1e487d2"
-    },
-    {
-      "path": "art/props/lampe/review/raw_bottom.png",
-      "bytes": 475616,
-      "sha256": "d7cdd9a4cdccd1a229cba5ffe3f1a920b2cdf86115ac85fcf12fde4f733819ae"
-    },
-    {
-      "path": "art/props/lampe/review/raw_front.png",
-      "bytes": 347683,
-      "sha256": "bb9f698cfae7e8274cee0ff8b96f8828337d12f05a28e289d7ed8a629dbcc1e0"
-    },
-    {
-      "path": "art/props/lampe/review/raw_three_quarter.png",
-      "bytes": 369669,
-      "sha256": "308954ec3e7dc2749c4d0bfff801122d71921b94740277e0811007f681eada18"
+      "bytes": 424988,
+      "sha256": "f8ac3bacdc43feeca93404d2feea3919fa71d4cb1685fdaac6de37e778b8175b"
     },
     {
       "path": "art/props/lampe/review/right.png",
-      "bytes": 449756,
-      "sha256": "b624e48f430949aed0f704553e92e421b573afb351602e2769b4bf679c29bae1"
+      "bytes": 431638,
+      "sha256": "d5ade9f25176865aa3ac8bee8bd978fe560806b196b8891e50d1e7231ac38839"
     },
     {
       "path": "art/props/lampe/review/technical-sheet.png",
-      "bytes": 837791,
-      "sha256": "a814b83ec184eaff1eefee86efb2a7bbe27af7974e04bbebbeb1999dc7f0a4a1"
+      "bytes": 771513,
+      "sha256": "ed52617b1b36d74547c6e3bfc331a31ded1eb4b11928fd00d268475e11f3919c"
     },
     {
       "path": "art/props/lampe/review/three_quarter.png",
-      "bytes": 492021,
-      "sha256": "7ba8d66998fb71fe5df71ddf6f0f60f84d1970661fc80c50f72dbdec4c9d6ab6"
+      "bytes": 455653,
+      "sha256": "c05307e38d72008c420c666ee27e184765da0d9060aa48f37a55480674e5a2c0"
     },
     {
       "path": "art/props/lampe/review/top.png",
-      "bytes": 593196,
-      "sha256": "69713bbed2db52f7e70b5d6620b4138bee1f57b515bf7657df87e75f136eece6"
+      "bytes": 567829,
+      "sha256": "f735227bc2cb7327352841901f8d92ec821a99e3a0e07c8b9c948323aee357ed"
     },
     {
       "path": "art/props/lampe/review/wire.png",
-      "bytes": 562680,
-      "sha256": "92d1385734005f9660186ce86566b5e608af242d3f7f9ed2efd96ce4e4d45f74"
+      "bytes": 510489,
+      "sha256": "eec29009054b119b2cdb524b9d8dffc2ca9db53142bd83f89c807005fcdf7a5d"
     },
     {
-      "path": "art/props/lampe/textures/T_Lampe_BaseColor.png",
+      "path": "art/props/lampe/meshy/textures/T_Lampe_BaseColor.png",
       "bytes": 1614440,
       "sha256": "7ad3c6ce622b356d0755697292f2893e059fd1ee6043db5c20c17f022481b0fe"
     },
@@ -219,14 +377,489 @@
       "sha256": "2276784d4f9a5a20df310071de4c7d9bcfb0386efa0e546fb59a5e6cac236fa9"
     },
     {
-      "path": "unity/Assets/Dubito/Art/Props/Lampe/Lampe.fbx",
-      "bytes": 292876,
-      "sha256": "04ef4ba43236573e1fe5516a002461173356b4f09c80eda91967366b9f2e87fb"
+      "path": "art/props/horloge/review/back.png",
+      "bytes": 528940,
+      "sha256": "6c7d898680a1ac9ed863c914663efdfa6c3f8c846ea0a1854db682d9cedbb04e"
     },
     {
-      "path": "unity/Assets/Dubito/Art/Props/Lampe/T_Lampe_BaseColor.png",
-      "bytes": 1614440,
-      "sha256": "7ad3c6ce622b356d0755697292f2893e059fd1ee6043db5c20c17f022481b0fe"
+      "path": "art/props/horloge/review/bottom.png",
+      "bytes": 368233,
+      "sha256": "37ea7c2dbe3a0441c304b6f3037d534998009fc226576b5680e773dfc0c929f1"
+    },
+    {
+      "path": "art/props/horloge/review/comparison.png",
+      "bytes": 1194295,
+      "sha256": "629ff7e313ed974229ebdbd7b0607d19adec7892cfa015ba241ef2dc99d40dba"
+    },
+    {
+      "path": "art/props/horloge/review/front.png",
+      "bytes": 623739,
+      "sha256": "7baf1bc5e187914638ade2455a1c1da73ecc3d841b190a7d19081ca95777f89e"
+    },
+    {
+      "path": "art/props/horloge/review/right.png",
+      "bytes": 380918,
+      "sha256": "e6b02740db108c09411779bbc5ee128ee6519a5d5530c540da6ac267899ab469"
+    },
+    {
+      "path": "art/props/horloge/review/technical-sheet.png",
+      "bytes": 819375,
+      "sha256": "bf3057d6cb1cdcdda56b8051f8fa89b8204b84006b01eecbc583f558790cb6eb"
+    },
+    {
+      "path": "art/props/horloge/review/three_quarter.png",
+      "bytes": 604891,
+      "sha256": "fa6f86c0f2aebdc6c84a31a343418a71161079f6e970e6f04d3cd9e9f5be5ecb"
+    },
+    {
+      "path": "art/props/horloge/review/top.png",
+      "bytes": 371821,
+      "sha256": "4451e94cd853c9da784e1942dde991850c7e79e7d641c912170388c158628c91"
+    },
+    {
+      "path": "art/props/horloge/review/wire.png",
+      "bytes": 696012,
+      "sha256": "b887c80e7a0221a60b5f702310052bd585de1aded9b3bb833892257b3a2e7b4e"
+    },
+    {
+      "path": "art/props/horloge/textures/T_Horloge_Cadran.png",
+      "bytes": 236317,
+      "sha256": "7c5c611ab88525950466fc696c605bd8cd98f496f78391ea8186973d7b38ebff"
+    },
+    {
+      "path": "art/props/chaise/meshy-7/chaise-meshy7.glb",
+      "bytes": 14371692,
+      "sha256": "8cedd90235dc69173c3df5a1e7cfba1efa7aefdefa1c82fc3d9e6d46b4c52d90"
+    },
+    {
+      "path": "art/props/chaise/meshy-7/preview.png",
+      "bytes": 144555,
+      "sha256": "f59bc0e70a04ceaa46e1285a337c01389f1a38ad3a1c2a864c8f6fe9b4757e09"
+    },
+    {
+      "path": "art/props/chaise/meshy-t2-ancien/chaise.blend",
+      "bytes": 7282934,
+      "sha256": "542d16477926f35f0ae601e16909c92106142fcec15b6be652409270697a1aa8"
+    },
+    {
+      "path": "art/props/chaise/meshy-t2-ancien/Chaise.fbx",
+      "bytes": 593612,
+      "sha256": "43c9211c600bd58c6de3883d53cbb10df5ec66e01e7ba2da60e4f0554692802f"
+    },
+    {
+      "path": "art/props/chaise/review/back.png",
+      "bytes": 467284,
+      "sha256": "07acef3c7917ec7b32a5a24a347a26462d9a036df67ce9a4c5e0476e226f7db9"
+    },
+    {
+      "path": "art/props/chaise/review/bottom.png",
+      "bytes": 383093,
+      "sha256": "61219ba03177fe864dbe7763c50a33f780a30e527b4ce5d779b239d0915e242d"
+    },
+    {
+      "path": "art/props/chaise/review/comparison.png",
+      "bytes": 864834,
+      "sha256": "e045a8c63852cd196a5216e74327f8022fc89f22cbb10c72be6f48c9f92dff05"
+    },
+    {
+      "path": "art/props/chaise/review/front.png",
+      "bytes": 477140,
+      "sha256": "84c30a5e16e0cc7748b60f72b779ece834bede7f55d6767f63f8be255a509dad"
+    },
+    {
+      "path": "art/props/chaise/review/right.png",
+      "bytes": 388284,
+      "sha256": "df88090897d82364a88d1ce9973e72adf10413ffee9a2e721582b4001618d58e"
+    },
+    {
+      "path": "art/props/chaise/review/technical-sheet.png",
+      "bytes": 578430,
+      "sha256": "13deeb2a96180c36d3c7a38ee5267e42370761789f1139a885c8f13132fded79"
+    },
+    {
+      "path": "art/props/chaise/review/three_quarter.png",
+      "bytes": 510401,
+      "sha256": "fecd6c1045e72a111abc0425c6ffdf5fd4543a6f1b94471cd87dda22ad2293cc"
+    },
+    {
+      "path": "art/props/chaise/review/top.png",
+      "bytes": 408359,
+      "sha256": "e238bf6df8199a884ea652503d5237d9c3ed567653984c1e943b4e1851b14746"
+    },
+    {
+      "path": "art/props/chaise/review/wire.png",
+      "bytes": 572533,
+      "sha256": "36f7361bfe2543ce7e112ab6994d2de064f5281d7d0cd84a2cafe9ac8ba63a65"
+    },
+    {
+      "path": "art/props/chaise/textures/T_Chaise_BC.001.png",
+      "bytes": 2451270,
+      "sha256": "221a2d87f1c639467b5ccef8190d643169a4d0d89512d603fda9548a90233e03"
+    },
+    {
+      "path": "art/props/chaise/textures/T_Chaise_BC.png",
+      "bytes": 2451242,
+      "sha256": "90f7817e801a358e2d061942674843093b4f0846e3359b48e2160556985cc6b6"
+    },
+    {
+      "path": "art/props/chaise/textures/T_Chaise_M.001.png",
+      "bytes": 56543,
+      "sha256": "84d6f67fd7c4f1b9963b12832f5a0959cddf841bfeab1886b6b5872db547f344"
+    },
+    {
+      "path": "art/props/chaise/textures/T_Chaise_M.png",
+      "bytes": 56543,
+      "sha256": "84d6f67fd7c4f1b9963b12832f5a0959cddf841bfeab1886b6b5872db547f344"
+    },
+    {
+      "path": "art/props/chaise/textures/T_Chaise_MetallicSmoothness.png",
+      "bytes": 1074300,
+      "sha256": "cd2ba4abdfa0486bd0befca9a80b548d75fb524faa52539a70b7ee1b67d7bfb8"
+    },
+    {
+      "path": "art/props/chaise/textures/T_Chaise_N.001.png",
+      "bytes": 2034082,
+      "sha256": "20d77ab70704e2631a6bdd5df7e0536ca073409cad76dbad564a890ed64d0f15"
+    },
+    {
+      "path": "art/props/chaise/textures/T_Chaise_N.png",
+      "bytes": 2529146,
+      "sha256": "fbf9081d61aa97d10b27b01dd9ed0c0fe449f5f552139f77c38cf4ec4d3c75ab"
+    },
+    {
+      "path": "art/props/chaise/textures/T_Chaise_R.001.png",
+      "bytes": 1010231,
+      "sha256": "2c42d5a6d54184744927316ac846b0366e15bef5f242345d9ceb110ddb5c1708"
+    },
+    {
+      "path": "art/props/chaise/textures/T_Chaise_R.png",
+      "bytes": 1010180,
+      "sha256": "5821c74ff90ae75c1b30fb506a89c1313d51d5f40ec6fa62500af3a286dfac1b"
+    },
+    {
+      "path": "art/props/chaise/meshy-t2-ancien/meshy/chaise.glb",
+      "bytes": 3625988,
+      "sha256": "165a8c6ece578897029537e86a2aacc7befdb3f4d1d10e9899bee586a84e775d"
+    },
+    {
+      "path": "art/props/chaise/meshy-t2-ancien/review/back.png",
+      "bytes": 443609,
+      "sha256": "4ce0a6a2750c8f79466739e24b7bc7ad4ea074c3580ca500315f6c7850ed72de"
+    },
+    {
+      "path": "art/props/chaise/meshy-t2-ancien/review/bottom.png",
+      "bytes": 413281,
+      "sha256": "29731a04f4a1c3290ea13f3e9c26a5af4a9a9ec5ab0e55b1083fae7318be115a"
+    },
+    {
+      "path": "art/props/chaise/meshy-t2-ancien/review/comparison.png",
+      "bytes": 679078,
+      "sha256": "b4be16065d5c2bff63e9b8542a0397b66f736f26349e184a21ec3660f92f5707"
+    },
+    {
+      "path": "art/props/chaise/meshy-t2-ancien/review/front.png",
+      "bytes": 445359,
+      "sha256": "72bd427f981727a0b0cb2f8f5f2aa8057b7d55b6d49c4a7de88d72f9dddc26a0"
+    },
+    {
+      "path": "art/props/chaise/meshy-t2-ancien/review/raw_back.png",
+      "bytes": 364154,
+      "sha256": "1bf3405cab82989b3182fdf09c667676013b07fe9f8a21185165ea10a1d33d08"
+    },
+    {
+      "path": "art/props/chaise/meshy-t2-ancien/review/raw_bottom.png",
+      "bytes": 334983,
+      "sha256": "a5b2d08fc539438c1269e04d4c8e8471d69c87bd287111b00c8de152bb450f70"
+    },
+    {
+      "path": "art/props/chaise/meshy-t2-ancien/review/raw_front.png",
+      "bytes": 368794,
+      "sha256": "a853c426f9755cbdc4d3fbea4a41b097ba30510c84dc2eefc68eff2a7808198e"
+    },
+    {
+      "path": "art/props/chaise/meshy-t2-ancien/review/raw_three_quarter.png",
+      "bytes": 395049,
+      "sha256": "5073a0cc780d8c4c4cf5e1c08822b326f4191d588599eaada4729885c587c4fc"
+    },
+    {
+      "path": "art/props/chaise/meshy-t2-ancien/review/right.png",
+      "bytes": 384914,
+      "sha256": "ab505aa9da1844d1e3e50769f471c9f179d800587e196d1074488ed831434b11"
+    },
+    {
+      "path": "art/props/chaise/meshy-t2-ancien/review/source-back.png",
+      "bytes": 254980,
+      "sha256": "83e98d482e6a09a539c19a63c43f0ca990b5f2d8d101152790b90269458346dc"
+    },
+    {
+      "path": "art/props/chaise/meshy-t2-ancien/review/source-front.png",
+      "bytes": 273651,
+      "sha256": "3d5ead15ef535a50aef403185d5b1e4f4e916fae22cefce770212c0a1dc59777"
+    },
+    {
+      "path": "art/props/chaise/meshy-t2-ancien/review/source-side.png",
+      "bytes": 222948,
+      "sha256": "e1ea3d4d6a20566ae9f578eb16d9720f9bc87ac0ea1d5bb7f73f81a1d34239e4"
+    },
+    {
+      "path": "art/props/chaise/meshy-t2-ancien/review/technical-sheet.png",
+      "bytes": 555062,
+      "sha256": "9c7206618a81746c1609fcb65430291b2e5eb7ee044373a6cff1b6f5ea7d17b9"
+    },
+    {
+      "path": "art/props/chaise/meshy-t2-ancien/review/three_quarter.png",
+      "bytes": 476975,
+      "sha256": "38a25227c86a1e56c987e9420c2391a7d65bcf01cb6ca1193f6f922168f4502b"
+    },
+    {
+      "path": "art/props/chaise/meshy-t2-ancien/review/top.png",
+      "bytes": 407258,
+      "sha256": "7c4cb5d98a05f06c0c7bdbc0cb3e6ca09ad4bfa7e11dee7c197afd50e2008276"
+    },
+    {
+      "path": "art/props/chaise/meshy-t2-ancien/review/wire.png",
+      "bytes": 525199,
+      "sha256": "df5c70a9cfd122159776f06c181a0a89d8db6438faabecd579fa75be7e05e0c0"
+    },
+    {
+      "path": "art/props/chaise/meshy-t2-ancien/textures/T_Chaise_BaseColor.png",
+      "bytes": 3870070,
+      "sha256": "91d5d0043209cfb959b2c067150e461a673ff58c8bc746bdea6e8cb2943f3fd1"
+    },
+    {
+      "path": "art/props/chaise/meshy-t2-ancien/unity-t2/T_Chaise_BaseColor.png",
+      "bytes": 3870070,
+      "sha256": "91d5d0043209cfb959b2c067150e461a673ff58c8bc746bdea6e8cb2943f3fd1"
+    },
+    {
+      "path": "art/props/chaise/meshy-t2-ancien/meshy/fbx/Meshy_AI_model_20261130_image-to-3d-texture_fbx/Meshy_AI_model_20261130_image-to-3d-texture.fbx",
+      "bytes": 3617852,
+      "sha256": "f1a806ef5c19f04c7136b19f3350729de089d3ac40c7fdbf28697aa98d821d39"
+    },
+    {
+      "path": "art/props/chaise/meshy-t2-ancien/meshy/fbx/Meshy_AI_model_20261130_image-to-3d-texture_fbx/Meshy_AI_model_20261130_image-to-3d-texture.png",
+      "bytes": 3380109,
+      "sha256": "7d791290dfab190ffd93415d3f23c1a91d36341cc52ab5582164ce4932252482"
+    },
+    {
+      "path": "art/props/banc-juge/meshy-7/banc-juge-meshy7.glb",
+      "bytes": 16986572,
+      "sha256": "464ac847dc3adc8002d0a285baaddd0ffb606043e0cf36041ac45563ea9a20e7"
+    },
+    {
+      "path": "art/props/banc-juge/meshy-7/preview.png",
+      "bytes": 142272,
+      "sha256": "b9f30ffbc118c424b3cd5bbdc3726fc977e5adbad14a137e041a1348268fab27"
+    },
+    {
+      "path": "art/props/banc-juge/review/back.png",
+      "bytes": 495648,
+      "sha256": "2554f3dcc6aa71c4c47471c45849cec3b51a93b334609b4f54ef7d1eabb9fae0"
+    },
+    {
+      "path": "art/props/banc-juge/review/bottom.png",
+      "bytes": 431212,
+      "sha256": "010b1398757a80ad3d3158924f6d92cc0a8dc7b2c5968018d55e007bc1e5171f"
+    },
+    {
+      "path": "art/props/banc-juge/review/comparison.png",
+      "bytes": 900426,
+      "sha256": "a2acdd7822c348bb1a46d50e6888a146fac3eefde65595bb2d7905741147e37b"
+    },
+    {
+      "path": "art/props/banc-juge/review/front.png",
+      "bytes": 483955,
+      "sha256": "399a1c6c0a8bcebc0f7900c91dd09377e4dd611acb2563eaf7938fe7b5ac2d2e"
+    },
+    {
+      "path": "art/props/banc-juge/review/right.png",
+      "bytes": 388107,
+      "sha256": "151718611da7d329796155deb5ac016c48d0acc34ece1200a88e9bab05e30647"
+    },
+    {
+      "path": "art/props/banc-juge/review/technical-sheet.png",
+      "bytes": 703740,
+      "sha256": "b299497f858b030241a808433ab15f9ee02d024ea57ca4427fa40c9bd5cf3ffd"
+    },
+    {
+      "path": "art/props/banc-juge/review/three_quarter.png",
+      "bytes": 541347,
+      "sha256": "a78fe62a5d8179e5779c9cbcbcf00e93423db09402f17397f2ede05e19e0310e"
+    },
+    {
+      "path": "art/props/banc-juge/review/top.png",
+      "bytes": 496669,
+      "sha256": "4ee83dbdb738a8f6698bd5ff885202076f49dab09ff2555a77cc4eb0670fb4c7"
+    },
+    {
+      "path": "art/props/banc-juge/review/wire.png",
+      "bytes": 579314,
+      "sha256": "8e6199099894580321d24022eedced6fbaf645dbaed34fc93ff14c5023d71c9a"
+    },
+    {
+      "path": "art/props/banc-juge/textures/T_BancJuge_BC.png",
+      "bytes": 3057880,
+      "sha256": "48143cb66c29bbf59217980623f2675e3cc3aaa61515de34c22c819e2994a61b"
+    },
+    {
+      "path": "art/props/banc-juge/textures/T_BancJuge_M.png",
+      "bytes": 57638,
+      "sha256": "c255433280b2271cf1bae2925cff25684505e51d1aef8505a35000cc7777b4a1"
+    },
+    {
+      "path": "art/props/banc-juge/textures/T_BancJuge_MetallicSmoothness.png",
+      "bytes": 1369086,
+      "sha256": "e4d17a61d72efae07bf6dfa501f3aa8520a6d0c5542287ec96014d2cd407cbba"
+    },
+    {
+      "path": "art/props/banc-juge/textures/T_BancJuge_N.png",
+      "bytes": 3117556,
+      "sha256": "ec035588010330fa78ba87791c953880eb6292019b3f938870266e0fc5e13593"
+    },
+    {
+      "path": "art/props/banc-juge/textures/T_BancJuge_R.png",
+      "bytes": 1286159,
+      "sha256": "9a54aea742f7224646db471103a2021081aaee06da96af3b7675d2405c353f46"
+    },
+    {
+      "path": "art/props/banc-juge/meshy-t2-abandon/meshy/banc-juge.glb",
+      "bytes": 3661112,
+      "sha256": "9c92d6c8fe41ed93e21bf230fd4ef29dcced44fec39819f44bb39db3f0acd1f2"
+    },
+    {
+      "path": "art/props/banc-juge/meshy-t2-abandon/review/raw-back.png",
+      "bytes": 540611,
+      "sha256": "3a4d3eeca7eb596edd299d9419efa7050752006ae6547d7ced3b4ee3de606a32"
+    },
+    {
+      "path": "art/props/banc-juge/meshy-t2-abandon/review/raw-front.png",
+      "bytes": 515614,
+      "sha256": "e171ef6932d0fc2144120248fe1a54182e86d15c898bc8ea670ddde03944521d"
+    },
+    {
+      "path": "art/props/banc-juge/meshy-t2-abandon/review/raw-three-quarter.png",
+      "bytes": 586331,
+      "sha256": "3624647908507031254bf6eb1e1aa0b1214be6729a474ab78666cc0a54623b04"
+    },
+    {
+      "path": "art/props/banc-juge/meshy-t2-abandon/meshy/fbx/Meshy_AI_model_20261130_image-to-3d-texture_fbx/Meshy_AI_model_20261130_image-to-3d-texture.fbx",
+      "bytes": 3661100,
+      "sha256": "78e77b9833ee45b8abd89bb71a175dd8b9e3ecc909784599830c68fcd1a9906d"
+    },
+    {
+      "path": "art/props/banc-juge/meshy-t2-abandon/meshy/fbx/Meshy_AI_model_20261130_image-to-3d-texture_fbx/Meshy_AI_model_20261130_image-to-3d-texture.png",
+      "bytes": 3268268,
+      "sha256": "36d33b185536b4fe5b8dbb88a2272b2d3a31edee236be214370e2f1165153735"
+    },
+    {
+      "path": "unity/Assets/Dubito/Art/Props/BancJuge/BancJuge.fbx",
+      "bytes": 1265292,
+      "sha256": "a312c03ee06474f06de593c263306c343e54e60861445660198646374d1eacee"
+    },
+    {
+      "path": "unity/Assets/Dubito/Art/Props/BancJuge/T_BancJuge_BC.png",
+      "bytes": 3057880,
+      "sha256": "48143cb66c29bbf59217980623f2675e3cc3aaa61515de34c22c819e2994a61b"
+    },
+    {
+      "path": "unity/Assets/Dubito/Art/Props/BancJuge/T_BancJuge_MetallicSmoothness.png",
+      "bytes": 1369086,
+      "sha256": "e4d17a61d72efae07bf6dfa501f3aa8520a6d0c5542287ec96014d2cd407cbba"
+    },
+    {
+      "path": "unity/Assets/Dubito/Art/Props/BancJuge/T_BancJuge_N.png",
+      "bytes": 3117556,
+      "sha256": "ec035588010330fa78ba87791c953880eb6292019b3f938870266e0fc5e13593"
+    },
+    {
+      "path": "unity/Assets/Dubito/Art/Props/Chair/SM_Chair.fbx",
+      "bytes": 99356,
+      "sha256": "4ab13d5620ef6917f5f40dc33dceededf103159b4813f192cb27bcde32472718"
+    },
+    {
+      "path": "unity/Assets/Dubito/Art/Props/Chair/T_Chair_BaseColor.png",
+      "bytes": 2486817,
+      "sha256": "b84978b611f218c15767858392c9a8b16afdeac8e4ae463db289c4104ba8fd65"
+    },
+    {
+      "path": "unity/Assets/Dubito/Art/Props/Chaise/Chaise.fbx",
+      "bytes": 683196,
+      "sha256": "591d94760a27673ce111abe6b339b3d9abc6b10852812c3fff7c1d343510b643"
+    },
+    {
+      "path": "unity/Assets/Dubito/Art/Props/Chaise/T_Chaise_BC.png",
+      "bytes": 2451242,
+      "sha256": "90f7817e801a358e2d061942674843093b4f0846e3359b48e2160556985cc6b6"
+    },
+    {
+      "path": "unity/Assets/Dubito/Art/Props/Chaise/T_Chaise_MetallicSmoothness.png",
+      "bytes": 1074300,
+      "sha256": "cd2ba4abdfa0486bd0befca9a80b548d75fb524faa52539a70b7ee1b67d7bfb8"
+    },
+    {
+      "path": "unity/Assets/Dubito/Art/Props/Chaise/T_Chaise_N.png",
+      "bytes": 2529146,
+      "sha256": "fbf9081d61aa97d10b27b01dd9ed0c0fe449f5f552139f77c38cf4ec4d3c75ab"
+    },
+    {
+      "path": "unity/Assets/Dubito/Art/Props/Horloge/Horloge.fbx",
+      "bytes": 231756,
+      "sha256": "3ad0c145e76bac66cc18721ce0b13d90684f89c4219d38720907cbbdf915df80"
+    },
+    {
+      "path": "unity/Assets/Dubito/Art/Props/Horloge/T_Horloge_Cadran.png",
+      "bytes": 236317,
+      "sha256": "7c5c611ab88525950466fc696c605bd8cd98f496f78391ea8186973d7b38ebff"
+    },
+    {
+      "path": "unity/Assets/Dubito/Art/Props/Lamp/SM_Lamp.fbx",
+      "bytes": 32508,
+      "sha256": "d155ca5f1f128bcc0b3eb6121df98b4055f16d729f1ececaa9e4de0d8f758788"
+    },
+    {
+      "path": "unity/Assets/Dubito/Art/Props/Lampe/Lampe.fbx",
+      "bytes": 232604,
+      "sha256": "fa69bc520a23842c6aa5ebf6c4628f9a4a7b967016bef6568e0d954113e4a350"
+    },
+    {
+      "path": "unity/Assets/Dubito/Art/Props/Marteau/Marteau.fbx",
+      "bytes": 335084,
+      "sha256": "30ac089ac8c345986798da9cee0017d3d2ade755600d221500f15751e2dbe7cb"
+    },
+    {
+      "path": "unity/Assets/Dubito/Art/Props/Marteau/T_Marteau_Handle_BC.png",
+      "bytes": 3148737,
+      "sha256": "3312c209362a66cba495350e11017e8bf44e77c31e758d796b1b2a5d4f9ce48e"
+    },
+    {
+      "path": "unity/Assets/Dubito/Art/Props/Marteau/T_Marteau_Handle_MetallicSmoothness.png",
+      "bytes": 1367090,
+      "sha256": "ca22c6f6d79c4fb86520fce86f2534704d9d89cb14e1215e80c21b8436db17a5"
+    },
+    {
+      "path": "unity/Assets/Dubito/Art/Props/Marteau/T_Marteau_Handle_N.png",
+      "bytes": 1531535,
+      "sha256": "f4bf82b4bb0581fca768facc25a20dfb9a80d64c7d85d8eada6ce4fa9169a433"
+    },
+    {
+      "path": "unity/Assets/Dubito/Art/Props/Marteau/T_Marteau_Head_BC.png",
+      "bytes": 2357469,
+      "sha256": "921f92f70cf5ceffd64835b2ece281d8bd89a99d6c38578e1c3967da1a199779"
+    },
+    {
+      "path": "unity/Assets/Dubito/Art/Props/Marteau/T_Marteau_Head_MetallicSmoothness.png",
+      "bytes": 1107562,
+      "sha256": "de81645c173fe5534fee9fe6afe09bdc97db29be9486b5a7365cfb69749748ee"
+    },
+    {
+      "path": "unity/Assets/Dubito/Art/Props/Marteau/T_Marteau_Head_N.png",
+      "bytes": 508774,
+      "sha256": "2be32b350febc011e84ec6e01478eb3cbbca4ba7e2bff92af301a0e9faf47776"
+    },
+    {
+      "path": "unity/Assets/Dubito/Art/Props/Table/SM_Table.fbx",
+      "bytes": 50092,
+      "sha256": "4b3c37f5601164cef05b455d088a2b26129d204bbc0793e7ca615e1203a48180"
     }
   ]
 }

@@ -1,0 +1,115 @@
+{
+  "asset": "Assets/Dubito/Art/Props/Horloge/Horloge.fbx",
+  "guid": "4e21fa27a674dae4aa746b6225287562",
+  "triangles": 2792,
+  "dimensions": {
+    "x": 0.45,
+    "y": 0.45,
+    "z": 0.0700000152
+  },
+  "min": {
+    "x": -0.225,
+    "y": -0.225,
+    "z": -0.046000015
+  },
+  "rootScale": "(1.00, 1.00, 1.00)",
+  "rootRotation": "(0.00, 0.00, 0.00)",
+  "hands": [
+    {
+      "name": "HourHand",
+      "origin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.01
+      },
+      "axis": "local Z",
+      "independentRotationTest": true
+    },
+    {
+      "name": "MinuteHand",
+      "origin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.017
+      },
+      "axis": "local Z",
+      "independentRotationTest": true
+    }
+  ],
+  "meshes": [
+    {
+      "name": "HourHand",
+      "vertices": 140,
+      "hasNormals": true,
+      "hasUV": true
+    },
+    {
+      "name": "MinuteHand",
+      "vertices": 140,
+      "hasNormals": true,
+      "hasUV": true
+    },
+    {
+      "name": "SM_Horloge_Arbor",
+      "vertices": 174,
+      "hasNormals": true,
+      "hasUV": true
+    },
+    {
+      "name": "SM_Horloge_Back",
+      "vertices": 266,
+      "hasNormals": true,
+      "hasUV": true
+    },
+    {
+      "name": "SM_Horloge_Dial",
+      "vertices": 81,
+      "hasNormals": true,
+      "hasUV": true
+    },
+    {
+      "name": "SM_Horloge_Frame",
+      "vertices": 1680,
+      "hasNormals": true,
+      "hasUV": true
+    }
+  ],
+  "materials": [
+    {
+      "name": "M_Horloge_Aiguilles",
+      "shader": "Universal Render Pipeline/Lit",
+      "baseColor": "RGBA(0.212, 0.165, 0.129, 1.000)",
+      "baseMap": "",
+      "normalMap": "",
+      "metallicSmoothnessMap": "",
+      "smoothness": 0.69
+    },
+    {
+      "name": "M_Horloge_Laiton",
+      "shader": "Universal Render Pipeline/Lit",
+      "baseColor": "RGBA(0.788, 0.635, 0.290, 1.000)",
+      "baseMap": "",
+      "normalMap": "",
+      "metallicSmoothnessMap": "",
+      "smoothness": 0.72
+    },
+    {
+      "name": "M_Horloge_Dos",
+      "shader": "Universal Render Pipeline/Lit",
+      "baseColor": "RGBA(0.349, 0.251, 0.165, 1.000)",
+      "baseMap": "",
+      "normalMap": "",
+      "metallicSmoothnessMap": "",
+      "smoothness": 0.45
+    },
+    {
+      "name": "M_Horloge_Cadran",
+      "shader": "Universal Render Pipeline/Lit",
+      "baseColor": "RGBA(1.000, 1.000, 1.000, 1.000)",
+      "baseMap": "Assets/Dubito/Art/Props/Horloge/T_Horloge_Cadran.png",
+      "normalMap": "",
+      "metallicSmoothnessMap": "",
+      "smoothness": 0.350000024
+    }
+  ]
+}

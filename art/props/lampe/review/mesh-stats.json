@@ -2,29 +2,28 @@
   "ok": true,
   "objects": {
     "SM_Lampe": {
-      "tris": 3184,
-      "verts": 1667,
+      "tris": 2560,
+      "verts": 1282,
       "materials": 2,
+      "modifiers": [],
+      "uv_maps": 1,
+      "shape_keys": 0
+    },
+    "SM_Lampe_Bulb": {
+      "tris": 336,
+      "verts": 170,
+      "materials": 1,
       "modifiers": [],
       "uv_maps": 1,
       "shape_keys": 0
     }
   },
-  "total_tris": 3184,
-  "total_verts": 1667,
-  "draw_calls_est": 2,
-  "unique_materials": 2,
-  "textures": [
-    {
-      "name": "T_Lampe_BaseColor",
-      "size": [
-        2048,
-        2048
-      ],
-      "mb": 21.3
-    }
-  ],
-  "texture_vram_mb_uncompressed": 21.3,
+  "total_tris": 2896,
+  "total_verts": 1452,
+  "draw_calls_est": 3,
+  "unique_materials": 3,
+  "textures": [],
+  "texture_vram_mb_uncompressed": 0.0,
   "bones": 0,
   "kind": "prop",
   "budget": {

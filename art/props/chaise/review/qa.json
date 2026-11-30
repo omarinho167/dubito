@@ -2,26 +2,19 @@
   "ok": true,
   "pass": true,
   "errors": [],
-  "warnings": [
-    "hidden back-to-back faces: SM_Chaise (6 pairs) - delete to save tris"
-  ],
-  "ground_z": 0.0,
+  "warnings": [],
+  "ground_z": 0.0001,
   "zfighting": [],
   "floating": [],
-  "back_to_back": [
-    {
-      "where": "SM_Chaise",
-      "tri_pairs": 6
-    }
-  ],
+  "back_to_back": [],
   "enclosed": [],
   "objects": {
     "SM_Chaise": {
-      "verts": 3184,
-      "faces": 6216,
-      "tris": 6216,
+      "verts": 3994,
+      "faces": 8000,
+      "tris": 8000,
       "ngons": 0,
-      "boundary_edges": 100,
+      "boundary_edges": 0,
       "nonmanifold_edges": 0,
       "wire_edges": 0,
       "loose_verts": 0,
@@ -29,19 +22,19 @@
       "zero_length_edges": 0,
       "inconsistent_normals_edges": 0,
       "duplicate_verts": 0,
-      "islands": 16,
+      "islands": 1,
       "inside_out_islands": 0,
       "scale": [
         1.0,
         1.0,
         1.0
       ],
-      "materials": 2,
+      "materials": 1,
       "uv_maps": 1,
       "uv_oob_pct": 0.0,
       "uv_zero_area_faces": 0,
       "uv_overlap_pct": 0.0,
-      "uv_coverage_pct": 75.1
+      "uv_coverage_pct": 30.7
     }
   }
 }

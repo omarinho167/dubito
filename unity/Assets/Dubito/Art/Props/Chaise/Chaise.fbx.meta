@@ -7,13 +7,8 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: M_Chaise_BoisVerni
-    second: {fileID: 2100000, guid: c1d1078220f9975439c0c34f294c8163, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: M_Chaise_VeloursRouge
-    second: {fileID: 2100000, guid: 0b409a308c5cbe9458f5e25b1b864229, type: 2}
+      name: M_Chaise
+    second: {fileID: 2100000, guid: acbee380486d06942b11056571d3b38d, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -62,7 +57,7 @@ ModelImporter:
     keepQuads: 0
     weldVertices: 1
     bakeAxisConversion: 0
-    preserveHierarchy: 0
+    preserveHierarchy: 1
     skinWeightsMode: 0
     maxBonesPerVertex: 4
     minBoneWeight: 0.001

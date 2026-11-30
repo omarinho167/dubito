@@ -6,9 +6,10 @@
     {
       "file": "C:\\Users\\sleep\\Desktop\\Dubito\\unity\\Assets\\Dubito\\Art\\Props\\Lampe\\Lampe.fbx",
       "ok": true,
-      "kb": 286.0,
+      "kb": 227.2,
       "objects": [
-        "SM_Lampe"
+        "SM_Lampe",
+        "SM_Lampe_Bulb"
       ]
     }
   ],

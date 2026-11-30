@@ -1,0 +1,97 @@
+{
+  "file": "unity\\Assets\\Dubito\\Art\\Props\\Horloge\\Horloge.fbx",
+  "triangles": 2792,
+  "dimensions_blender_m": [
+    0.44999998807907104,
+    0.07000003010034561,
+    0.44999998807907104
+  ],
+  "objects": [
+    {
+      "name": "HourHand",
+      "triangles": 92,
+      "origin": [
+        0.0,
+        -0.009999999776482582,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "MinuteHand",
+      "triangles": 92,
+      "origin": [
+        0.0,
+        -0.017000000923871994,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "SM_Horloge_Arbor",
+      "triangles": 192,
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "SM_Horloge_Back",
+      "triangles": 256,
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "SM_Horloge_Dial",
+      "triangles": 80,
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "SM_Horloge_Frame",
+      "triangles": 2080,
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "animations": 0,
+  "pass": true
+}

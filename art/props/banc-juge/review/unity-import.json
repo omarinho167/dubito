@@ -1,0 +1,37 @@
+{
+  "asset": "Assets/Dubito/Art/Props/BancJuge/BancJuge.fbx",
+  "guid": "7b462a3a3e84adb438f489e943e0b5ba",
+  "triangles": 14998,
+  "dimensions": {
+    "x": 3.46219349,
+    "y": 1.49955285,
+    "z": 1.5792948
+  },
+  "min": {
+    "x": -1.73109341,
+    "y": 0.0004441738,
+    "z": -0.78966
+  },
+  "rootScale": "(1.00, 1.00, 1.00)",
+  "rootRotation": "(0.00, 0.00, 0.00)",
+  "hands": [],
+  "meshes": [
+    {
+      "name": "SM_BancJuge",
+      "vertices": 11773,
+      "hasNormals": true,
+      "hasUV": true
+    }
+  ],
+  "materials": [
+    {
+      "name": "M_BancJuge",
+      "shader": "Universal Render Pipeline/Lit",
+      "baseColor": "RGBA(1.000, 1.000, 1.000, 1.000)",
+      "baseMap": "Assets/Dubito/Art/Props/BancJuge/T_BancJuge_BC.png",
+      "normalMap": "Assets/Dubito/Art/Props/BancJuge/T_BancJuge_N.png",
+      "metallicSmoothnessMap": "Assets/Dubito/Art/Props/BancJuge/T_BancJuge_MetallicSmoothness.png",
+      "smoothness": 1.0
+    }
+  ]
+}

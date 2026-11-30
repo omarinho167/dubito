@@ -2,21 +2,45 @@
   "ok": true,
   "objects": {
     "SM_Chaise": {
-      "tris": 6216,
-      "verts": 3184,
-      "materials": 2,
+      "tris": 8000,
+      "verts": 3994,
+      "materials": 1,
       "modifiers": [],
       "uv_maps": 1,
       "shape_keys": 0
     }
   },
-  "total_tris": 6216,
-  "total_verts": 3184,
-  "draw_calls_est": 2,
-  "unique_materials": 2,
+  "total_tris": 8000,
+  "total_verts": 3994,
+  "draw_calls_est": 1,
+  "unique_materials": 1,
   "textures": [
     {
-      "name": "T_Chaise_BaseColor",
+      "name": "T_Chaise_N",
+      "size": [
+        2048,
+        2048
+      ],
+      "mb": 21.3
+    },
+    {
+      "name": "T_Chaise_R",
+      "size": [
+        2048,
+        2048
+      ],
+      "mb": 21.3
+    },
+    {
+      "name": "T_Chaise_BC",
+      "size": [
+        2048,
+        2048
+      ],
+      "mb": 21.3
+    },
+    {
+      "name": "T_Chaise_M",
       "size": [
         2048,
         2048
@@ -24,7 +48,7 @@
       "mb": 21.3
     }
   ],
-  "texture_vram_mb_uncompressed": 21.3,
+  "texture_vram_mb_uncompressed": 85.3,
   "bones": 0,
   "kind": "prop",
   "budget": {

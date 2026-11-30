@@ -1,0 +1,61 @@
+{
+  "asset": "Assets/Dubito/Art/Props/Lampe/Lampe.fbx",
+  "guid": "21323b01db72dde438fc7682d3e15952",
+  "triangles": 2896,
+  "dimensions": {
+    "x": 0.45,
+    "y": 0.357,
+    "z": 0.45
+  },
+  "min": {
+    "x": -0.225,
+    "y": -0.357,
+    "z": -0.225
+  },
+  "rootScale": "(1.00, 1.00, 1.00)",
+  "rootRotation": "(0.00, 0.00, 0.00)",
+  "hands": [],
+  "meshes": [
+    {
+      "name": "SM_Lampe",
+      "vertices": 2092,
+      "hasNormals": true,
+      "hasUV": true
+    },
+    {
+      "name": "SM_Lampe_Bulb",
+      "vertices": 295,
+      "hasNormals": true,
+      "hasUV": true
+    }
+  ],
+  "materials": [
+    {
+      "name": "M_Lampe_Laiton",
+      "shader": "Universal Render Pipeline/Lit",
+      "baseColor": "RGBA(0.788, 0.635, 0.290, 1.000)",
+      "baseMap": "",
+      "normalMap": "",
+      "metallicSmoothnessMap": "",
+      "smoothness": 0.72
+    },
+    {
+      "name": "M_Lampe_Interieur",
+      "shader": "Universal Render Pipeline/Lit",
+      "baseColor": "RGBA(0.910, 0.804, 0.541, 1.000)",
+      "baseMap": "",
+      "normalMap": "",
+      "metallicSmoothnessMap": "",
+      "smoothness": 0.64
+    },
+    {
+      "name": "M_Lampe_Ampoule",
+      "shader": "Universal Render Pipeline/Lit",
+      "baseColor": "RGBA(1.000, 0.882, 0.627, 1.000)",
+      "baseMap": "",
+      "normalMap": "",
+      "metallicSmoothnessMap": "",
+      "smoothness": 0.75
+    }
+  ]
+}

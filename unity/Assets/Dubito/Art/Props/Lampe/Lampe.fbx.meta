@@ -12,6 +12,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: M_Lampe_Interieur
+    second: {fileID: 2100000, guid: 9194bb4647beb8e4c83ad5bb1b66dbbd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: M_Lampe_Laiton
     second: {fileID: 2100000, guid: f894a745f4676aa4aa3a44327af6a86d, type: 2}
   materials:
@@ -62,7 +67,7 @@ ModelImporter:
     keepQuads: 0
     weldVertices: 1
     bakeAxisConversion: 0
-    preserveHierarchy: 0
+    preserveHierarchy: 1
     skinWeightsMode: 0
     maxBonesPerVertex: 4
     minBoneWeight: 0.001
