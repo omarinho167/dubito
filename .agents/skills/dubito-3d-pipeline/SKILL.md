@@ -52,7 +52,7 @@ python tools/meshy/meshy_api.py rig art/<x>/meshy/task-rig.json <task_id_multi> 
 
 `check` (1 crédit) dit si le modèle est riggable (bras écartés, debout, de face). `rig` (5 crédits) : `include_fingers: true`, squelette `unity_humanoid` (Avatar Humanoid direct), marche et course en bonus. Ensuite `dubito-character-import`.
 
-**Les poids des doigts de Meshy ne suffisent pas pour des gros plans** (juge v3 : plis, arêtes étirées jusqu'à 4,3 fois en poing). Toujours tester poing et index pointé avec les axes locaux des phalanges et mesurer l'étirement des arêtes (`art/characters/juge-v3/check_deformation.py`, cible ≤ 1,5 fois) ; sinon refaire les poids des mains (D-123, recherche `docs/research/2026-11-30-POIDS-DOIGTS.md`).
+**Tester les doigts dans Unity, par les muscles Humanoid** (`art/characters/juge-v3/unity_finger_test.cs` : import Humanoid dans un dossier de test, poing et index pointé, captures) et non en tournant les os dans Blender : les axes d'un rig importé y sont faciles à rater, et un faux échec a coûté deux tâches Codex (D-124). Les poids Meshy du juge v3 sont bons à -0,7 de flexion ; à -1, les bouts de doigts traversent la paume. Les poses de mains se font donc en clips de muscles Humanoid dans Unity.
 
 ## 4. Finition Blender
 

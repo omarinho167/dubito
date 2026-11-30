@@ -34,3 +34,7 @@ Critère de réussite proposé : poing et index pointé sans arête étirée au-
 - [Robust Skin Weights Transfer](https://github.com/rin-23/RobustSkinWeightsTransferCode) est un **transfert depuis des poids source**, avec inpainting. Sans source fiable autorisée, transférer les poids Meshy ou un essai déjà refusé ne constitue pas un repli indépendant. Surface et Robust restent les alternatives de D-123 ; aucune main externe n'est autorisée par cette décision.
 
 Mesures et preuves des essais : [rapport du juge v3](../../art/characters/juge-v3/REPORT.md).
+
+## Conclusion (D-124)
+
+Le test par les muscles Humanoid d'Unity, avec les poids Meshy d'origine, donne un poing (-0,7) et un index pointé propres (`art/characters/juge-v3/review/unity-doigts-muscles.png`). Les échecs mesurés plus haut venaient des poses de test construites dans Blender, pas des poids. Les add-ons n'ont pas été retenus.
