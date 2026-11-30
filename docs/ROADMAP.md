@@ -74,7 +74,7 @@ Produire le contenu 3D de la vue cible (D-93) selon ASSETS §5–7, avant l'anim
 - [ ] 3D.1 Juge refait : même juge, grandes mains à 5 doigts séparés (ASSETS §5), modèle Meshy, squelette avec os des doigts, paquet de cartes tenu d'une main.
 - [ ] 3D.2 Objets détaillés par Meshy : chaise, lampe en laiton, marteau, banc du juge, horloge.
 - [ ] 3D.3 Décor simple par Codex dans Blender : table en bois verni, sol, murs, balustrades, rideaux, fenêtres, bancs du public.
-- [ ] 3D.4 Cartes : dos au sceau, figures illustrées, lettres J, Q, K (changement de règle D-102 appliqué partout).
+- [x] 3D.4 Cartes : dos au sceau, figures illustrées, lettres J, Q, K (changement de règle D-102 appliqué partout). *(Validé le 2026-11-30, D-112.)*
 - [ ] 3D.5 Scène Unity : salle assemblée, lumière (spot ambre), caméra plus large (D-90), 6 couleurs de veste.
 
 **Fin de phase** : la vue depuis un siège ressemble à la vue cible, validée par le propriétaire en Play.
