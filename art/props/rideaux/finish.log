@@ -1,0 +1,24 @@
+00:01.859  blend            | Read blend: "C:\Users\sleep\Desktop\Dubito\art\props\rideaux\rideaux.blend"
+00:02.921  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+QA {"pass": true, "errors": [], "warnings": ["asset lowest point z=-3.6693 (not resting on ground plane z=0)"]}
+C:\Users\sleep\Desktop\Dubito\art\props\scripts\prop_pipeline.py:80: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  sc.world.use_nodes=True;bg=next(n for n in sc.world.node_tree.nodes if n.type=='BACKGROUND');bg.inputs['Color'].default_value=(.22,.22,.22,1);bg.inputs['Strength'].default_value=.5
+00:11.281  render           | Saved: 'C:\Users\sleep\Desktop\Dubito\art\props\rideaux\review\front.png'
+00:11.500  render           | Saved: 'C:\Users\sleep\Desktop\Dubito\art\props\rideaux\review\back.png'
+00:11.687  render           | Saved: 'C:\Users\sleep\Desktop\Dubito\art\props\rideaux\review\right.png'
+00:11.859  render           | Saved: 'C:\Users\sleep\Desktop\Dubito\art\props\rideaux\review\bottom.png'
+00:12.046  render           | Saved: 'C:\Users\sleep\Desktop\Dubito\art\props\rideaux\review\three_quarter.png'
+00:12.218  render           | Saved: 'C:\Users\sleep\Desktop\Dubito\art\props\rideaux\review\top.png'
+00:12.468  render           | Saved: 'C:\Users\sleep\Desktop\Dubito\art\props\rideaux\review\wire.png'
+Info: Saved as "rideaux.blend"
+
+FBX export starting... 'C:\\Users\\sleep\\Desktop\\Dubito\\unity\\Assets\\Dubito\\Art\\Props\\Rideaux\\Rideaux.fbx'
+export finished in 0.0303 sec.
+Info: Saved as "rideaux.blend"
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

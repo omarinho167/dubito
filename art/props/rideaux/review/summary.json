@@ -1,0 +1,37 @@
+{
+  "asset": "Rideaux",
+  "triangles": 5998,
+  "dimensions_blender_m": [
+    2.539161443710327,
+    0.3689069151878357,
+    3.6668734550476074
+  ],
+  "min": [
+    -1.2704657316207886,
+    -0.18713325262069702,
+    -3.669276475906372
+  ],
+  "max": [
+    1.2686957120895386,
+    0.18177366256713867,
+    -0.00240290816873312
+  ],
+  "objects": [
+    {
+      "name": "SM_Rideaux",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "M_Rideaux"
+      ]
+    }
+  ],
+  "qa_pass": true,
+  "qa_errors": [],
+  "qa_warnings": [
+    "asset lowest point z=-3.6693 (not resting on ground plane z=0)"
+  ]
+}

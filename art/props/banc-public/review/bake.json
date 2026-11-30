@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "device": "OPTIX",
+  "extrusion": 0.018,
+  "res": 2048,
+  "maps": {
+    "normal": "//textures\\T_BancPublic_N.png",
+    "basecolor": "//textures\\T_BancPublic_BC.png",
+    "roughness": "//textures\\T_BancPublic_R.png",
+    "metallic": "//textures\\T_BancPublic_M.png"
+  }
+}

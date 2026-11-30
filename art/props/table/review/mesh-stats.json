@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "objects": {
+    "SM_Table": {
+      "tris": 7740,
+      "verts": 3872,
+      "materials": 1,
+      "modifiers": [],
+      "uv_maps": 1,
+      "shape_keys": 0
+    }
+  },
+  "total_tris": 7740,
+  "total_verts": 3872,
+  "draw_calls_est": 1,
+  "unique_materials": 1,
+  "textures": [
+    {
+      "name": "T_Table_N",
+      "size": [
+        2048,
+        2048
+      ],
+      "mb": 21.3
+    },
+    {
+      "name": "T_Table_BC",
+      "size": [
+        2048,
+        2048
+      ],
+      "mb": 21.3
+    },
+    {
+      "name": "T_Table_R",
+      "size": [
+        2048,
+        2048
+      ],
+      "mb": 21.3
+    },
+    {
+      "name": "T_Table_M",
+      "size": [
+        2048,
+        2048
+      ],
+      "mb": 21.3
+    }
+  ],
+  "texture_vram_mb_uncompressed": 85.3,
+  "bones": 0,
+  "kind": "prop",
+  "budget": {
+    "name": "pc",
+    "limits": {
+      "char_tris": 150000,
+      "prop_tris": 50000,
+      "materials": 6,
+      "tex": 4096,
+      "bones": 300
+    },
+    "over": [],
+    "pass": true
+  }
+}

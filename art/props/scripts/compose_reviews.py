@@ -3,7 +3,8 @@ from pathlib import Path
 from PIL import Image,ImageOps,ImageDraw,ImageFont
 root=Path(__file__).resolve().parents[1]
 font=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',24)
-for kind in ['chaise','banc-juge','marteau','horloge','lampe']:
+import sys
+for kind in (sys.argv[1:] or ['chaise','banc-juge','marteau','horloge','lampe']):
     folder=root/kind/'review'
     panels=[('Reference',root/'ref'/(kind+'.png')),('Face (+Z Unity)',folder/'front.png'),('Dos',folder/'back.png'),('Profil',folder/'right.png'),('Volume',folder/'three_quarter.png'),('Dessous',folder/'bottom.png')]
     out=Image.new('RGB',(1800,1280),(55,55,58));d=ImageDraw.Draw(out)

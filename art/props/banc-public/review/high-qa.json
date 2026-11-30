@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "pass": false,
+  "errors": [
+    "HIGH_BancPublic: 270 edges with inconsistent face winding",
+    "z-fighting: HIGH_BancPublic (10 overlapping coplanar tri pairs)"
+  ],
+  "warnings": [
+    "HIGH_BancPublic: non-manifold edges=230 wire=0",
+    "hidden back-to-back faces: HIGH_BancPublic (36 pairs) - delete to save tris"
+  ],
+  "ground_z": 0.0,
+  "zfighting": [
+    {
+      "where": "HIGH_BancPublic",
+      "tri_pairs": 10
+    }
+  ],
+  "floating": [],
+  "back_to_back": [
+    {
+      "where": "HIGH_BancPublic",
+      "tri_pairs": 36
+    }
+  ],
+  "enclosed": [],
+  "objects": {
+    "HIGH_BancPublic": {
+      "verts": 10805,
+      "faces": 21524,
+      "tris": 21524,
+      "ngons": 0,
+      "boundary_edges": 386,
+      "nonmanifold_edges": 230,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 270,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 1
+    }
+  }
+}

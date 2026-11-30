@@ -19,3 +19,15 @@ Réimports des cinq FBX dans un Blender vide et **Unity 6000.3.29f1** : triangle
 Preuves par objet dans `review/` : QA, mesures, cuisson si applicable, réimport FBX/Unity, `comparison.png` et filaire `technical-sheet.png`. Synthèse/SHA-256 : [delivery-manifest.json](delivery-manifest.json) ; console : [unity-console.json](unity-console.json). Scripts courants : [scripts/](scripts/). Chaise t2 déplacée dans `chaise/meshy-t2-ancien/` ; banc t2 conservé dans `banc-juge/meshy-t2-abandon/`. Anciens matériaux/textures Unity inutiles et leurs `.meta` supprimés ; scripts concurrents, doublons et journaux obsolètes retirés.
 
 Crédits journée : chaise t2 + lampe t2 **30** ; banc t2 ×2 **30** (`01a22ccf-cb75-7169-ad01-c9dc6d68ddaf`, `01a22cd0-8cf9-72f4-bc3e-e3d892ffe430`) ; chaise/banc Meshy 7 multivues **60** (`01a22cdf-584c-700b-8440-caf85f75abc5`, `01a22cdf-75ff-7777-8004-442013a2cb51`). **Total 120 ; solde fourni 895. Cette reprise : aucun appel Meshy, 0 crédit.**
+
+## Décor : table, rideaux, banc du public (3D.3, méthode D-114)
+
+Meshy 7 multi-vues PBR (90 crédits : `01a22d11-0f71-77a3-be16-44370435e93a`, `01a22d11-1475-7595-8b9e-50bd29cbfefb`, `01a22d11-19c7-7682-8d45-22f9f7f77a49`), puis `scripts/decor_props.py` (prepare → finish, cuisson OptiX) et `scripts/import_unity_decor.cs`. Commencé par Codex, terminé par Claude (limite Codex atteinte).
+
+| Objet | Triangles | Dimensions L × P × H (m) | Défauts restants |
+|---|---:|---|---|
+| [Table](table/review/comparison.png) | 7 740 | 1,60 × 1,60 × 0,75 ; plateau refait en révolution, parfaitement plat | Bois du plateau délavé et plus clair que la référence. Fichier `Props/Table/Table.fbx` (le greybox `SM_Table.fbx` reste à côté). |
+| [Rideaux](rideaux/review/comparison.png) | 5 998 | 2,54 × 0,37 × 3,67 ; pivot au centre de la tringle | Mise à l'échelle uniforme (tringle → sol fini = 3,67 m) : plus larges que les tringles de 1,32 m du panneau du juge, à ajuster à l'assemblage (3D.5). Frange pâle. |
+| [Banc du public](banc-public/review/comparison.png) | 4 982 | 2,40 × 0,82 × 1,00 ; assise 0,45, face +Z Unity | Taches triangulaires de cuisson sur le bois (vu de loin). Petits îlots isolés supprimés au `prepare`. |
+
+Import Unity 6000.3.29f1 : URP/Lit, dimensions conformes, zéro erreur console.

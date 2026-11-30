@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "preset": "unity",
+  "format": "fbx",
+  "files": [
+    {
+      "file": "C:\\Users\\sleep\\Desktop\\Dubito\\unity\\Assets\\Dubito\\Art\\Props\\BancPublic\\BancPublic.fbx",
+      "ok": true,
+      "kb": 422.9,
+      "objects": [
+        "SM_BancPublic"
+      ]
+    }
+  ],
+  "warnings": []
+}

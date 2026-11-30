@@ -1,0 +1,18 @@
+16:46:35 | INFO: Data are loaded, start creating Blender stuff
+16:46:35 | INFO: Blender create Mesh node Mesh_0
+16:46:35 | INFO: glTF import finished in 0.10s
+dropped tiny-island verts 3
+QA {"pass": true, "errors": [], "warnings": ["asset lowest point z=-3.6693 (not resting on ground plane z=0)"]}
+C:\Users\sleep\Desktop\Dubito\art\props\scripts\prop_pipeline.py:80: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  sc.world.use_nodes=True;bg=next(n for n in sc.world.node_tree.nodes if n.type=='BACKGROUND');bg.inputs['Color'].default_value=(.22,.22,.22,1);bg.inputs['Strength'].default_value=.5
+00:23.719  render           | Saved: 'C:\Users\sleep\Desktop\Dubito\art\props\rideaux\review\front.png'
+00:23.906  render           | Saved: 'C:\Users\sleep\Desktop\Dubito\art\props\rideaux\review\back.png'
+00:24.078  render           | Saved: 'C:\Users\sleep\Desktop\Dubito\art\props\rideaux\review\right.png'
+00:24.250  render           | Saved: 'C:\Users\sleep\Desktop\Dubito\art\props\rideaux\review\bottom.png'
+00:24.453  render           | Saved: 'C:\Users\sleep\Desktop\Dubito\art\props\rideaux\review\three_quarter.png'
+00:24.641  render           | Saved: 'C:\Users\sleep\Desktop\Dubito\art\props\rideaux\review\top.png'
+00:24.875  render           | Saved: 'C:\Users\sleep\Desktop\Dubito\art\props\rideaux\review\wire.png'
+Info: Saved as "rideaux.blend"
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

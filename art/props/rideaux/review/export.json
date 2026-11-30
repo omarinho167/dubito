@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "preset": "unity",
+  "format": "fbx",
+  "files": [
+    {
+      "file": "C:\\Users\\sleep\\Desktop\\Dubito\\unity\\Assets\\Dubito\\Art\\Props\\Rideaux\\Rideaux.fbx",
+      "ok": true,
+      "kb": 543.6,
+      "objects": [
+        "SM_Rideaux"
+      ]
+    }
+  ],
+  "warnings": []
+}

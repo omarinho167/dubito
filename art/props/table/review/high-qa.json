@@ -1,0 +1,45 @@
+{
+  "ok": true,
+  "pass": false,
+  "errors": [
+    "HIGH_Table: 38 edges with inconsistent face winding",
+    "z-fighting: HIGH_Table (4 overlapping coplanar tri pairs)"
+  ],
+  "warnings": [
+    "HIGH_Table: non-manifold edges=36 wire=0"
+  ],
+  "ground_z": 0.0,
+  "zfighting": [
+    {
+      "where": "HIGH_Table",
+      "tri_pairs": 4
+    }
+  ],
+  "floating": [],
+  "back_to_back": [],
+  "enclosed": [],
+  "objects": {
+    "HIGH_Table": {
+      "verts": 14816,
+      "faces": 29585,
+      "tris": 29585,
+      "ngons": 0,
+      "boundary_edges": 81,
+      "nonmanifold_edges": 36,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 38,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 1
+    }
+  }
+}

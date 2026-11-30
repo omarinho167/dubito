@@ -1,0 +1,18 @@
+16:44:41 | INFO: Data are loaded, start creating Blender stuff
+16:44:41 | INFO: Blender create Mesh node Mesh_0
+16:44:41 | INFO: glTF import finished in 0.07s
+dropped tiny-island verts 27
+QA {"pass": true, "errors": [], "warnings": []}
+C:\Users\sleep\Desktop\Dubito\art\props\scripts\prop_pipeline.py:80: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  sc.world.use_nodes=True;bg=next(n for n in sc.world.node_tree.nodes if n.type=='BACKGROUND');bg.inputs['Color'].default_value=(.22,.22,.22,1);bg.inputs['Strength'].default_value=.5
+00:26.437  render           | Saved: 'C:\Users\sleep\Desktop\Dubito\art\props\banc-public\review\front.png'
+00:26.625  render           | Saved: 'C:\Users\sleep\Desktop\Dubito\art\props\banc-public\review\back.png'
+00:26.797  render           | Saved: 'C:\Users\sleep\Desktop\Dubito\art\props\banc-public\review\right.png'
+00:26.984  render           | Saved: 'C:\Users\sleep\Desktop\Dubito\art\props\banc-public\review\bottom.png'
+00:27.172  render           | Saved: 'C:\Users\sleep\Desktop\Dubito\art\props\banc-public\review\three_quarter.png'
+00:27.359  render           | Saved: 'C:\Users\sleep\Desktop\Dubito\art\props\banc-public\review\top.png'
+00:27.578  render           | Saved: 'C:\Users\sleep\Desktop\Dubito\art\props\banc-public\review\wire.png'
+Info: Saved as "banc-public.blend"
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

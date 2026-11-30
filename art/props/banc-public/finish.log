@@ -1,0 +1,24 @@
+00:01.875  blend            | Read blend: "C:\Users\sleep\Desktop\Dubito\art\props\banc-public\banc-public.blend"
+00:02.812  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+QA {"pass": true, "errors": [], "warnings": []}
+C:\Users\sleep\Desktop\Dubito\art\props\scripts\prop_pipeline.py:80: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  sc.world.use_nodes=True;bg=next(n for n in sc.world.node_tree.nodes if n.type=='BACKGROUND');bg.inputs['Color'].default_value=(.22,.22,.22,1);bg.inputs['Strength'].default_value=.5
+00:11.562  render           | Saved: 'C:\Users\sleep\Desktop\Dubito\art\props\banc-public\review\front.png'
+00:11.765  render           | Saved: 'C:\Users\sleep\Desktop\Dubito\art\props\banc-public\review\back.png'
+00:11.953  render           | Saved: 'C:\Users\sleep\Desktop\Dubito\art\props\banc-public\review\right.png'
+00:12.140  render           | Saved: 'C:\Users\sleep\Desktop\Dubito\art\props\banc-public\review\bottom.png'
+00:12.328  render           | Saved: 'C:\Users\sleep\Desktop\Dubito\art\props\banc-public\review\three_quarter.png'
+00:12.515  render           | Saved: 'C:\Users\sleep\Desktop\Dubito\art\props\banc-public\review\top.png'
+00:12.750  render           | Saved: 'C:\Users\sleep\Desktop\Dubito\art\props\banc-public\review\wire.png'
+Info: Saved as "banc-public.blend"
+
+FBX export starting... 'C:\\Users\\sleep\\Desktop\\Dubito\\unity\\Assets\\Dubito\\Art\\Props\\BancPublic\\BancPublic.fbx'
+export finished in 0.0252 sec.
+Info: Saved as "banc-public.blend"
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

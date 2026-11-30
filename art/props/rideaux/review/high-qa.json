@@ -1,0 +1,57 @@
+{
+  "ok": true,
+  "pass": false,
+  "errors": [
+    "HIGH_Rideaux: 180 edges with inconsistent face winding"
+  ],
+  "warnings": [
+    "HIGH_Rideaux: non-manifold edges=146 wire=0",
+    "hidden back-to-back faces: HIGH_Rideaux (2 pairs) - delete to save tris",
+    "1 parts fully enclosed, not touching (eyes/internals?): ['HIGH_Rideaux']",
+    "asset lowest point z=-3.67 (not resting on ground plane z=0)"
+  ],
+  "ground_z": -3.67,
+  "zfighting": [],
+  "floating": [],
+  "back_to_back": [
+    {
+      "where": "HIGH_Rideaux",
+      "tri_pairs": 2
+    }
+  ],
+  "enclosed": [
+    {
+      "object": "HIGH_Rideaux",
+      "island_verts": 80,
+      "center": [
+        -0.858,
+        0.023,
+        -2.168
+      ]
+    }
+  ],
+  "objects": {
+    "HIGH_Rideaux": {
+      "verts": 14378,
+      "faces": 28964,
+      "tris": 28964,
+      "ngons": 0,
+      "boundary_edges": 180,
+      "nonmanifold_edges": 146,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 180,
+      "duplicate_verts": 0,
+      "islands": 2,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 1
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "device": "OPTIX",
+  "extrusion": 0.026,
+  "res": 2048,
+  "maps": {
+    "normal": "//textures\\T_Rideaux_N.png",
+    "basecolor": "//textures\\T_Rideaux_BC.png",
+    "roughness": "//textures\\T_Rideaux_R.png",
+    "metallic": "//textures\\T_Rideaux_M.png"
+  }
+}

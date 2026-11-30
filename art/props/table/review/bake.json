@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "device": "OPTIX",
+  "extrusion": 0.012,
+  "res": 2048,
+  "maps": {
+    "normal": "//textures\\T_Table_N.png",
+    "basecolor": "//textures\\T_Table_BC.png",
+    "roughness": "//textures\\T_Table_R.png",
+    "metallic": "//textures\\T_Table_M.png"
+  }
+}
