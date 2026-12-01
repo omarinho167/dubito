@@ -1,0 +1,29 @@
+{
+  "Juge": {
+    "max_nearest_mm": 0.0,
+    "verts_before": 155859,
+    "verts_rebuilt": 155859,
+    "faces_before": 195848,
+    "faces_rebuilt": 195848,
+    "tris_before": 203654,
+    "tris_rebuilt": 203654
+  },
+  "MainSnow.L": {
+    "max_nearest_mm": 0.0,
+    "verts_before": 1358,
+    "verts_rebuilt": 1358,
+    "faces_before": 1349,
+    "faces_rebuilt": 1349,
+    "tris_before": 2698,
+    "tris_rebuilt": 2698
+  },
+  "MainSnow.R": {
+    "max_nearest_mm": 0.0,
+    "verts_before": 1358,
+    "verts_rebuilt": 1358,
+    "faces_before": 1349,
+    "faces_rebuilt": 1349,
+    "tris_before": 2698,
+    "tris_rebuilt": 2698
+  }
+}

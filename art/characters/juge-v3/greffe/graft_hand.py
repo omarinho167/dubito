@@ -74,6 +74,12 @@ CUFF_NEUTRAL = 0.16                 # reject warm judge-skin remnants when selec
 SLEEVE_DARK = 0.12                  # maximum linear RGB component identifies the black fold near the wrist
 SLEEVE_CLEARANCE = 0.0005           # trim only colliding black tips, with 0.5 mm margin around the tested skin envelope
 SLEEVE_TRIM_START = -0.005          # trim only colliding black tips ahead of this plane; retain the fold's coordinates
+RIM_WELD = 0.00005                 # sew coincident imported garment seams within 50 microns, locally only
+RIM_SHARD_AREA = 0.000030          # discard detached rim face islands under 30 square millimetres
+RIM_SHARD_DIAMETER = 0.030         # only small islands under 30 mm across qualify as loose shards
+RIM_SMOOTH_STEPS = 60              # tangent-plane boundary relaxation removes the sawtooth left by trimming
+RIM_SMOOTH_FACTOR = 0.45           # conservative relaxation step on the source cloth surface
+RIM_MAX_MOVE = 0.008               # limit rim cleanup to 8 mm; preserve the wide turnback away from its edge
 LINING_DEPTH = -0.012              # dark annular lining, only behind the shirt rim (opening-view hole, 2026-12-01)
 LINING_OVERLAP = 0.001             # tuck the lining's outside edge 1 mm into the black fold
 CUFF_HAND = 0.25                    # Hand influence at the opening, fading to LowerArm over 15 mm
@@ -170,6 +176,74 @@ def clear_sleeve_intersections(judge, arm, px):
         bm.to_mesh(judge.data); bm.free()
         judge['black_trim_faces_' + side] = count
         print('BLACK_CLEARANCE', side, 'colliding tip faces trimmed', count, 'retained black vertices moved: 0')
+
+def smooth_sleeve_rims(judge, arm):
+    # Local seam sewing + face-island cleanup + tangent-plane boundary fairing (no decimation).
+    # https://docs.blender.org/api/current/bmesh.ops.html : remove_doubles / vertex averaging.
+    JW = judge.matrix_world; Jinv = JW.inverted()
+    for side in SIDES:
+        P = SIDES[side]; bone = arm.data.bones[P + 'Hand']
+        h = arm.matrix_world @ bone.head_local
+        B = (arm.matrix_world @ bone.matrix_local).to_3x3().normalized()
+        bm = bmesh.new(); bm.from_mesh(judge.data); bm.transform(JW)
+        cuff = bm.verts.layers.int.get('cuff_side'); lining = bm.verts.layers.int.get('lining_side')
+        tag = bm.verts.layers.int.get('black_rim_side') or bm.verts.layers.int.new('black_rim_side')
+        def source(v):
+            q = B.transposed() @ (v.co-h)
+            return -.100 < q.y < .060 and q.x*q.x+q.z*q.z < .095**2 and not v[cuff] and (not lining or not v[lining])
+        selected = {v for v in bm.verts if source(v)}
+        bmesh.ops.remove_doubles(bm,verts=list(selected),dist=RIM_WELD)
+        selected = {v for v in bm.verts if source(v)}
+        faces = {f for f in bm.faces if all(v in selected for v in f.verts)}
+        pending = set(faces); shards = []; shard_count = 0
+        while pending:
+            first = pending.pop(); group = {first}; stack = [first]
+            while stack:
+                f = stack.pop()
+                for e in f.edges:
+                    for nxt in e.link_faces:
+                        if nxt in pending: pending.remove(nxt); group.add(nxt); stack.append(nxt)
+            vs = {v for f in group for v in f.verts}
+            lo = Vector(tuple(min(v.co[i] for v in vs) for i in range(3)))
+            hi = Vector(tuple(max(v.co[i] for v in vs) for i in range(3)))
+            if sum(f.calc_area() for f in group) < RIM_SHARD_AREA and (hi-lo).length < RIM_SHARD_DIAMETER:
+                shards.extend(group); shard_count += 1
+        bmesh.ops.delete(bm,geom=shards,context='FACES_ONLY')
+        # Peel needle triangles attached at a point or along a very narrow strip.
+        peeled = 0
+        for _ in range(6):
+            needles = []
+            for f in bm.faces:
+                if len(f.verts)!=3 or not all(source(v) for v in f.verts): continue
+                if sum(e.is_boundary for e in f.edges) < 2: continue
+                length = max(e.calc_length() for e in f.edges)
+                if length > .004 and 2*f.calc_area() / (length*length) < .05: needles.append(f)
+            if not needles: break
+            peeled += len(needles); bmesh.ops.delete(bm,geom=needles,context='FACES_ONLY')
+        bmesh.ops.delete(bm,geom=[v for v in bm.verts if source(v) and not v.link_faces],context='VERTS')
+        bm.normal_update()
+        selected = {v for v in bm.verts if source(v)}
+        boundary = {v for v in selected if any(e.is_boundary for e in v.link_edges) and (v.co-h).dot(B.col[1]) > -.070}
+        neighbours = {v:[e.other_vert(v) for e in v.link_edges if e.is_boundary] for v in boundary}
+        original = {v:v.co.copy() for v in boundary}
+        normals = {v:v.normal.copy() for v in boundary}
+        for _ in range(RIM_SMOOTH_STEPS):
+            targets = {}
+            for v, ns in neighbours.items():
+                if len(ns)!=2: continue
+                delta = ((ns[0].co+ns[1].co)*.5-v.co)*RIM_SMOOTH_FACTOR
+                delta -= normals[v]*delta.dot(normals[v])
+                q = v.co+delta; move = q-original[v]
+                if move.length > RIM_MAX_MOVE: q = original[v]+move.normalized()*RIM_MAX_MOVE
+                targets[v] = q
+            for v,q in targets.items(): v.co = q
+        for v in boundary: v[tag] = 1 if side=='R' else 2
+        moved = max(((v.co-original[v]).length for v in boundary),default=0)
+        bm.transform(Jinv); bm.to_mesh(judge.data); bm.free()
+        judge['rim_removed_islands_'+side] = shard_count
+        judge['rim_removed_needles_'+side] = peeled
+        judge['rim_max_move_'+side] = moved
+        print('RIM_CLEAN',side,'shards',shard_count,'needles',peeled,'max move metres',moved)
 
 def add_cuff_lining(judge, arm, px):
     # A dark annulus hides the gap behind the white tube without covering the wrist opening.
@@ -512,6 +586,7 @@ def build():
     bpy.context.view_layer.update()
     fit_cuffs(judge, arm, px)
     clear_sleeve_intersections(judge, arm, px)
+    smooth_sleeve_rims(judge, arm)
     add_cuff_lining(judge, arm, px)
     limit_weights(judge)
     for a in list(bpy.data.actions): bpy.data.actions.remove(a)   # Snow actions pulled in by the append

@@ -1,0 +1,221 @@
+{
+  "poses": 16,
+  "renders": 176,
+  "source_fins_removed": 4,
+  "sides": {
+    "R": {
+      "before": {
+        "boundary_edges": 185,
+        "shorter_than_1mm": 24,
+        "max_turn_deg": 174.94037845672932,
+        "p95_turn_deg": 145.15216812768702
+      },
+      "after": {
+        "boundary_edges": 133,
+        "shorter_than_1mm": 0,
+        "max_turn_deg": 14.36741732479042,
+        "p95_turn_deg": 8.266535605293578
+      },
+      "worst_posed_turn_deg": 14.36741732479042,
+      "short_edges_in_all_poses": 0,
+      "loose_shards_before": 12,
+      "loose_shards_after": 0,
+      "hem_return_mm": 0.7,
+      "movement": {
+        "rim_vertices": 133,
+        "max_movement_mm": 29.436689626068638,
+        "mean_movement_mm": 3.7312234371774733,
+        "support_vertices": 200,
+        "hem_faces": 266
+      },
+      "white_inner_rim_min_mm": 1.49,
+      "white_inner_rim_max_mm": 1.953,
+      "white_negative_samples": 0,
+      "worst_black_case": "tilt-20",
+      "worst_black_min_mm": -6.223,
+      "previous_worst_black_min_mm": -13.035
+    },
+    "L": {
+      "before": {
+        "boundary_edges": 142,
+        "shorter_than_1mm": 22,
+        "max_turn_deg": 176.35058029390515,
+        "p95_turn_deg": 151.93131187893766
+      },
+      "after": {
+        "boundary_edges": 122,
+        "shorter_than_1mm": 0,
+        "max_turn_deg": 13.63829889975979,
+        "p95_turn_deg": 8.860547381701336
+      },
+      "worst_posed_turn_deg": 13.63877701300169,
+      "short_edges_in_all_poses": 0,
+      "loose_shards_before": 5,
+      "loose_shards_after": 0,
+      "hem_return_mm": 0.7,
+      "movement": {
+        "rim_vertices": 122,
+        "max_movement_mm": 40.973957421447246,
+        "mean_movement_mm": 5.697703649684306,
+        "support_vertices": 223,
+        "hem_faces": 244
+      },
+      "white_inner_rim_min_mm": 1.495,
+      "white_inner_rim_max_mm": 1.95,
+      "white_negative_samples": 0,
+      "worst_black_case": "flex-50",
+      "worst_black_min_mm": -7.264,
+      "previous_worst_black_min_mm": -8.272
+    }
+  },
+  "qa_pass": true,
+  "white_lining_and_hand_geometry_weights_unchanged": true,
+  "qa_warnings": [
+    "Juge: duplicate verts=42329 loose verts=0",
+    "225238 tris > max_tris 100000: z-fighting/floating checks skipped"
+  ],
+  "export": {
+    "judge_triangles": 203654,
+    "hand_triangles": [
+      10792,
+      10792
+    ],
+    "bones": 68,
+    "painted_texels": 72019,
+    "max_influences": 4
+  },
+  "fbx_roundtrip": {
+    "file_bytes": 11878220,
+    "objects": {
+      "CHR_Juge": {
+        "dimensions": [
+          1.0450702905654907,
+          0.4648193418979645,
+          1.8199998140335083
+        ],
+        "triangles": 203654,
+        "max_influences": 4,
+        "unweighted": 0,
+        "max_normalisation_error": 5.21540641784668e-08
+      },
+      "MainSnow.L": {
+        "dimensions": [
+          0.21163144707679749,
+          0.13334961235523224,
+          0.30608412623405457
+        ],
+        "triangles": 10792,
+        "max_influences": 4,
+        "unweighted": 0,
+        "max_normalisation_error": 7.729977369308472e-08
+      },
+      "MainSnow.R": {
+        "dimensions": [
+          0.20812883973121643,
+          0.1356588751077652,
+          0.30673089623451233
+        ],
+        "triangles": 10792,
+        "max_influences": 4,
+        "unweighted": 0,
+        "max_normalisation_error": 8.195638656616211e-08
+      }
+    },
+    "armature": {
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bones": 68
+    }
+  },
+  "source_rebuild_proof": {
+    "Juge": {
+      "max_nearest_mm": 0.0,
+      "verts_before": 155859,
+      "verts_rebuilt": 155859,
+      "faces_before": 195848,
+      "faces_rebuilt": 195848,
+      "tris_before": 203654,
+      "tris_rebuilt": 203654
+    },
+    "MainSnow.L": {
+      "max_nearest_mm": 0.0,
+      "verts_before": 1358,
+      "verts_rebuilt": 1358,
+      "faces_before": 1349,
+      "faces_rebuilt": 1349,
+      "tris_before": 2698,
+      "tris_rebuilt": 2698
+    },
+    "MainSnow.R": {
+      "max_nearest_mm": 0.0,
+      "verts_before": 1358,
+      "verts_rebuilt": 1358,
+      "faces_before": 1349,
+      "faces_rebuilt": 1349,
+      "tris_before": 2698,
+      "tris_rebuilt": 2698
+    }
+  },
+  "untouched_desktop_app_files": {
+    "graft_hand.py": {
+      "review_lines": [
+        77,
+        180,
+        589
+      ],
+      "sha256": "1e8ea998dbeaa28c6d8fbdd1b0c1fcf86ccf9433fb24e31ac3881d1a89aca5d3"
+    },
+    "boundary_rims_v3.py": {
+      "sha256": "4d4721d2f2d6f7d4ad5990bcd961b5dd4523fe9238d66525b3f43d8b251f65eb"
+    }
+  },
+  "gpu_bake": {
+    "device": "OPTIX",
+    "cpu_enabled": false,
+    "completed_sides": [
+      "R",
+      "L"
+    ],
+    "note": "OptiX cache database warning in the default user cache; both GPU bakes completed successfully."
+  },
+  "reproduction": [
+    "Blender --python pipeline_manchettes_v3.py -- rebuild",
+    "Blender --python pipeline_manchettes_v3.py -- bake",
+    "Blender --python pipeline_manchettes_v3.py -- qa",
+    "Blender --python verify_cuffs_v3.py -- metrics",
+    "Blender --python pipeline_manchettes_v3.py -- export",
+    "Blender --python pipeline_manchettes_v3.py -- reimport",
+    "Blender --python verify_cuffs_v3.py -- renders",
+    "Blender --python verify_cuffs_v3.py -- before flex+00",
+    "Blender --python verify_cuffs_v3.py -- wire flex+00",
+    "python board_cuffs_v3.py",
+    "python summarise_cuffs_v3.py"
+  ],
+  "sources": [
+    "https://docs.blender.org/manual/en/5.2/modeling/meshes/editing/vertex/laplacian_smooth.html",
+    "https://docs.blender.org/api/current/bmesh.ops.html"
+  ],
+  "limitations": [
+    "Only the white cuff is certified penetration-free; original buried black sleeve geometry still overlaps the skin.",
+    "Meshy UV-split vertices outside the edited wrist regions are retained.",
+    "No Unity Editor work or owner visual validation of v3 was performed.",
+    "Desktop-app additions to graft_hand.py (RIM_* constants, smooth_sleeve_rims, build hook) and boundary_rims_v3.py are untouched. The rebuild bypasses that alternative smoothing hook in memory, then runs smooth_sleeves_v3.py on the freshly built asset."
+  ],
+  "files": {
+    "greffe.blend": {
+      "bytes": 30193081,
+      "sha256": "e2c6337459b62af16ee8b35c8597498b0edfd438768e8ce37215372e989c7910"
+    },
+    "juge-v3-greffe-export.blend": {
+      "bytes": 30534152,
+      "sha256": "870b1800df7dff1294ad220d9dd5b8315f5c04c4ac890b7d956a264840a4f7c6"
+    },
+    "planche-manchettes-v3.png": {
+      "bytes": 5406812,
+      "sha256": "6aa1a4a50209693cb428364ca95260dd7a94bbe3a749421b3febc117fc63c092"
+    }
+  }
+}
