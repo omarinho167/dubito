@@ -6,7 +6,8 @@ using UnityEngine.UI;
 
 namespace Dubito.Presentation
 {
-    // Key moments outside the revelation (UX §5): pending victory banner, skipped turn and exclusion
+    // One message at a time, in one place above the own hand (D-134): the most important wins
+    // (event > pending victory > exclusion warning). Key moments outside the revelation (UX §5): pending victory, skipped turn and exclusion
     // messages, exclusion warning, end-of-game screen with Revanche / Quitter.
     public sealed class TableMessages : MonoBehaviour
     {
@@ -22,9 +23,9 @@ namespace Dubito.Presentation
         public bool AllowRematch { get; set; } = true;
 
         GameObject canvas, banner, endScreen;
-        TextMeshProUGUI bannerText, bannerSub, warningText, winnerText;
+        TextMeshProUGUI bannerText, bannerSub, winnerText;
         GameObject rematch;
-        string persistent = "", transient = "";
+        string persistent = "", warning = "", transient = "";
         float transientUntil;
 
         public void Render(PlayerView view)
@@ -32,34 +33,33 @@ namespace Dubito.Presentation
             EnsureUI();
             rematch.SetActive(AllowRematch);
             persistent = TableMessageText.PendingVictory(view);
-            warningText.text = TableMessageText.ExclusionWarning(view);
+            warning = TableMessageText.ExclusionWarning(view);
             string winner = TableMessageText.Winner(view);
             endScreen.SetActive(winner.Length > 0);
             winnerText.text = winner;
             Refresh();
         }
 
-        public void ShowTransient(string message)
+        public void ShowTransient(string message, float seconds = TransientSeconds)
         {
             if (string.IsNullOrEmpty(message)) return;
             EnsureUI();
             transient = message;
-            transientUntil = Time.unscaledTime + TransientSeconds;
+            transientUntil = Time.unscaledTime + seconds;
             Refresh();
         }
 
         // Shown only when no other message is on screen (a timeout message wins over "Au tour de…").
-        public void ShowTransientIfIdle(string message)
+        public void ShowTransientIfIdle(string message, float seconds = TransientSeconds)
         {
             if (transient.Length > 0 && Time.unscaledTime < transientUntil) return;
-            ShowTransient(message);
+            ShowTransient(message, seconds);
         }
 
         public void Clear()
         {
-            persistent = transient = "";
+            persistent = warning = transient = "";
             if (canvas == null) return;
-            warningText.text = "";
             endScreen.SetActive(false);
             Refresh();
         }
@@ -75,7 +75,7 @@ namespace Dubito.Presentation
 
         void Refresh()
         {
-            string text = transient.Length > 0 ? transient : persistent;
+            string text = transient.Length > 0 ? transient : persistent.Length > 0 ? persistent : warning;
             // "Léa n'a plus de cartes ! Tu peux douter…": title, then what it means (canvas D-100).
             int cut = text.IndexOf("! ", StringComparison.Ordinal);
             bannerText.text = cut > 0 ? text.Substring(0, cut + 1) : text;
@@ -89,20 +89,19 @@ namespace Dubito.Presentation
             if (canvas != null) return;
             canvas = UiStyle.OverlayCanvas(transform, "MessagesCanvas", 15, true).gameObject;
 
-            // Parchment banner in the upper middle, under the opposite player's label (canvas D-100).
+            // Parchment scroll just above the own hand: where the player looks (canvas rule 5, D-134).
             var box = UiStyle.Box(canvas.transform, "Banner", UiStyle.Parchment, UiStyle.Wax, 4, 14);
             banner = box.gameObject;
-            UiStyle.Place(box, new Vector2(.5f, 1), new Vector2(.5f, 1), new Vector2(0, -150), new Vector2(10, 10));
+            // Layout A (D-136): one band between the pile and the own hand, y 292-358 at 1080p.
+            UiStyle.Place(box, new Vector2(.5f, 0), new Vector2(.5f, 0), new Vector2(0, 292), new Vector2(10, 10));
             var layout = banner.AddComponent<VerticalLayoutGroup>();
             layout.padding = new RectOffset(28, 28, 14, 16); layout.spacing = 2; layout.childAlignment = TextAnchor.MiddleCenter;
             layout.childControlWidth = layout.childControlHeight = true; layout.childForceExpandWidth = layout.childForceExpandHeight = false;
             var fitter = banner.AddComponent<ContentSizeFitter>();
             fitter.horizontalFit = fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-            if (theme != null && theme.Banner != null) { UiStyle.Skin(box, theme.Banner, 120); layout.padding = new RectOffset(80, 80, 18, 20); }
-            bannerText = UiStyle.Text(banner.transform, "Title", Display, 38, UiStyle.Wax);
-            bannerSub = UiStyle.Text(banner.transform, "Subtitle", Body, 26, UiStyle.DarkInk);
-            warningText = UiStyle.Text(canvas.transform, "Warning", Body, 28, UiStyle.Gold);
-            UiStyle.Place(warningText, new Vector2(.5f, 0), new Vector2(.5f, 0), new Vector2(0, 330), new Vector2(1100, 44));
+            if (theme != null && theme.Banner != null) { UiStyle.Skin(box, theme.Banner, 66); layout.padding = new RectOffset(56, 56, 10, 10); }
+            bannerText = UiStyle.Text(banner.transform, "Title", Display, 32, UiStyle.Wax);
+            bannerSub = UiStyle.Text(banner.transform, "Subtitle", Body, 22, UiStyle.DarkInk);
 
             // End of game: restyled in its own sheet later; colours of the canvas meanwhile.
             var end = UiStyle.Box(canvas.transform, "EndScreen", UiStyle.Parchment, UiStyle.Brass, 3, 16);

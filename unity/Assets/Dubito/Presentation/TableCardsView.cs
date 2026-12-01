@@ -15,7 +15,7 @@ namespace Dubito.Presentation
         [SerializeField] CardMaterialLibrary materials = null;
         [SerializeField] TableSeating seating = null;
         [SerializeField] Transform pileAnchor = null;
-        [SerializeField] Vector3 localHandOffset = new Vector3(0, .88f, .38f);
+        [SerializeField] Vector3 localHandOffset = new Vector3(0, .845f, .38f); // ~64 px lower than .88 (layout A, D-136): room for the message band
         [SerializeField] float localHandTilt = -55f;
         [SerializeField] float fanRadius = HandFanLayout.DefaultRadius;
         [SerializeField] float fanMaxAngle = HandFanLayout.DefaultMaxAngle;

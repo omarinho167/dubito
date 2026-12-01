@@ -176,6 +176,10 @@ namespace Dubito.Presentation
             if (removing && lastView != null)
                 messages.ShowTransient($"{CardNames.PlayerName(lastView.PlayerId)} a quitté la partie");
             messages.Render(view);
+            // Start of the local player's turn (also each hot-seat switch): one short message above the hand.
+            if (view.Phase == GamePhase.Playing && view.ActivePlayerId == view.PlayerId &&
+                (lastView == null || lastView.PlayerId != view.PlayerId || lastView.ActivePlayerId != view.ActivePlayerId))
+                messages.ShowTransientIfIdle(PlayerVoice.HotSeat ? $"À {CardNames.PlayerName(view.PlayerId)} de jouer" : "À toi de jouer", 2f);
             revelation.Show(view, session.SeatOrder, () => LocalSession?.ResolveRevelation());
             lastView = view;
             if (firstView) actionPanel.Bind(session);
@@ -189,7 +193,6 @@ namespace Dubito.Presentation
             localSeat = IndexOf(session.SeatOrder, view.ActivePlayerId);
             seating.Build(playerCount, localSeat);
             LocalSession.SetControlledPlayer(view.ActivePlayerId); // publishes the new seat's view
-            messages.ShowTransientIfIdle($"Au tour de {CardNames.PlayerName(view.ActivePlayerId)}");
         }
 
         void ReadHotkeys()
