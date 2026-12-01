@@ -111,7 +111,8 @@ namespace Dubito.Presentation
             previous.interactable = next.interactable = !pending && !confirm;
             idleHint = urgent ? $"Jouer confirme la victoire de {winner} · Défausser interdit" : ownTurns <= ReminderTurns ? Shortcuts : "";
             confirmation.SetActive(confirm);
-            confirmationText.text = $"Retirer {(view.PileCount > 1 ? "les " : "")}{CardNames.CardCount(view.PileCount)} du tas et passer le tour ?";
+            // Two short lines that fit between the scroll's rolled ends (bug seen by the owner 2026-12-01).
+            confirmationText.text = $"Retirer {(view.PileCount > 1 ? "les " : "")}{CardNames.CardCount(view.PileCount)} du tas\net passer ton tour ?";
             cards.SetSelection(selection.Cards);
         }
 
@@ -267,15 +268,16 @@ namespace Dubito.Presentation
             var confirmBox = UiStyle.Box(root.transform, "DiscardConfirmation", UiStyle.Parchment, UiStyle.Brass, 2, 12);
             confirmation = confirmBox.gameObject;
             confirmBox.raycastTarget = true;
-            UiStyle.Place(confirmBox, new Vector2(.5f, 1), new Vector2(.5f, 0), new Vector2(0, 12), new Vector2(470, 140));
+            UiStyle.Place(confirmBox, new Vector2(.5f, 1), new Vector2(.5f, 0), new Vector2(0, 12), new Vector2(500, 150));
             confirmationText = UiStyle.Text(confirmation.transform, "Question", Body, 22, UiStyle.DarkInk);
-            UiStyle.Place(confirmationText, new Vector2(.5f, 1), new Vector2(.5f, 1), new Vector2(0, -14), new Vector2(440, 60));
-            confirmationText.textWrappingMode = TextWrappingModes.Normal;
+            UiStyle.Place(confirmationText, new Vector2(.5f, 1), new Vector2(.5f, 1), new Vector2(0, -16), new Vector2(340, 64));
+            confirmationText.enableAutoSizing = true; confirmationText.fontSizeMin = 18; confirmationText.fontSizeMax = 22;
+            confirmationText.lineSpacing = -12;
             MakeButton("Oui", confirmation.transform, new Vector2(.5f, 0), new Vector2(-95, 14), new Vector2(170, 48), UiStyle.Brass, Color.clear, UiStyle.DarkInk,
                 () => { if (confirm && model.CanDiscard) Send(() => session.Discard()); }, theme != null ? theme.ButtonPlay : null);
             MakeButton("Non", confirmation.transform, new Vector2(.5f, 0), new Vector2(95, 14), new Vector2(170, 48), Color.clear, UiStyle.Leather,
                 theme != null && theme.ButtonDiscard != null ? UiStyle.Ink : UiStyle.DarkInk, () => { confirm = false; Refresh(); }, theme != null ? theme.ButtonDiscard : null);
-            if (theme != null) UiStyle.Skin(confirmBox, theme.Banner, 140);
+            if (theme != null) UiStyle.Skin(confirmBox, theme.Banner, 150);
         }
         void Hook(Button button, Func<string> reason)
         {
