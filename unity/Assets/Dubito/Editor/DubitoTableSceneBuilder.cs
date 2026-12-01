@@ -87,15 +87,16 @@ namespace Dubito.EditorTools
             Assign(cardsView, ("cardPrefab", LoadPrefab("PF_Card")),
                 ("materials", AssetDatabase.LoadAssetAtPath<CardMaterialLibrary>("Assets/Dubito/Art/Cards/CardMaterialLibrary.asset")),
                 ("seating", seating), ("pileAnchor", pile));
+            var uiTheme = DubitoUiBuilder.Build(); // fiche 5.1: Spectral fonts + wax seal
             var hud = game.AddComponent<TableHud>();
-            Assign(hud, ("seating", seating), ("viewCamera", cam),
+            Assign(hud, ("seating", seating), ("viewCamera", cam), ("cards", cardsView), ("theme", uiTheme),
                 ("font", AssetDatabase.LoadAssetAtPath<TMPro.TMP_FontAsset>("Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset")));
             var eventSystem = new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
             var inputModule = eventSystem.GetComponent<InputSystemUIInputModule>();
             inputModule.AssignDefaultActions();
             inputModule.submit = null; // Enter belongs exclusively to Jouer (hold-only Douter).
             var panel = game.AddComponent<TableActionPanel>();
-            Assign(panel, ("cards", cardsView), ("viewCamera", cam),
+            Assign(panel, ("cards", cardsView), ("viewCamera", cam), ("theme", uiTheme), ("hud", hud),
                 ("font", AssetDatabase.LoadAssetAtPath<TMPro.TMP_FontAsset>("Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset")));
             var panelSettings = new SerializedObject(panel);
             panelSettings.FindProperty("selectableMask").intValue = 1 << selectableLayer;
@@ -106,7 +107,7 @@ namespace Dubito.EditorTools
             Assign(revelation, ("cards", cardsView), ("seating", seating), ("viewCamera", cam), ("cardPrefab", LoadPrefab("PF_Card")),
                 ("materials", AssetDatabase.LoadAssetAtPath<CardMaterialLibrary>("Assets/Dubito/Art/Cards/CardMaterialLibrary.asset")), ("font", font));
             var messages = game.AddComponent<TableMessages>();
-            Assign(messages, ("font", font));
+            Assign(messages, ("font", font), ("theme", uiTheme));
             var controller = game.AddComponent<LocalTableController>();
             Assign(controller, ("seating", seating), ("cards", cardsView), ("hud", hud), ("actionPanel", panel),
                 ("revelation", revelation), ("messages", messages));

@@ -12,14 +12,17 @@ namespace Dubito.Presentation
     {
         const float TransientSeconds = 3.5f;
 
-        [SerializeField] TMP_FontAsset font = null;
+        [SerializeField] TMP_FontAsset font = null; // fallback when no theme
+        [SerializeField] UiTheme theme = null;
+        TMP_FontAsset Body => theme != null && theme.Body != null ? theme.Body : font;
+        TMP_FontAsset Display => theme != null && theme.Display != null ? theme.Display : font;
 
         public event Action RematchRequested;
         public event Action QuitRequested;
         public bool AllowRematch { get; set; } = true;
 
         GameObject canvas, banner, endScreen;
-        TextMeshProUGUI bannerText, warningText, winnerText;
+        TextMeshProUGUI bannerText, bannerSub, warningText, winnerText;
         GameObject rematch;
         string persistent = "", transient = "";
         float transientUntil;
@@ -73,75 +76,60 @@ namespace Dubito.Presentation
         void Refresh()
         {
             string text = transient.Length > 0 ? transient : persistent;
-            bannerText.text = text;
+            // "Léa n'a plus de cartes ! Tu peux douter…": title, then what it means (canvas D-100).
+            int cut = text.IndexOf("! ", StringComparison.Ordinal);
+            bannerText.text = cut > 0 ? text.Substring(0, cut + 1) : text;
+            bannerSub.text = cut > 0 ? text.Substring(cut + 2) : "";
+            bannerSub.gameObject.SetActive(bannerSub.text.Length > 0);
             banner.SetActive(text.Length > 0);
         }
 
         void EnsureUI()
         {
             if (canvas != null) return;
-            canvas = new GameObject("MessagesCanvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
-            canvas.transform.SetParent(transform, false);
-            var c = canvas.GetComponent<Canvas>();
-            c.renderMode = RenderMode.ScreenSpaceOverlay;
-            c.sortingOrder = 15;
-            var scaler = canvas.GetComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1920, 1080);
-            scaler.matchWidthOrHeight = .5f;
+            canvas = UiStyle.OverlayCanvas(transform, "MessagesCanvas", 15, true).gameObject;
 
-            // Banner in the upper middle of the screen, under the opposite player's name.
-            banner = Panel("Banner", canvas.transform, new Vector2(0, 230), new Vector2(1100, 70), new Color(.04f, .05f, .07f, .88f));
-            bannerText = Label(banner.transform, "", 32, Vector2.zero, new Vector2(1080, 70));
-            warningText = Label(canvas.transform, "", 30, new Vector2(0, 160), new Vector2(1100, 50));
-            warningText.color = new Color(1f, .75f, .35f);
+            // Parchment banner in the upper middle, under the opposite player's label (canvas D-100).
+            var box = UiStyle.Box(canvas.transform, "Banner", UiStyle.Parchment, UiStyle.Wax, 4, 14);
+            banner = box.gameObject;
+            UiStyle.Place(box, new Vector2(.5f, 1), new Vector2(.5f, 1), new Vector2(0, -150), new Vector2(10, 10));
+            var layout = banner.AddComponent<VerticalLayoutGroup>();
+            layout.padding = new RectOffset(28, 28, 14, 16); layout.spacing = 2; layout.childAlignment = TextAnchor.MiddleCenter;
+            layout.childControlWidth = layout.childControlHeight = true; layout.childForceExpandWidth = layout.childForceExpandHeight = false;
+            var fitter = banner.AddComponent<ContentSizeFitter>();
+            fitter.horizontalFit = fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            if (theme != null && theme.Banner != null) { UiStyle.Skin(box, theme.Banner, 120); layout.padding = new RectOffset(80, 80, 18, 20); }
+            bannerText = UiStyle.Text(banner.transform, "Title", Display, 38, UiStyle.Wax);
+            bannerSub = UiStyle.Text(banner.transform, "Subtitle", Body, 26, UiStyle.DarkInk);
+            warningText = UiStyle.Text(canvas.transform, "Warning", Body, 28, UiStyle.Gold);
+            UiStyle.Place(warningText, new Vector2(.5f, 0), new Vector2(.5f, 0), new Vector2(0, 330), new Vector2(1100, 44));
 
-            endScreen = Panel("EndScreen", canvas.transform, new Vector2(0, 0), new Vector2(720, 330), new Color(.04f, .05f, .07f, .95f));
-            winnerText = Label(endScreen.transform, "", 64, new Vector2(0, 80), new Vector2(700, 90));
-            winnerText.fontStyle = FontStyles.Bold;
-            Button(endScreen.transform, "Revanche", new Vector2(-150, -70), () => RematchRequested?.Invoke());
+            // End of game: restyled in its own sheet later; colours of the canvas meanwhile.
+            var end = UiStyle.Box(canvas.transform, "EndScreen", UiStyle.Parchment, UiStyle.Brass, 3, 16);
+            endScreen = end.gameObject;
+            end.raycastTarget = true;
+            UiStyle.Place(end, new Vector2(.5f, .5f), new Vector2(.5f, .5f), Vector2.zero, new Vector2(720, 330));
+            winnerText = UiStyle.Text(endScreen.transform, "Winner", Display, 60, UiStyle.Wax);
+            UiStyle.Place(winnerText, new Vector2(.5f, .5f), new Vector2(.5f, .5f), new Vector2(0, 70), new Vector2(680, 90));
+            if (theme != null && theme.Panel != null) { UiStyle.Skin(end, theme.Panel, 330); winnerText.color = UiStyle.Gold; }
+            Button(endScreen.transform, "Revanche", new Vector2(-150, -70), UiStyle.Wax, UiStyle.Ink, () => RematchRequested?.Invoke());
             rematch = endScreen.transform.Find("Revanche").gameObject;
-            Button(endScreen.transform, "Quitter", new Vector2(150, -70), () => QuitRequested?.Invoke());
+            Button(endScreen.transform, "Quitter", new Vector2(150, -70), UiStyle.Brass, UiStyle.DarkInk, () => QuitRequested?.Invoke());
             banner.SetActive(false);
             endScreen.SetActive(false);
         }
 
-        GameObject Panel(string objectName, Transform parent, Vector2 position, Vector2 size, Color color)
+        void Button(Transform parent, string label, Vector2 position, Color fill, Color ink, Action clicked)
         {
-            var go = new GameObject(objectName, typeof(RectTransform));
-            go.transform.SetParent(parent, false);
-            var rt = (RectTransform)go.transform;
-            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(.5f, .5f);
-            rt.anchoredPosition = position;
-            rt.sizeDelta = size;
-            go.AddComponent<Image>().color = color;
-            return go;
-        }
-
-        TextMeshProUGUI Label(Transform parent, string value, float size, Vector2 position, Vector2 box)
-        {
-            var go = new GameObject("Text", typeof(RectTransform));
-            go.transform.SetParent(parent, false);
-            var text = go.AddComponent<TextMeshProUGUI>();
-            text.font = font != null ? font : TMP_Settings.defaultFontAsset;
-            text.text = value;
-            text.fontSize = size;
-            text.alignment = TextAlignmentOptions.Center;
-            text.raycastTarget = false;
-            var rt = text.rectTransform;
-            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(.5f, .5f);
-            rt.anchoredPosition = position;
-            rt.sizeDelta = box;
-            return text;
-        }
-
-        void Button(Transform parent, string label, Vector2 position, Action clicked)
-        {
-            var go = Panel(label, parent, position, new Vector2(240, 70), new Color(.25f, .29f, .33f));
-            var button = go.AddComponent<Button>();
+            var box = UiStyle.Box(parent, label, fill, Color.clear, 0, 10);
+            box.raycastTarget = true;
+            UiStyle.Place(box, new Vector2(.5f, .5f), new Vector2(.5f, .5f), position, new Vector2(240, 66));
+            if (theme != null) UiStyle.Skin(box, label == "Revanche" ? theme.ButtonDoubt : theme.ButtonPlay, 66);
+            var button = box.gameObject.AddComponent<Button>();
             button.navigation = new Navigation { mode = Navigation.Mode.None };
             button.onClick.AddListener(() => clicked());
-            Label(go.transform, label, 30, Vector2.zero, new Vector2(240, 70));
+            var text = UiStyle.Text(box.transform, "Label", Display, 28, ink);
+            text.text = label; UiStyle.Stretch(text);
         }
     }
 }
