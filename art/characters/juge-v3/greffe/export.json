@@ -1,10 +1,10 @@
 {
-  "judge_triangles": 192982,
+  "judge_triangles": 202672,
   "hand_triangles": [
     10792,
     10792
   ],
   "bones": 68,
   "painted_texels": 72019,
-  "max_influences": 5
+  "max_influences": 4
 }

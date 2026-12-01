@@ -1,0 +1,160 @@
+{
+  "R": [
+    {
+      "mm": -30,
+      "min_mm": null,
+      "max_mm": null,
+      "cuff_segments": 0,
+      "skin_segments": 45
+    },
+    {
+      "mm": -25,
+      "min_mm": null,
+      "max_mm": null,
+      "cuff_segments": 0,
+      "skin_segments": 66
+    },
+    {
+      "mm": -20,
+      "min_mm": 1.737,
+      "max_mm": 2.193,
+      "cuff_segments": 768,
+      "skin_segments": 68
+    },
+    {
+      "mm": -15,
+      "min_mm": 1.713,
+      "max_mm": 2.292,
+      "cuff_segments": 1150,
+      "skin_segments": 69
+    },
+    {
+      "mm": -10,
+      "min_mm": 1.756,
+      "max_mm": 2.448,
+      "cuff_segments": 1150,
+      "skin_segments": 70
+    },
+    {
+      "mm": -5,
+      "min_mm": 1.756,
+      "max_mm": 2.564,
+      "cuff_segments": 1152,
+      "skin_segments": 77
+    },
+    {
+      "mm": 0,
+      "min_mm": 1.736,
+      "max_mm": 3.363,
+      "cuff_segments": 768,
+      "skin_segments": 77
+    },
+    {
+      "mm": 5,
+      "min_mm": null,
+      "max_mm": null,
+      "cuff_segments": 0,
+      "skin_segments": 83
+    },
+    {
+      "mm": 10,
+      "min_mm": null,
+      "max_mm": null,
+      "cuff_segments": 0,
+      "skin_segments": 82
+    },
+    {
+      "mm": 15,
+      "min_mm": null,
+      "max_mm": null,
+      "cuff_segments": 0,
+      "skin_segments": 92
+    },
+    {
+      "mm": 20,
+      "min_mm": null,
+      "max_mm": null,
+      "cuff_segments": 0,
+      "skin_segments": 96
+    }
+  ],
+  "L": [
+    {
+      "mm": -30,
+      "min_mm": null,
+      "max_mm": null,
+      "cuff_segments": 0,
+      "skin_segments": 45
+    },
+    {
+      "mm": -25,
+      "min_mm": null,
+      "max_mm": null,
+      "cuff_segments": 0,
+      "skin_segments": 66
+    },
+    {
+      "mm": -20,
+      "min_mm": 1.715,
+      "max_mm": 2.19,
+      "cuff_segments": 768,
+      "skin_segments": 68
+    },
+    {
+      "mm": -15,
+      "min_mm": 1.727,
+      "max_mm": 2.261,
+      "cuff_segments": 776,
+      "skin_segments": 70
+    },
+    {
+      "mm": -10,
+      "min_mm": 1.736,
+      "max_mm": 2.421,
+      "cuff_segments": 941,
+      "skin_segments": 70
+    },
+    {
+      "mm": -5,
+      "min_mm": 1.727,
+      "max_mm": 2.554,
+      "cuff_segments": 1095,
+      "skin_segments": 77
+    },
+    {
+      "mm": 0,
+      "min_mm": 1.717,
+      "max_mm": 3.532,
+      "cuff_segments": 768,
+      "skin_segments": 77
+    },
+    {
+      "mm": 5,
+      "min_mm": null,
+      "max_mm": null,
+      "cuff_segments": 0,
+      "skin_segments": 81
+    },
+    {
+      "mm": 10,
+      "min_mm": null,
+      "max_mm": null,
+      "cuff_segments": 0,
+      "skin_segments": 82
+    },
+    {
+      "mm": 15,
+      "min_mm": null,
+      "max_mm": null,
+      "cuff_segments": 0,
+      "skin_segments": 92
+    },
+    {
+      "mm": 20,
+      "min_mm": null,
+      "max_mm": null,
+      "cuff_segments": 0,
+      "skin_segments": 96
+    }
+  ]
+}

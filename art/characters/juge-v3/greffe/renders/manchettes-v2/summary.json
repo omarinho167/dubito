@@ -1,0 +1,289 @@
+{
+  "poses": [
+    "flex+00",
+    "flex-30",
+    "flex+30",
+    "flex-50",
+    "flex+50",
+    "tilt-20",
+    "tilt+20",
+    "poing",
+    "index",
+    "pince",
+    "poing-flex-50",
+    "poing-flex+50",
+    "index-flex-50",
+    "index-flex+50",
+    "pince-flex-50",
+    "pince-flex+50"
+  ],
+  "renders": 112,
+  "sides": {
+    "R": {
+      "inner_rim_min_mm": 1.49,
+      "inner_rim_max_mm": 1.953,
+      "whole_white_band_min_mm": 1.301,
+      "whole_white_band_max_mm": 2.509,
+      "white_negative_samples": 0,
+      "worst_hidden_black_clearance_mm": -13.035,
+      "worst_rim_gap_pose": "flex+50",
+      "trimmed_black_faces": 253,
+      "black_vertex_displacement_mm": 0,
+      "hand_weight_at_rim": [
+        0.17539440095424652,
+        0.2579710781574249
+      ]
+    },
+    "L": {
+      "inner_rim_min_mm": 1.495,
+      "inner_rim_max_mm": 1.95,
+      "whole_white_band_min_mm": 1.306,
+      "whole_white_band_max_mm": 2.493,
+      "white_negative_samples": 0,
+      "worst_hidden_black_clearance_mm": -8.272,
+      "worst_rim_gap_pose": "flex+50",
+      "trimmed_black_faces": 359,
+      "black_vertex_displacement_mm": 0,
+      "hand_weight_at_rim": [
+        0.17608588933944702,
+        0.257855623960495
+      ]
+    }
+  },
+  "sections_rest": {
+    "R": [
+      {
+        "mm": -30,
+        "min_mm": null,
+        "max_mm": null,
+        "cuff_segments": 0,
+        "skin_segments": 45
+      },
+      {
+        "mm": -25,
+        "min_mm": null,
+        "max_mm": null,
+        "cuff_segments": 0,
+        "skin_segments": 66
+      },
+      {
+        "mm": -20,
+        "min_mm": 1.737,
+        "max_mm": 2.193,
+        "cuff_segments": 768,
+        "skin_segments": 68
+      },
+      {
+        "mm": -15,
+        "min_mm": 1.713,
+        "max_mm": 2.292,
+        "cuff_segments": 1150,
+        "skin_segments": 69
+      },
+      {
+        "mm": -10,
+        "min_mm": 1.756,
+        "max_mm": 2.448,
+        "cuff_segments": 1150,
+        "skin_segments": 70
+      },
+      {
+        "mm": -5,
+        "min_mm": 1.756,
+        "max_mm": 2.564,
+        "cuff_segments": 1152,
+        "skin_segments": 77
+      },
+      {
+        "mm": 0,
+        "min_mm": 1.736,
+        "max_mm": 3.363,
+        "cuff_segments": 768,
+        "skin_segments": 77
+      },
+      {
+        "mm": 5,
+        "min_mm": null,
+        "max_mm": null,
+        "cuff_segments": 0,
+        "skin_segments": 83
+      },
+      {
+        "mm": 10,
+        "min_mm": null,
+        "max_mm": null,
+        "cuff_segments": 0,
+        "skin_segments": 82
+      },
+      {
+        "mm": 15,
+        "min_mm": null,
+        "max_mm": null,
+        "cuff_segments": 0,
+        "skin_segments": 92
+      },
+      {
+        "mm": 20,
+        "min_mm": null,
+        "max_mm": null,
+        "cuff_segments": 0,
+        "skin_segments": 96
+      }
+    ],
+    "L": [
+      {
+        "mm": -30,
+        "min_mm": null,
+        "max_mm": null,
+        "cuff_segments": 0,
+        "skin_segments": 45
+      },
+      {
+        "mm": -25,
+        "min_mm": null,
+        "max_mm": null,
+        "cuff_segments": 0,
+        "skin_segments": 66
+      },
+      {
+        "mm": -20,
+        "min_mm": 1.715,
+        "max_mm": 2.19,
+        "cuff_segments": 768,
+        "skin_segments": 68
+      },
+      {
+        "mm": -15,
+        "min_mm": 1.727,
+        "max_mm": 2.261,
+        "cuff_segments": 776,
+        "skin_segments": 70
+      },
+      {
+        "mm": -10,
+        "min_mm": 1.736,
+        "max_mm": 2.421,
+        "cuff_segments": 941,
+        "skin_segments": 70
+      },
+      {
+        "mm": -5,
+        "min_mm": 1.727,
+        "max_mm": 2.554,
+        "cuff_segments": 1095,
+        "skin_segments": 77
+      },
+      {
+        "mm": 0,
+        "min_mm": 1.717,
+        "max_mm": 3.532,
+        "cuff_segments": 768,
+        "skin_segments": 77
+      },
+      {
+        "mm": 5,
+        "min_mm": null,
+        "max_mm": null,
+        "cuff_segments": 0,
+        "skin_segments": 81
+      },
+      {
+        "mm": 10,
+        "min_mm": null,
+        "max_mm": null,
+        "cuff_segments": 0,
+        "skin_segments": 82
+      },
+      {
+        "mm": 15,
+        "min_mm": null,
+        "max_mm": null,
+        "cuff_segments": 0,
+        "skin_segments": 92
+      },
+      {
+        "mm": 20,
+        "min_mm": null,
+        "max_mm": null,
+        "cuff_segments": 0,
+        "skin_segments": 96
+      }
+    ]
+  },
+  "export": {
+    "judge_triangles": 202672,
+    "hand_triangles": [
+      10792,
+      10792
+    ],
+    "bones": 68,
+    "painted_texels": 72019,
+    "max_influences": 4
+  },
+  "fbx_roundtrip": {
+    "file_bytes": 11908476,
+    "objects": {
+      "CHR_Juge": {
+        "dimensions": [
+          1.0450702905654907,
+          0.4648193418979645,
+          1.8199998140335083
+        ],
+        "triangles": 202672,
+        "max_influences": 4,
+        "unweighted": 0,
+        "max_normalisation_error": 5.21540641784668e-08
+      },
+      "MainSnow.L": {
+        "dimensions": [
+          0.21163144707679749,
+          0.13334961235523224,
+          0.30608412623405457
+        ],
+        "triangles": 10792,
+        "max_influences": 4,
+        "unweighted": 0,
+        "max_normalisation_error": 7.729977369308472e-08
+      },
+      "MainSnow.R": {
+        "dimensions": [
+          0.20812883973121643,
+          0.1356588751077652,
+          0.30673089623451233
+        ],
+        "triangles": 10792,
+        "max_influences": 4,
+        "unweighted": 0,
+        "max_normalisation_error": 8.195638656616211e-08
+      }
+    },
+    "armature": {
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bones": 68
+    }
+  },
+  "qa_full_pass": true,
+  "qa_local_pass": {
+    "R": true,
+    "L": true
+  },
+  "warnings": [
+    "Juge: non-manifold edges=0 wire=5",
+    "Juge: duplicate verts=44562 loose verts=0",
+    "224256 tris > max_tris 100000: z-fighting/floating checks skipped"
+  ],
+  "limitations": [
+    "Visible inner white rim measured separately from outer cloth thickness and hidden band.",
+    "Original buried black sleeve geometry still overlaps Snow; global zero intersection is NOT certified.",
+    "Black shape is not absolutely invariant: only colliding tip faces were trimmed; retained vertices were not moved.",
+    "Owner visual validation in Unity remains pending; no Unity editor changes were made."
+  ],
+  "sources": [
+    "https://docs.blender.org/api/current/mathutils.bvhtree.html",
+    "https://docs.blender.org/manual/en/5.0/modeling/modifiers/deform/shrinkwrap.html"
+  ]
+}

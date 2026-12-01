@@ -1,0 +1,46 @@
+{
+  "file_bytes": 11908476,
+  "objects": {
+    "CHR_Juge": {
+      "dimensions": [
+        1.0450702905654907,
+        0.4648193418979645,
+        1.8199998140335083
+      ],
+      "triangles": 202672,
+      "max_influences": 4,
+      "unweighted": 0,
+      "max_normalisation_error": 5.21540641784668e-08
+    },
+    "MainSnow.L": {
+      "dimensions": [
+        0.21163144707679749,
+        0.13334961235523224,
+        0.30608412623405457
+      ],
+      "triangles": 10792,
+      "max_influences": 4,
+      "unweighted": 0,
+      "max_normalisation_error": 7.729977369308472e-08
+    },
+    "MainSnow.R": {
+      "dimensions": [
+        0.20812883973121643,
+        0.1356588751077652,
+        0.30673089623451233
+      ],
+      "triangles": 10792,
+      "max_influences": 4,
+      "unweighted": 0,
+      "max_normalisation_error": 8.195638656616211e-08
+    }
+  },
+  "armature": {
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "bones": 68
+  }
+}
