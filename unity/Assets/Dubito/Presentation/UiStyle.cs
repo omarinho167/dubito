@@ -9,6 +9,8 @@ namespace Dubito.Presentation
     // small touches of brass, parchment and wax; rounded pills and panels drawn by code.
     public static class UiStyle
     {
+        // Static fallback until the options screen exists. Necessary hold progress remains animated.
+        public static bool ReducedMotion = false;
         public static readonly Color Ground = Hex(0x1A1316);
         public static readonly Color Ink = Hex(0xEDE6DA);
         public static readonly Color Muted = Hex(0xC9B9A0);

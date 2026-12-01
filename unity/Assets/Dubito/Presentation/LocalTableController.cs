@@ -51,6 +51,7 @@ namespace Dubito.Presentation
         {
             if (initialized) return;
             initialized = true;
+            actionPanel.Messages = messages;
             messages.RematchRequested += () =>
             {
                 if (LocalSession != null) NewGame(playerCount);

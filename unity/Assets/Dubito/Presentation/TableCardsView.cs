@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Dubito.Core;
 using UnityEngine;
 
@@ -34,6 +35,12 @@ namespace Dubito.Presentation
             public BoxCollider Hit;
             public Card? LocalCard;
             public Vector3 BasePosition;
+            public Quaternion BaseRotation;
+            public Vector3 BaseScale;
+            public GameObject Frame, Check, Cross;
+            public Mesh FrameMesh;
+            public float FrameWidth, RefusedUntil, ContactUntil;
+            public float Scale = 1, Lift, Spread, FromScale = 1, FromLift, FromSpread, ToScale = 1, ToLift, ToSpread, ChangedAt, Duration;
             public Renderer[] Renderers;
             public Material[][] Slots;
             public bool[][] Faces;
@@ -44,12 +51,97 @@ namespace Dubito.Presentation
         int used, pileStart, pileEnd;
         Vector3 pileOffset;
         readonly HashSet<Card> selected = new HashSet<Card>();
+        readonly List<CardInstance> ownHand = new List<CardInstance>(26);
+        readonly List<ScreenCardArea> stableAreas = new List<ScreenCardArea>(26);
+        readonly HandLoupeTarget loupe = new HandLoupeTarget();
+        Material markerMaterial;
+        PlayerView lastView;
+        sealed class Flight
+        {
+            public CardInstance Card;
+            public Vector3 From, To;
+            public Quaternion Rotation;
+            public float Started;
+            public int PileIndex;
+        }
+        readonly List<Flight> flights = new List<Flight>(4);
         public void SetSelection(IReadOnlyList<Card> values)
         {
             selected.Clear();
             foreach (var card in values) selected.Add(card);
-            foreach (var card in pool)
-                card.Transform.position = card.BasePosition + (card.LocalCard.HasValue && selected.Contains(card.LocalCard.Value) ? card.Transform.forward * SelectedLift : Vector3.zero);
+        }
+        public void Refuse(Card value)
+        { foreach (var card in ownHand) if (card.LocalCard == value) card.RefusedUntil = Time.unscaledTime + .180f; }
+        public void Contact(Card value)
+        { foreach (var card in ownHand) if (card.LocalCard == value) card.ContactUntil = Time.unscaledTime + .060f; }
+
+        // Called after the EventSystem, even outside the player's turn (inspection is still useful).
+        public bool UpdateHandPointer(Camera camera, Vector2 position, bool suspended, float seconds, bool clicked,
+            float maximumDistance, int selectableLayers, out Card value)
+        {
+            stableAreas.Clear();
+            foreach (var card in ownHand)
+            {
+                Vector3 center = card.BasePosition + card.BaseRotation * Vector3.forward *
+                    (selected.Contains(card.LocalCard.Value) ? SelectedLift : 0);
+                Vector3 Project(float x, float z)
+                {
+                    return camera != null ? camera.WorldToScreenPoint(center + card.BaseRotation * new Vector3(x, 0, z)) : Vector3.zero;
+                }
+                Vector3 a = Project(-CardWidth / 2, -CardHeight / 2), b = Project(-CardWidth / 2, CardHeight / 2),
+                    c = Project(CardWidth / 2, CardHeight / 2), d = Project(CardWidth / 2, -CardHeight / 2);
+                float near = camera != null ? camera.nearClipPlane : 0;
+                stableAreas.Add(a.z > near && b.z > near && c.z > near && d.z > near
+                    ? new ScreenCardArea(new ScreenPoint(a.x, a.y), new ScreenPoint(b.x, b.y), new ScreenPoint(c.x, c.y), new ScreenPoint(d.x, d.y))
+                    : default);
+            }
+            if (!suspended && camera != null)
+            {
+                int candidate = HandLoupeTarget.Pick(stableAreas, position.x, position.y);
+                if (candidate >= 0)
+                {
+                    var card = ownHand[candidate]; var ray = camera.ScreenPointToRay(position);
+                    var plane = new Plane(card.BaseRotation * Vector3.up, card.BasePosition);
+                    // Occlusion/range still matter, but the animated hand colliders cannot choose the target.
+                    if (!plane.Raycast(ray, out float distance) || distance > maximumDistance ||
+                        Physics.Raycast(ray, Mathf.Max(0, distance - .002f), ~selectableLayers, QueryTriggerInteraction.Ignore)) suspended = true;
+                }
+            }
+            if (suspended || camera == null) loupe.Reset();
+            else loupe.Tick(stableAreas, position.x, position.y, seconds, clicked);
+            for (int i = 0; i < ownHand.Count; i++) AnimateCard(ownHand[i], HandLoupePose.For(i, loupe.Target, selected.Contains(ownHand[i].LocalCard.Value)), camera);
+            value = loupe.Target >= 0 && loupe.Target < ownHand.Count ? ownHand[loupe.Target].LocalCard.Value : default;
+            return !suspended && loupe.Target >= 0 && loupe.Target < ownHand.Count;
+        }
+
+        void AnimateCard(CardInstance card, HandLoupePose pose, Camera camera)
+        {
+            if (pose.Scale != card.ToScale || pose.Lift != card.ToLift || pose.Spread != card.ToSpread)
+            {
+                card.FromScale = card.Scale; card.FromLift = card.Lift; card.FromSpread = card.Spread;
+                card.Duration = pose.Scale < card.ToScale ? .140f : pose.Scale > card.ToScale ? .110f : .100f;
+                card.ToScale = pose.Scale; card.ToLift = pose.Lift; card.ToSpread = pose.Spread; card.ChangedAt = Time.unscaledTime;
+            }
+            float t = UiStyle.ReducedMotion ? 1 : Mathf.Clamp01((Time.unscaledTime - card.ChangedAt) / Mathf.Max(.001f, card.Duration));
+            t = 1 - Mathf.Pow(1 - t, 3);
+            card.Scale = Mathf.Lerp(card.FromScale, card.ToScale, t); card.Lift = Mathf.Lerp(card.FromLift, card.ToLift, t); card.Spread = Mathf.Lerp(card.FromSpread, card.ToSpread, t);
+            card.Transform.position = card.BasePosition + card.BaseRotation * new Vector3(card.Spread, 0, card.Lift);
+            card.Transform.localScale = card.BaseScale * card.Scale;
+            bool chosen = selected.Contains(card.LocalCard.Value);
+            card.Frame.SetActive(chosen || Time.unscaledTime < card.ContactUntil); card.Check.SetActive(chosen);
+            card.Cross.SetActive(Time.unscaledTime < card.RefusedUntil);
+            if (camera != null && card.Frame.activeSelf)
+            {
+                // Convert 2 real screen pixels to card-plane metres at this distance. Depth-tested mesh,
+                // not a screen overlay or x-ray outline. Keep at least 2 px also at 720p.
+                Vector3 p = card.Transform.position;
+                Vector2 screen = camera.WorldToScreenPoint(p);
+                float pixels = Mathf.Min(Vector2.Distance(screen, camera.WorldToScreenPoint(p + card.BaseRotation * Vector3.right * .01f)),
+                    Vector2.Distance(screen, camera.WorldToScreenPoint(p + card.BaseRotation * Vector3.forward * .01f)));
+                float width = Mathf.Clamp(.02f / Mathf.Max(1, pixels) / card.Scale, .0002f, .003f);
+                if (Time.unscaledTime < card.ContactUntil) width *= 1.25f;
+                if (Mathf.Abs(width - card.FrameWidth) > .00002f) { card.FrameWidth = width; BuildFrame(card.FrameMesh, width); }
+            }
         }
         public bool TryGetLocalCard(Collider collider, out Card value)
         {
@@ -69,6 +161,32 @@ namespace Dubito.Presentation
                 poolRoot = new GameObject("RenderedCards").transform;
                 poolRoot.SetParent(transform, false);
             }
+            // Same-revision refreshes (including a hot-seat switch) preserve this accepted flight.
+            // A newer authoritative state supersedes it; never replay an obsolete trajectory.
+            if (lastView == null || view.Revision != lastView.Revision || view.Phase != GamePhase.Playing) CancelFlights();
+            // Only a published accepted Play changes both the public announcement and the counts.
+            // Never move selected cards optimistically at send time or on CommandRejected.
+            var departure = new List<(Vector3 position, Quaternion rotation)>();
+            bool acceptedPlay = lastView != null && view.PlayerId == lastView.PlayerId && view.Revision == lastView.Revision + 1 &&
+                view.LastAnnouncement != null && view.PileCount == lastView.PileCount + view.LastAnnouncement.CardCount &&
+                view.LastAnnouncement.PlayerId == lastView.ActivePlayerId && view.Phase == GamePhase.Playing;
+            if (acceptedPlay && !UiStyle.ReducedMotion)
+            {
+                int actor = view.LastAnnouncement.PlayerId;
+                if (actor == lastView.PlayerId)
+                {
+                    foreach (var card in ownHand)
+                        if (!view.Hand.Contains(card.LocalCard.Value)) departure.Add((card.Transform.position, card.Transform.rotation));
+                }
+                else if (actor < lastView.CardCounts.Count && lastView.CardCounts[actor] - view.CardCounts[actor] == view.LastAnnouncement.CardCount)
+                {
+                    int actorSeat = -1; for (int s = 0; s < seatOrder.Count; s++) if (seatOrder[s] == actor) actorSeat = s;
+                    Transform hand = actorSeat >= 0 ? seating.SeatAnchor(actorSeat).Find("Opponent/HandFan") : null;
+                    if (hand != null) for (int i = 0; i < view.LastAnnouncement.CardCount; i++) departure.Add((hand.TransformPoint(0, 0, OpponentGripOffset), hand.rotation));
+                }
+            }
+            if (lastView == null || lastView.PlayerId != view.PlayerId || !new HashSet<Card>(lastView.Hand).SetEquals(view.Hand)) loupe.Reset();
+            ownHand.Clear();
             used = 0;
             HandOrder.CopySorted(view.Hand, sortedHand);
             for (int seat = 0; seat < seatOrder.Count; seat++)
@@ -104,6 +222,19 @@ namespace Dubito.Presentation
             pileEnd = used;
             pileOffset = Vector3.zero;
             for (int i = used; i < pool.Count; i++) pool[i].Transform.gameObject.SetActive(false);
+            for (int i = 0; i < departure.Count; i++)
+            {
+                var ghost = CreateCard(); ghost.Transform.SetPositionAndRotation(departure[i].position, departure[i].rotation);
+                ghost.Hit.enabled = false; ghost.Frame.SetActive(false); ghost.Check.SetActive(false); ghost.Cross.SetActive(false);
+                for (int r = 0; r < ghost.Renderers.Length; r++)
+                { for (int s = 0; s < ghost.Slots[r].Length; s++) ghost.Slots[r][s] = materials.Back; ghost.Renderers[r].sharedMaterials = ghost.Slots[r]; }
+                int destination = pileEnd - departure.Count + i;
+                if (destination < pileStart) { DestroyCard(ghost); continue; }
+                flights.Add(new Flight { Card = ghost, From = departure[i].position, Rotation = departure[i].rotation, To = pool[destination].BasePosition,
+                    Started = Time.unscaledTime, PileIndex = destination - pileStart });
+            }
+            UpdatePileVisibility();
+            lastView = view;
         }
 
         public Vector3 PileCenter => pileAnchor != null ? pileAnchor.position : new Vector3(0, SeatLayout.TableHeight, 0);
@@ -120,11 +251,18 @@ namespace Dubito.Presentation
         {
             if (used == pool.Count) pool.Add(CreateCard());
             CardInstance card = pool[used++];
+            bool sameCard = card.LocalCard == localCard && localCard.HasValue;
             card.LocalCard = localCard;
             card.BasePosition = position;
+            card.BaseRotation = rotation;
+            if (!sameCard) { card.Scale = card.FromScale = card.ToScale = 1; card.Lift = card.FromLift = card.ToLift = 0; card.Spread = card.FromSpread = card.ToSpread = 0; card.RefusedUntil = card.ContactUntil = 0; }
             card.Hit.enabled = localCard.HasValue;
             card.Transform.gameObject.layer = localCard.HasValue ? LayerMask.NameToLayer("SelectableCards") : 0;
             card.Transform.SetPositionAndRotation(position + (localCard.HasValue && selected.Contains(localCard.Value) ? rotation * Vector3.forward * SelectedLift : Vector3.zero), rotation);
+            card.Transform.localScale = card.BaseScale;
+            card.Frame.SetActive(localCard.HasValue && selected.Contains(localCard.Value)); card.Check.SetActive(card.Frame.activeSelf); card.Cross.SetActive(false);
+            foreach (var renderer in card.Renderers) renderer.enabled = true;
+            if (localCard.HasValue) ownHand.Add(card);
             for (int r = 0; r < card.Renderers.Length; r++)
             {
                 bool changed = false;
@@ -152,7 +290,7 @@ namespace Dubito.Presentation
             // Card size from ASSETS §2 (the imported mesh is not readable at runtime); a bit thicker to click easily.
             hit.center = Vector3.zero;
             hit.size = new Vector3(CardWidth, .002f, CardHeight);
-            var card = new CardInstance { Transform = instance.transform, Hit = hit, Renderers = instance.GetComponentsInChildren<Renderer>(true) };
+            var card = new CardInstance { Transform = instance.transform, BaseScale = instance.transform.localScale, Hit = hit, Renderers = instance.GetComponentsInChildren<Renderer>(true) };
             card.Slots = new Material[card.Renderers.Length][];
             card.Faces = new bool[card.Renderers.Length][];
             for (int r = 0; r < card.Renderers.Length; r++)
@@ -162,10 +300,109 @@ namespace Dubito.Presentation
                 for (int s = 0; s < card.Slots[r].Length; s++)
                     card.Faces[r][s] = card.Slots[r][s] != null && card.Slots[r][s].name.StartsWith("M_Card_", StringComparison.Ordinal);
             }
+            card.FrameMesh = new Mesh { name = "SelectionFrame", hideFlags = HideFlags.DontSave };
+            BuildFrame(card.FrameMesh, .0008f);
+            card.Frame = Marker(instance.transform, "SelectionFrame", card.FrameMesh);
+            card.Check = Marker(instance.transform, "SelectedCheck", MarkMesh(false));
+            card.Cross = Marker(instance.transform, "RefusedCross", MarkMesh(true));
+            card.Frame.SetActive(false); card.Check.SetActive(false); card.Cross.SetActive(false);
             return card;
         }
 
-        void OnDisable() { if (poolRoot != null) poolRoot.gameObject.SetActive(false); }
+        GameObject Marker(Transform parent, string name, Mesh mesh)
+        {
+            if (markerMaterial == null)
+            {
+                // Reuse a shader already referenced by the card material (also safe from build stripping).
+                // Opaque URP material: normal depth testing/writes, no x-ray render pass.
+                markerMaterial = new Material(materials.Back) { name = "RuntimeCardIvory", hideFlags = HideFlags.DontSave };
+                markerMaterial.SetTexture("_BaseMap", Texture2D.whiteTexture);
+                markerMaterial.SetColor("_BaseColor", UiStyle.Ink);
+                markerMaterial.SetFloat("_Metallic", 0);
+                markerMaterial.SetFloat("_Smoothness", 0);
+                markerMaterial.DisableKeyword("_NORMALMAP");
+                markerMaterial.SetColor("_EmissionColor", UiStyle.Ink);
+                markerMaterial.EnableKeyword("_EMISSION");
+            }
+            var go = new GameObject(name, typeof(MeshFilter), typeof(MeshRenderer)); go.transform.SetParent(parent, false);
+            go.GetComponent<MeshFilter>().sharedMesh = mesh;
+            var renderer = go.GetComponent<MeshRenderer>(); renderer.sharedMaterial = markerMaterial;
+            renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; renderer.receiveShadows = false;
+            return go;
+        }
+        static void Stroke(List<Vector3> vertices, List<int> triangles, Vector2 a, Vector2 b, float width)
+        {
+            Vector2 n = new Vector2(-(b - a).y, (b - a).x).normalized * width * .5f;
+            int start = vertices.Count;
+            foreach (var p in new[] { a - n, a + n, b + n, b - n }) vertices.Add(new Vector3(p.x, .0005f, p.y));
+            triangles.AddRange(new[] { start, start + 1, start + 2, start, start + 2, start + 3 });
+            // Both sides use ordinary depth tests; back-facing winding never makes a marker disappear.
+            triangles.AddRange(new[] { start + 2, start + 1, start, start + 3, start + 2, start });
+        }
+        static void BuildFrame(Mesh mesh, float width)
+        {
+            var vertices = new List<Vector3>(16); var triangles = new List<int>(48);
+            float x = CardWidth / 2 - width / 2, z = CardHeight / 2 - width / 2;
+            Stroke(vertices, triangles, new Vector2(-x, -z), new Vector2(-x, z), width);
+            Stroke(vertices, triangles, new Vector2(-x, z), new Vector2(x, z), width);
+            Stroke(vertices, triangles, new Vector2(x, z), new Vector2(x, -z), width);
+            Stroke(vertices, triangles, new Vector2(x, -z), new Vector2(-x, -z), width);
+            SetMarkerMesh(mesh, vertices, triangles);
+        }
+        static Mesh MarkMesh(bool crossed)
+        {
+            var vertices = new List<Vector3>(); var triangles = new List<int>();
+            // Inside the exposed left strip, BELOW the printed value/suit. Adjacent selected cards
+            // can still occlude the rest of the face; the mark must not require an x-ray overlay.
+            if (crossed)
+            {
+                Stroke(vertices, triangles, new Vector2(-.029f, .016f), new Vector2(-.024f, .021f), .001f);
+                Stroke(vertices, triangles, new Vector2(-.029f, .021f), new Vector2(-.024f, .016f), .001f);
+            }
+            else
+            {
+                Stroke(vertices, triangles, new Vector2(-.029f, .019f), new Vector2(-.027f, .017f), .001f);
+                Stroke(vertices, triangles, new Vector2(-.027f, .017f), new Vector2(-.024f, .021f), .001f);
+            }
+            var mesh = new Mesh { name = crossed ? "Cross" : "Check", hideFlags = HideFlags.DontSave };
+            SetMarkerMesh(mesh, vertices, triangles); return mesh;
+        }
+        static void SetMarkerMesh(Mesh mesh, List<Vector3> vertices, List<int> triangles)
+        {
+            mesh.Clear(); mesh.SetVertices(vertices); mesh.SetTriangles(triangles, 0);
+            // Explicit face normals: the two-sided triangles would cancel an averaged normal.
+            mesh.normals = Enumerable.Repeat(Vector3.up, vertices.Count).ToArray(); mesh.RecalculateBounds();
+        }
+        void Update()
+        {
+            for (int i = flights.Count - 1; i >= 0; i--)
+            {
+                var flight = flights[i]; float t = UiStyle.ReducedMotion ? 1 : Mathf.Clamp01((Time.unscaledTime - flight.Started) / .220f);
+                float ease = 1 - Mathf.Pow(1 - t, 3);
+                flight.Card.Transform.SetPositionAndRotation(Vector3.Lerp(flight.From, flight.To, ease) + Vector3.up * (Mathf.Sin(t * Mathf.PI) * .02f),
+                    Quaternion.Slerp(flight.Rotation, Quaternion.identity, ease));
+                if (t >= 1) { DestroyCard(flight.Card); flights.RemoveAt(i); }
+            }
+            UpdatePileVisibility();
+        }
+        void UpdatePileVisibility()
+        {
+            for (int i = pileStart; i < pileEnd && i < pool.Count; i++)
+            {
+                bool visible = true;
+                foreach (var flight in flights) if (flight.PileIndex == i - pileStart) { visible = false; break; }
+                foreach (var renderer in pool[i].Renderers) renderer.enabled = visible;
+            }
+        }
+        void CancelFlights() { foreach (var flight in flights) DestroyCard(flight.Card); flights.Clear(); }
+        void DestroyCard(CardInstance card)
+        {
+            foreach (var marker in new[] { card.Frame, card.Check, card.Cross }) if (marker != null) Destroy(marker.GetComponent<MeshFilter>().sharedMesh);
+            Destroy(card.Transform.gameObject);
+        }
+        void OnDestroy() { CancelFlights(); foreach (var card in pool) if (card.Transform != null) DestroyCard(card); if (markerMaterial != null) Destroy(markerMaterial); }
+
+        void OnDisable() { loupe.Reset(); CancelFlights(); if (poolRoot != null) poolRoot.gameObject.SetActive(false); }
         void OnEnable() { if (poolRoot != null) poolRoot.gameObject.SetActive(true); }
     }
 

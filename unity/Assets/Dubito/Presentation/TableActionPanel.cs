@@ -22,21 +22,24 @@ namespace Dubito.Presentation
         const string Shortcuts = "Entrée jouer · D maintenir pour douter · Échap annuler";
         [SerializeField] float rayDistance = 3f;
         readonly CardSelection selection = new CardSelection();
-        readonly HoldGauge hold = new HoldGauge();
+        readonly DoubtHoldGesture hold = new DoubtHoldGesture();
         readonly List<RaycastResult> uiHits = new List<RaycastResult>();
         IGameSession session;
         PlayerView view;
         ActionPanelModel model;
         CardRank chosenRank = CardRank.Ace;
-        bool pending, pointerHeld, confirm, doubtKeyArmed;
-        string hoverReason = "", message = "", idleHint = Shortcuts;
+        bool pending, pointerHeld, confirm;
+        PendingTableCommand awaiting;
+        CommandKind pendingKind;
+        double pendingAt;
+        public TableMessages Messages { private get; set; }
+        string hoverReason = "", idleHint = Shortcuts;
         int ownTurns;            // shortcut reminders during the first 3 own turns of a game (D-135)
         const int ReminderTurns = 3;
-        static readonly Color Unavailable = new Color(.42f, .40f, .38f, 1f);
-        float messageUntil;
         GameObject root, confirmation, timer;
         TextMeshProUGUI announcement, heading, status, confirmationText, seconds;
         Button play, doubt, discard, previous, next;
+        ActionButtonFeedback playFeedback, doubtFeedback, discardFeedback;
         Image gauge, panelBox;
         TMP_FontAsset Body => theme != null && theme.Body != null ? theme.Body : font;
         TMP_FontAsset Bold => theme != null && theme.Bold != null ? theme.Bold : font;
@@ -57,7 +60,7 @@ namespace Dubito.Presentation
             if (session != null) { session.ViewChanged -= Render; session.CommandRejected -= Rejected; }
             session = value;
             selection.Reset(); view = null; chosenRank = CardRank.Ace; ownTurns = 0;
-            pending = false; CancelHold(); confirm = false; hoverReason = ""; message = "";
+            pending = false; awaiting = null; Messages?.SetHostWaiting(false); CancelHold(); confirm = false; hoverReason = "";
             EnsureUI();
             root.transform.parent.gameObject.SetActive(session != null);
             if (session == null) { root.SetActive(false); return; }
@@ -68,13 +71,18 @@ namespace Dubito.Presentation
 
         void Render(PlayerView incoming)
         {
+            bool accepted = pending && awaiting != null && awaiting.AppliedBy(incoming);
+            if (accepted) { pending = false; awaiting = null; Messages?.SetHostWaiting(false); }
             bool handChanged = view == null || incoming.PlayerId != view.PlayerId ||
                 !new HashSet<Card>(incoming.Hand).SetEquals(view.Hand);
-            if (handChanged || incoming.Phase != GamePhase.Playing || incoming.ActivePlayerId != incoming.PlayerId) selection.Reset();
+            // An unrelated view does not erase the choices frozen by the in-flight command.
+            if (!pending && (handChanged || incoming.Phase != GamePhase.Playing || incoming.ActivePlayerId != incoming.PlayerId)) selection.Reset();
             if (view != null && incoming.PlayerId != view.PlayerId) chosenRank = CardRank.Ace; // a new seat never inherits the previous choice
             if (incoming.Phase == GamePhase.Playing && incoming.ActivePlayerId == incoming.PlayerId &&
                 (view == null || view.PlayerId != incoming.PlayerId || view.ActivePlayerId != incoming.ActivePlayerId)) ownTurns++;
-            view = incoming; pending = false; confirm = false; hoverReason = ""; CancelHold();
+            if (view == null || view.PlayerId != incoming.PlayerId || !incoming.AllowedActions.Contains(CommandKind.Doubt)) CancelHold();
+            if (view == null || view.Revision != incoming.Revision || view.PlayerId != incoming.PlayerId) { confirm = false; hoverReason = ""; }
+            view = incoming;
             Refresh();
         }
 
@@ -99,13 +107,6 @@ namespace Dubito.Presentation
             play.interactable = model.CanPlay && !pending && !confirm;
             doubt.interactable = model.CanDoubt && !pending && !confirm;
             discard.interactable = model.CanDiscard && !pending && !confirm;
-            foreach (var b in new[] { play, doubt, discard })
-            {
-                b.GetComponent<CanvasGroup>().alpha = b.interactable ? 1f : .8f;
-                b.image.color = b.interactable ? Color.white : Unavailable;
-                b.GetComponentInChildren<TextMeshProUGUI>().alpha = b.interactable ? 1f : .7f;
-            }
-            UiStyle.SetBorder(doubt.image, urgent ? UiStyle.Gold : Color.clear);
             previous.gameObject.SetActive(model.ChooseRank);
             next.gameObject.SetActive(model.ChooseRank);
             previous.interactable = next.interactable = !pending && !confirm;
@@ -132,35 +133,26 @@ namespace Dubito.Presentation
             gameInputs?.Disable(); menuInputs?.Disable(); CancelHold();
             if (root != null) root.transform.parent.gameObject.SetActive(false);
         }
-        void OnApplicationFocus(bool focused) { if (!focused) CancelHold(); }
+        void OnApplicationFocus(bool focused) { if (!focused) CancelHold(HoldCancelReason.FocusLoss); }
         // A cancelled hold needs a fresh press: a D held across a seat switch must not doubt for the next player.
-        void CancelHold() { pointerHeld = false; doubtKeyArmed = false; hold.Reset(); if (gauge != null) gauge.fillAmount = 0; }
+        void CancelHold(HoldCancelReason reason = HoldCancelReason.Unavailable) { pointerHeld = false; hold.Cancel(reason); if (gauge != null) gauge.fillAmount = 0; }
 
         void Update()
         {
             if (view == null) return;
             if (cancelInput.WasPressedThisFrame())
             {
-                if (confirm) confirm = false; else selection.Reset();
-                CancelHold(); Refresh();
+                if (!pending) { if (confirm) confirm = false; else selection.Reset(); }
+                CancelHold(HoldCancelReason.Escape); Refresh();
+                return; // A held D cannot re-arm on the cancellation frame.
             }
             bool keyboardAllowed = !TextFieldFocused && Application.isFocused;
             if (keyboardAllowed && !confirm && playInput.WasPressedThisFrame()) Play();
             bool allowed = model.CanDoubt && !pending && !confirm && Application.isFocused;
-            if (keyboardAllowed && allowed && doubtInput.WasPressedThisFrame()) doubtKeyArmed = true;
-            if (!doubtInput.IsPressed()) doubtKeyArmed = false;
-            if (hold.Tick(Time.unscaledDeltaTime, pointerHeld || (keyboardAllowed && doubtKeyArmed), allowed)) Send(() => session.Doubt());
-            gauge.fillAmount = hold.Progress;
-            if (!doubt.interactable) doubt.image.color = Unavailable;
-            else if (model.HighlightDoubt && !pending)
-            {
-                float pulse = (Mathf.Sin(Time.unscaledTime * 4) + 1) * .5f;
-                bool skinned = theme != null && theme.ButtonDoubt != null;
-                doubt.image.color = skinned ? Color.Lerp(Color.white, new Color(1f, .78f, .62f), pulse * (model.UrgentDoubt ? .9f : .45f))
-                    : Color.Lerp(UiStyle.Wax, UiStyle.Hex(0xC8413F), pulse * (model.UrgentDoubt ? .9f : .45f));
-            }
-            else doubt.image.color = theme != null && theme.ButtonDoubt != null ? Color.white : UiStyle.Wax;
-            string state = Time.unscaledTime < messageUntil ? message : pending ? "En attente…" : hoverReason;
+            if (keyboardAllowed && allowed && doubtInput.WasPressedThisFrame()) hold.Press(HoldSource.Keyboard, Time.unscaledTimeAsDouble);
+            if (doubtInput.WasReleasedThisFrame()) { hold.Release(HoldSource.Keyboard); if (!hold.Held) pointerHeld = false; }
+            if (!keyboardAllowed && !pointerHeld) CancelHold();
+            string state = hoverReason;
             status.text = state.Length > 0 ? state : idleHint;
             status.color = state.Length > 0 ? UiStyle.Gold : UiStyle.Hint;
             bool timed = hud != null && view.Phase == GamePhase.Playing && !view.IsTimerPaused;
@@ -171,20 +163,30 @@ namespace Dubito.Presentation
         // Poll after the EventSystem has updated, and raycast UI explicitly at the current pointer.
         void LateUpdate()
         {
-            if (view == null || !model.Visible || pending || confirm || !Application.isFocused || !selectInput.WasPressedThisFrame()) return;
+            if (view == null) return;
+            // EventSystem has now delivered mouse release/exit before testing the threshold.
+            bool allowed = model.CanDoubt && !pending && !confirm && Application.isFocused;
+            if (hold.Tick(Time.unscaledTimeAsDouble, allowed)) Send(CommandKind.Doubt, () => session.Doubt());
+            gauge.fillAmount = hold.Progress;
+            playFeedback.SetState(pending && pendingKind == CommandKind.Play, pendingAt);
+            doubtFeedback.SetState(pending && pendingKind == CommandKind.Doubt, pendingAt, model.CanDoubt, model.UrgentDoubt, hold.Held);
+            discardFeedback.SetState(pending && pendingKind == CommandKind.Discard, pendingAt);
+            Messages?.SetHostWaiting(pending && Time.unscaledTimeAsDouble - pendingAt >= 2);
             var mouse = Mouse.current;
-            if (mouse == null || mouse.rightButton.isPressed || Cursor.lockState == CursorLockMode.Locked) return;
-            Vector2 position = mouse.position.ReadValue();
+            bool suspended = pending || confirm || !Application.isFocused || mouse == null ||
+                mouse.rightButton.isPressed || Cursor.lockState == CursorLockMode.Locked;
+            Vector2 position = mouse == null ? Vector2.zero : mouse.position.ReadValue();
             if (EventSystem.current != null)
             {
                 uiHits.Clear();
                 EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current) { position = position }, uiHits);
-                if (uiHits.Any(hit => hit.module is GraphicRaycaster)) return;
+                if (uiHits.Any(hit => hit.module is GraphicRaycaster)) suspended = true;
             }
-            if (viewCamera != null && Physics.Raycast(viewCamera.ScreenPointToRay(position), out var hit, rayDistance, selectableMask, QueryTriggerInteraction.Collide)
-                && cards.TryGetLocalCard(hit.collider, out var card))
+            bool clicked = !suspended && model.Visible && selectInput.WasPressedThisFrame();
+            if (cards.UpdateHandPointer(viewCamera, position, suspended, Time.unscaledDeltaTime, clicked, rayDistance, selectableMask, out var card) && clicked)
             {
-                if (!selection.Toggle(card)) ShowMessage("4 cartes maximum");
+                cards.Contact(card);
+                if (!selection.Toggle(card)) { ShowMessage("4 cartes maximum"); cards.Refuse(card); }
                 Refresh();
             }
         }
@@ -193,16 +195,24 @@ namespace Dubito.Presentation
             if (pending || confirm || !model.CanPlay) return;
             var selected = selection.Cards.ToArray();
             CardRank rank = model.Rank;
-            Send(() => session.Play(selected, rank));
+            Send(CommandKind.Play, () => session.Play(selected, rank), selected, rank);
         }
-        void Send(Action command)
+        void Send(CommandKind kind, Action command, Card[] selectedCards = null, CardRank rank = CardRank.Ace)
         {
             if (pending) return;
+            awaiting = new PendingTableCommand(view, kind, selectedCards, rank); pendingKind = kind; pendingAt = Time.unscaledTimeAsDouble;
             pending = true; confirm = false; CancelHold(); Refresh();
             command(); // Set pending before calling: the local session responds synchronously.
         }
-        void Rejected(CommandError error) { pending = false; CancelHold(); ShowMessage(ErrorMessage(error)); Refresh(); }
-        void ShowMessage(string text) { message = text; messageUntil = Time.unscaledTime + 3.5f; }
+        void Rejected(CommandError error)
+        {
+            if (pending) (pendingKind == CommandKind.Play ? playFeedback : pendingKind == CommandKind.Doubt ? doubtFeedback : discardFeedback).ShowRefused();
+            pending = false; awaiting = null; Messages?.SetHostWaiting(false); CancelHold();
+            var remaining = selection.Cards.Where(card => view.Hand.Contains(card)).ToArray();
+            selection.Reset(); foreach (var card in remaining) selection.Toggle(card);
+            ShowMessage(ErrorMessage(error)); Refresh();
+        }
+        void ShowMessage(string text) { Messages?.ShowTransient(text); }
         public static string ErrorMessage(CommandError error)
         {
             switch (error)
@@ -255,10 +265,17 @@ namespace Dubito.Presentation
             discard = MakeButton("Défausser", root.transform, new Vector2(1, 0), new Vector2(-20, y), new Vector2(w, h), Color.clear, UiStyle.Leather, UiStyle.Ink,
                 () => { if (model.CanDiscard && !pending) { confirm = true; CancelHold(); Refresh(); } }, theme != null ? theme.ButtonDiscard : null);
             Hook(play, () => model.PlayReason); Hook(doubt, () => model.DoubtReason); Hook(discard, () => model.DiscardReason);
-            doubt.GetComponent<ActionButtonPointer>().Hold = value => { pointerHeld = value && doubt.interactable; if (!value) hold.Reset(); };
+            playFeedback = play.GetComponent<ActionButtonFeedback>(); doubtFeedback = doubt.GetComponent<ActionButtonFeedback>(); discardFeedback = discard.GetComponent<ActionButtonFeedback>();
+            doubt.GetComponent<ActionButtonPointer>().Hold = value =>
+            {
+                if (value && doubt.interactable && Application.isFocused)
+                { pointerHeld = true; hold.Press(HoldSource.Mouse, Time.unscaledTimeAsDouble); }
+                else if (pointerHeld) CancelHold(HoldCancelReason.Exit);
+            };
+            var track = UiStyle.Box(doubtFeedback.Visual, "HoldTrack", UiStyle.Ground, Color.clear, 0, 3);
+            UiStyle.Place(track, new Vector2(.5f, 0), new Vector2(.5f, 0), new Vector2(0, 5), new Vector2(w - 20, 6));
             gauge = new GameObject("HoldGauge", typeof(RectTransform)).AddComponent<Image>();
-            gauge.transform.SetParent(doubt.transform, false);
-            UiStyle.Place(gauge, new Vector2(.5f, 0), new Vector2(.5f, 0), new Vector2(0, 5), new Vector2(w - 20, 5));
+            gauge.transform.SetParent(track.transform, false); UiStyle.Stretch(gauge);
             gauge.sprite = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, Texture2D.whiteTexture.width, Texture2D.whiteTexture.height), Vector2.one * .5f);
             gauge.type = Image.Type.Filled; gauge.fillMethod = Image.FillMethod.Horizontal; gauge.fillAmount = 0; gauge.raycastTarget = false; gauge.color = UiStyle.Gold;
             status = UiStyle.Text(root.transform, "Status", Body, 15, UiStyle.Hint);
@@ -274,17 +291,17 @@ namespace Dubito.Presentation
             confirmationText.enableAutoSizing = true; confirmationText.fontSizeMin = 18; confirmationText.fontSizeMax = 22;
             confirmationText.lineSpacing = -12;
             MakeButton("Oui", confirmation.transform, new Vector2(.5f, 0), new Vector2(-95, 14), new Vector2(170, 48), UiStyle.Brass, Color.clear, UiStyle.DarkInk,
-                () => { if (confirm && model.CanDiscard) Send(() => session.Discard()); }, theme != null ? theme.ButtonPlay : null);
+                () => { if (confirm && model.CanDiscard && !pending) Send(CommandKind.Discard, () => session.Discard()); }, theme != null ? theme.ButtonPlay : null);
             MakeButton("Non", confirmation.transform, new Vector2(.5f, 0), new Vector2(95, 14), new Vector2(170, 48), Color.clear, UiStyle.Leather,
                 theme != null && theme.ButtonDiscard != null ? UiStyle.Ink : UiStyle.DarkInk, () => { confirm = false; Refresh(); }, theme != null ? theme.ButtonDiscard : null);
             if (theme != null) UiStyle.Skin(confirmBox, theme.Banner, 150);
         }
         void Hook(Button button, Func<string> reason)
         {
-            button.gameObject.AddComponent<ActionButtonPointer>().Hover = entered =>
+            button.GetComponent<ActionButtonPointer>().Hover = entered =>
             {
                 if (!entered) { hoverReason = ""; return; }
-                string why = pending ? "En attente…" : reason();
+                string why = reason();
                 hoverReason = !string.IsNullOrEmpty(why) ? why
                     : button == play ? "Entrée : jouer" : button == doubt ? "Maintiens Douter, ou la touche D" : "Retire le tas et passe ton tour";
             };
@@ -300,12 +317,12 @@ namespace Dubito.Presentation
             box.gameObject.AddComponent<CanvasGroup>();
             var button = box.gameObject.AddComponent<Button>();
             button.targetGraphic = box;
-            var colors = button.colors; colors.disabledColor = Color.white; colors.highlightedColor = new Color(1.08f, 1.08f, 1.08f); colors.pressedColor = new Color(.85f, .85f, .85f); button.colors = colors;
             button.navigation = new Navigation { mode = Navigation.Mode.None }; // Enter is owned by the named Play action, never uGUI submit.
             var text = UiStyle.Text(box.transform, "Label", label == "Défausser" || label == "Non" ? Body : Bold, size.y >= 50 ? 24 : 26, ink);
             // Holding is required to doubt: say it on the button itself (D-135).
             text.text = label == "Douter" ? "Douter\n<size=70%>maintenir</size>" : label; UiStyle.Stretch(text);
             if (label == "Douter") text.lineSpacing = -28;
+            button.gameObject.AddComponent<ActionButtonFeedback>().Initialize(button, text, label);
             if (clicked != null) button.onClick.AddListener(() => clicked());
             return button;
         }

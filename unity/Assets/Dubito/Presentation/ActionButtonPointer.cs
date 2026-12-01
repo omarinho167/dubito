@@ -9,10 +9,22 @@ namespace Dubito.Presentation
     {
         public Action<bool> Hover;
         public Action<bool> Hold;
-        public void OnPointerEnter(PointerEventData e) => Hover?.Invoke(true);
-        public void OnPointerExit(PointerEventData e) { Hover?.Invoke(false); Hold?.Invoke(false); }
-        public void OnPointerDown(PointerEventData e) { if (e.button == PointerEventData.InputButton.Left) Hold?.Invoke(true); }
-        public void OnPointerUp(PointerEventData e) { if (e.button == PointerEventData.InputButton.Left) Hold?.Invoke(false); }
-        void OnDisable() { Hover?.Invoke(false); Hold?.Invoke(false); }
+        public bool Hovered { get; private set; }
+        public bool Pressed { get; private set; }
+        public void OnPointerEnter(PointerEventData e) { Hovered = true; Hover?.Invoke(true); }
+        public void OnPointerExit(PointerEventData e) { ResetPointer(); }
+        public void OnPointerDown(PointerEventData e)
+        {
+            if (e.button != PointerEventData.InputButton.Left) return;
+            Pressed = true; Hold?.Invoke(true);
+        }
+        public void OnPointerUp(PointerEventData e)
+        {
+            if (e.button != PointerEventData.InputButton.Left) return;
+            Pressed = false; Hold?.Invoke(false);
+        }
+        void ResetPointer() { Hovered = Pressed = false; Hover?.Invoke(false); Hold?.Invoke(false); }
+        void OnApplicationFocus(bool focused) { if (!focused) ResetPointer(); }
+        void OnDisable() { ResetPointer(); }
     }
 }

@@ -27,6 +27,12 @@ namespace Dubito.Presentation
         GameObject rematch;
         string persistent = "", warning = "", transient = "";
         float transientUntil;
+        bool hostWaiting;
+        public void SetHostWaiting(bool waiting)
+        {
+            if (hostWaiting == waiting) return;
+            hostWaiting = waiting; EnsureUI(); Refresh();
+        }
 
         public void Render(PlayerView view)
         {
@@ -52,6 +58,7 @@ namespace Dubito.Presentation
         // Shown only when no other message is on screen (a timeout message wins over "Au tour de…").
         public void ShowTransientIfIdle(string message, float seconds = TransientSeconds)
         {
+            if (persistent.Length > 0 || warning.Length > 0 || (endScreen != null && endScreen.activeSelf)) return;
             if (transient.Length > 0 && Time.unscaledTime < transientUntil) return;
             ShowTransient(message, seconds);
         }
@@ -59,6 +66,7 @@ namespace Dubito.Presentation
         public void Clear()
         {
             persistent = warning = transient = "";
+            hostWaiting = false;
             if (canvas == null) return;
             endScreen.SetActive(false);
             Refresh();
@@ -75,7 +83,7 @@ namespace Dubito.Presentation
 
         void Refresh()
         {
-            string text = transient.Length > 0 ? transient : persistent.Length > 0 ? persistent : warning;
+            string text = transient.Length > 0 ? transient : persistent.Length > 0 ? persistent : warning.Length > 0 ? warning : hostWaiting ? "Réponse de l'hôte attendue…" : "";
             // "Léa n'a plus de cartes ! Tu peux douter…": title, then what it means (canvas D-100).
             int cut = text.IndexOf("! ", StringComparison.Ordinal);
             bannerText.text = cut > 0 ? text.Substring(0, cut + 1) : text;
