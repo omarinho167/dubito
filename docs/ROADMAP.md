@@ -84,6 +84,7 @@ Produire le contenu 3D de la vue cible (D-93) selon ASSETS §5–7, avant l'anim
 ## Phase 5 : V1 jouable
 
 - [ ] 5.1 Menus, écran Règles, options (volume, sensibilité, réduction des animations), messages d'erreur (`UX §6`).
+  - 2026-12-01 : écran de partie habillé et simplifié (disposition A, D-130 à D-137), validé sur image ; reste la validation en Play, puis révélation, fin de partie, menus, Règles, options.
 - [ ] 5.2 Sons simples (`UX §7`).
 - [ ] 5.3 Personnages stylisés simples (placeholders) aux places.
 - [ ] 5.4 Playtests avec des amis, réglage des points `RULES §11`.
