@@ -75,10 +75,10 @@ namespace Dubito.Tests
         }
 
         [Test]
-        public void SelectedCardReturnsToFullSizeAndThreeCentimetresWithoutHover()
+        public void SelectedCardReturnsToFullSizeAndStaysClearlyRaisedWithoutHover()
         {
             var rest = HandLoupePose.For(0, -1, true);
-            Assert.That(rest.Scale, Is.EqualTo(1)); Assert.That(rest.Lift, Is.EqualTo(.03f)); Assert.That(rest.Spread, Is.Zero);
+            Assert.That(rest.Scale, Is.EqualTo(1)); Assert.That(rest.Lift, Is.EqualTo(HandLoupePose.SelectedLift)); // D-140: 5.5 cm Assert.That(rest.Spread, Is.Zero);
             var hovered = HandLoupePose.For(0, 0, true);
             Assert.That(hovered.Scale, Is.EqualTo(1.22f)); Assert.That(hovered.Lift, Is.EqualTo(HandLoupePose.MaxLift));
         }
