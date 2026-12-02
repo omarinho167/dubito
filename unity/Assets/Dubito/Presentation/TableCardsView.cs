@@ -11,7 +11,10 @@ namespace Dubito.Presentation
         const float CardWidth = 0.063f, CardHeight = 0.088f; // ASSETS §2
         // Selected card slides up in its own plane (towards the top of the image), keeping its depth layer:
         // it no longer comes in front of its neighbours (owner 2026-11-27).
-        const float SelectedLift = 0.03f;
+        const float SelectedLift = HandLoupePose.SelectedLift;
+        const float SelectedTilt = 9f;                                    // degrees toward the player (D-140)
+        static readonly Color SelectedWarmth = new Color(1.38f, 1.20f, .92f, 1f); // warm candle light on the chosen card (D-140)
+        static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
         [SerializeField] GameObject cardPrefab = null;
         [SerializeField] CardMaterialLibrary materials = null;
         [SerializeField] TableSeating seating = null;
@@ -41,6 +44,8 @@ namespace Dubito.Presentation
             public Mesh FrameMesh;
             public float FrameWidth, RefusedUntil, ContactUntil;
             public float Scale = 1, Lift, Spread, FromScale = 1, FromLift, FromSpread, ToScale = 1, ToLift, ToSpread, ChangedAt, Duration;
+            public float Chosen; // 0..1 blend of the D-140 selection look (tilt + warm light)
+            public MaterialPropertyBlock Block;
             public Renderer[] Renderers;
             public Material[][] Slots;
             public bool[][] Faces;
@@ -125,10 +130,14 @@ namespace Dubito.Presentation
             float t = UiStyle.ReducedMotion ? 1 : Mathf.Clamp01((Time.unscaledTime - card.ChangedAt) / Mathf.Max(.001f, card.Duration));
             t = 1 - Mathf.Pow(1 - t, 3);
             card.Scale = Mathf.Lerp(card.FromScale, card.ToScale, t); card.Lift = Mathf.Lerp(card.FromLift, card.ToLift, t); card.Spread = Mathf.Lerp(card.FromSpread, card.ToSpread, t);
-            card.Transform.position = card.BasePosition + card.BaseRotation * new Vector3(card.Spread, 0, card.Lift);
-            card.Transform.localScale = card.BaseScale * card.Scale;
             bool chosen = selected.Contains(card.LocalCard.Value);
-            card.Frame.SetActive(chosen || Time.unscaledTime < card.ContactUntil); card.Check.SetActive(chosen);
+            card.Chosen = UiStyle.ReducedMotion ? (chosen ? 1 : 0) : Mathf.MoveTowards(card.Chosen, chosen ? 1 : 0, Time.unscaledDeltaTime / .12f);
+            card.Transform.position = card.BasePosition + card.BaseRotation * new Vector3(card.Spread, 0, card.Lift);
+            card.Transform.rotation = card.BaseRotation * Quaternion.Euler(-SelectedTilt * card.Chosen, 0, 0);
+            card.Transform.localScale = card.BaseScale * card.Scale;
+            ApplyWarmth(card);
+            // D-140: no outline and no check on a chosen card; only the short contact flash stays.
+            card.Frame.SetActive(Time.unscaledTime < card.ContactUntil); card.Check.SetActive(false);
             card.Cross.SetActive(Time.unscaledTime < card.RefusedUntil);
             if (camera != null && card.Frame.activeSelf)
             {
@@ -143,6 +152,20 @@ namespace Dubito.Presentation
                 if (Mathf.Abs(width - card.FrameWidth) > .00002f) { card.FrameWidth = width; BuildFrame(card.FrameMesh, width); }
             }
         }
+        void ApplyWarmth(CardInstance card)
+        {
+            if (card.Renderers == null) return;
+            card.Block ??= new MaterialPropertyBlock();
+            Color tint = Color.Lerp(Color.white, SelectedWarmth, card.Chosen);
+            foreach (var renderer in card.Renderers)
+            {
+                if (renderer == null) continue;
+                renderer.GetPropertyBlock(card.Block);
+                card.Block.SetColor(BaseColorId, tint);
+                renderer.SetPropertyBlock(card.Block);
+            }
+        }
+
         public bool TryGetLocalCard(Collider collider, out Card value)
         {
             foreach (var card in pool)
@@ -260,7 +283,7 @@ namespace Dubito.Presentation
             card.Transform.gameObject.layer = localCard.HasValue ? LayerMask.NameToLayer("SelectableCards") : 0;
             card.Transform.SetPositionAndRotation(position + (localCard.HasValue && selected.Contains(localCard.Value) ? rotation * Vector3.forward * SelectedLift : Vector3.zero), rotation);
             card.Transform.localScale = card.BaseScale;
-            card.Frame.SetActive(localCard.HasValue && selected.Contains(localCard.Value)); card.Check.SetActive(card.Frame.activeSelf); card.Cross.SetActive(false);
+            card.Frame.SetActive(false); card.Check.SetActive(false); card.Cross.SetActive(false);
             foreach (var renderer in card.Renderers) renderer.enabled = true;
             if (localCard.HasValue) ownHand.Add(card);
             for (int r = 0; r < card.Renderers.Length; r++)

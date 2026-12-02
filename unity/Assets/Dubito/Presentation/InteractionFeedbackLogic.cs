@@ -66,6 +66,8 @@ namespace Dubito.Presentation
     {
         public readonly float Scale, Lift, Spread;
         HandLoupePose(float scale, float lift, float spread) { Scale = scale; Lift = lift; Spread = spread; }
+        // D-140: a chosen card stands clearly above the fan (no outline, no check); the loupe adds at most 1.2 cm.
+        public const float SelectedLift = .055f, MaxLift = .067f;
         public static HandLoupePose For(int index, int target, bool selected)
         {
             int distance = target < 0 ? int.MaxValue : Math.Abs(index - target);
@@ -73,7 +75,7 @@ namespace Dubito.Presentation
             float lift = distance == 0 ? .012f : distance == 1 ? .005f : distance == 2 ? .002f : 0;
             // At most .8 cm per gap and 1.6 cm cumulative on either side; remote cards do not keep spreading.
             float spread = target < 0 ? 0 : Math.Sign(index - target) * Math.Min(distance, 2) * .008f;
-            return new HandLoupePose(scale, Math.Min(.042f, (selected ? .03f : 0) + lift), spread);
+            return new HandLoupePose(scale, Math.Min(MaxLift, (selected ? SelectedLift : 0) + lift), spread);
         }
     }
 

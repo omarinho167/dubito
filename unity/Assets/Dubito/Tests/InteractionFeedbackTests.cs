@@ -71,7 +71,7 @@ namespace Dubito.Tests
             Assert.That(pose.Spread, Is.EqualTo(spread).Within(.00001));
             var left = HandLoupePose.For(0, distance, true);
             Assert.That(left.Spread, Is.EqualTo(-spread).Within(.00001));
-            Assert.That(left.Lift, Is.LessThanOrEqualTo(.042f));
+            Assert.That(left.Lift, Is.LessThanOrEqualTo(HandLoupePose.MaxLift));
         }
 
         [Test]
@@ -80,7 +80,7 @@ namespace Dubito.Tests
             var rest = HandLoupePose.For(0, -1, true);
             Assert.That(rest.Scale, Is.EqualTo(1)); Assert.That(rest.Lift, Is.EqualTo(.03f)); Assert.That(rest.Spread, Is.Zero);
             var hovered = HandLoupePose.For(0, 0, true);
-            Assert.That(hovered.Scale, Is.EqualTo(1.22f)); Assert.That(hovered.Lift, Is.EqualTo(.042f));
+            Assert.That(hovered.Scale, Is.EqualTo(1.22f)); Assert.That(hovered.Lift, Is.EqualTo(HandLoupePose.MaxLift));
         }
 
         [Test]
