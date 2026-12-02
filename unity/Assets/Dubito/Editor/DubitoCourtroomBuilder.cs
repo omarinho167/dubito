@@ -97,7 +97,8 @@ namespace Dubito.EditorTools
             var go = Instantiate(Props + "Marteau/Marteau.fbx", "Gavel", parent);
             if (go == null) return;
             // Model is upright (handle along +Y, 0.28 m, pivot at the handle centre): lay it down, handle towards the table centre.
-            go.transform.SetPositionAndRotation(new Vector3(0.28f, tableHeight + 0.056f, -0.6f), Quaternion.Euler(90f, -70f, 0f));
+            // D-142: moved right and back so the grouped own hand (0.6, -20 deg) is never covered.
+            go.transform.SetPositionAndRotation(new Vector3(0.52f, tableHeight + 0.056f, -0.38f), Quaternion.Euler(90f, -70f, 0f));
         }
 
         static GameObject Instantiate(string assetPath, string name, Transform parent)

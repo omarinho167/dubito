@@ -2,15 +2,16 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Dubito.Core;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Dubito.Presentation
 {
     public sealed class TableCardsView : MonoBehaviour
     {
-        const float CardWidth = 0.063f, CardHeight = 0.088f; // ASSETS §2
-        // Selected card slides up in its own plane (towards the top of the image), keeping its depth layer:
-        // it no longer comes in front of its neighbours (owner 2026-11-27).
+        const float CardWidth = HandRankFraming.CardWidth, CardHeight = HandRankFraming.CardHeight; // ASSETS §2
+        // D-140 lift remains in the card plane; D-141 group stacking is a separate depth offset.
         const float SelectedLift = HandLoupePose.SelectedLift;
         const float SelectedTilt = 9f;                                    // degrees toward the player (D-140)
         static readonly Color SelectedWarmth = new Color(1.38f, 1.20f, .92f, 1f); // warm candle light on the chosen card (D-140)
@@ -19,11 +20,9 @@ namespace Dubito.Presentation
         [SerializeField] CardMaterialLibrary materials = null;
         [SerializeField] TableSeating seating = null;
         [SerializeField] Transform pileAnchor = null;
-        [SerializeField] Vector3 localHandOffset = new Vector3(0, .845f, .38f); // ~64 px lower than .88 (layout A, D-136): room for the message band
-        [SerializeField] float localHandTilt = -55f;
-        [SerializeField] float fanRadius = HandFanLayout.DefaultRadius;
-        [SerializeField] float fanMaxAngle = HandFanLayout.DefaultMaxAngle;
-        [SerializeField] float fanSpacing = HandFanLayout.DefaultSpacing;
+        [SerializeField] Vector3 localHandOffset = new Vector3(0, .845f, .38f); // D-141: x stays tunable; y/z are the old reference. Maximum-pose framing computes y/z above the tabletop.
+        [SerializeField] float localHandTilt = -20f; // D-142 (owner, 2026-12-02): -20 deg, the grouped hand fits under the message band; previous -55 deg
+        [SerializeField, Range(.3f, 1.5f)] float localHandScale = .6f; // D-142: own hand at 0.6 (never the real-centimetre D-140 lifts)
         // Opponents hold a tight packet in one hand (D-92): small arc, its thickness follows the count.
         [SerializeField] float opponentFanRadius = .14f;
         [SerializeField] float opponentFanMaxAngle = 16f;
@@ -59,6 +58,27 @@ namespace Dubito.Presentation
         readonly List<CardInstance> ownHand = new List<CardInstance>(26);
         readonly List<ScreenCardArea> stableAreas = new List<ScreenCardArea>(26);
         readonly HandLoupeTarget loupe = new HandLoupeTarget();
+        readonly List<CardInstance> pointerOrder = new List<CardInstance>(52);
+        HandRankLayout groupedHand = new HandRankLayout(Array.Empty<Card>());
+        CardRank? openRank;
+        Transform localAnchor;
+        Vector3 handOrigin;
+        Quaternion handRotation;
+        Transform framedAnchor;
+        float framedTilt = float.NaN, framedScale, framedFov, framedAspect;
+        Vector3 framedPreference;
+        int framedWidth, framedHeight;
+        public HandFrame CurrentHandFrame { get; private set; }
+        float HandScale => Mathf.Clamp(localHandScale, .3f, 1.5f);
+        Canvas badgeCanvas;
+        bool handUiBound;
+        readonly Image[] badges = new Image[13];
+        readonly TextMeshProUGUI[] badgeTexts = new TextMeshProUGUI[13];
+        readonly Vector2[] badgeCenters = new Vector2[13];
+        readonly bool[] badgeVisible = new bool[13];
+        float badgeRadius;
+        public CardRank? HoveredRank { get; private set; }
+        public string HandHoverHelp { get; private set; } = "";
         Material markerMaterial;
         PlayerView lastView;
         sealed class Flight
@@ -72,6 +92,7 @@ namespace Dubito.Presentation
         readonly List<Flight> flights = new List<Flight>(4);
         public void SetSelection(IReadOnlyList<Card> values)
         {
+            if (!selected.SetEquals(values)) loupe.Reset();
             selected.Clear();
             foreach (var card in values) selected.Add(card);
         }
@@ -80,43 +101,161 @@ namespace Dubito.Presentation
         public void Contact(Card value)
         { foreach (var card in ownHand) if (card.LocalCard == value) card.ContactUntil = Time.unscaledTime + .060f; }
 
-        // Called after the EventSystem, even outside the player's turn (inspection is still useful).
-        public bool UpdateHandPointer(Camera camera, Vector2 position, bool suspended, float seconds, bool clicked,
-            float maximumDistance, int selectableLayers, out Card value)
+        public void ConfigureHandUi(UiTheme theme, TMP_FontAsset fallback, bool bound = true)
         {
-            stableAreas.Clear();
+            if (badgeCanvas == null)
+            {
+                // Manual stable-circle hit tests share the card input route; no second click handler.
+                badgeCanvas = UiStyle.OverlayCanvas(transform, "HandCounts", 9, false);
+                for (int i = 0; i < badges.Length; i++)
+                {
+                    badges[i] = UiStyle.Box(badgeCanvas.transform, $"Rank_{i + 1}", UiStyle.Parchment, UiStyle.Brass, 2, 20);
+                    badgeTexts[i] = UiStyle.Text(badges[i].transform, "Count", fallback, 27, UiStyle.DarkInk);
+                    UiStyle.Stretch(badgeTexts[i]);
+                    badges[i].gameObject.SetActive(false);
+                }
+            }
+            handUiBound = bound;
+            badgeCanvas.gameObject.SetActive(bound && isActiveAndEnabled);
+            foreach (var text in badgeTexts) text.font = theme != null && theme.Bold != null ? theme.Bold : fallback != null ? fallback : TMP_Settings.defaultFontAsset;
+        }
+
+        void UpdateBadges(Camera camera, float maximumDistance, int selectableLayers)
+        {
+            if (badgeCanvas == null) return;
+            float scale = Mathf.Max(.001f, badgeCanvas.scaleFactor);
+            // At 720p keep 18 physical text pixels; do not let the reference canvas shrink them to 12.
+            float diameter = Mathf.Max(36, 30 / scale);
+            badgeRadius = diameter * scale * .5f;
+            for (int i = 0; i < 13; i++)
+            {
+                var group = groupedHand.Groups[i];
+                var world = handOrigin + handRotation * (new Vector3(HandRankLayout.SlotX(group.Rank), 0, -.048f) * HandScale);
+                Vector3 p = camera != null ? camera.WorldToScreenPoint(world) : Vector3.zero;
+                badgeVisible[i] = camera != null && p.z > camera.nearClipPlane && group.BadgeCount > 0;
+                // Counts are part of the private hand, not an x-ray overlay through the room.
+                if (badgeVisible[i])
+                {
+                    Vector3 delta = world - camera.transform.position;
+                    badgeVisible[i] = delta.magnitude <= maximumDistance && !Physics.Raycast(camera.transform.position, delta.normalized,
+                        Mathf.Max(0, delta.magnitude - .02f), ~selectableLayers, QueryTriggerInteraction.Ignore);
+                }
+                badges[i].gameObject.SetActive(badgeVisible[i]);
+                badgeCenters[i] = p;
+                if (!badgeVisible[i]) continue;
+                RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)badgeCanvas.transform, p, null, out Vector2 point);
+                UiStyle.Place(badges[i], new Vector2(.5f, .5f), new Vector2(.5f, .5f), point, Vector2.one * diameter);
+                badgeTexts[i].fontSize = Mathf.Max(27, 18 / scale);
+                badgeTexts[i].text = $"×{group.Count}";
+            }
+        }
+
+        float GroupSpread(CardInstance card)
+        {
+            var group = groupedHand.Groups[(int)card.LocalCard.Value.Rank - 1];
+            int ordinal = Array.IndexOf(groupedHand.Cards, card.LocalCard.Value) - group.First;
+            return (HandRankLayout.Offset(ordinal, group.Count, openRank == group.Rank, selected.Contains(card.LocalCard.Value))
+                - HandRankLayout.Offset(ordinal, group.Count, false, false)) * HandScale;
+        }
+        float GroupDepth(CardInstance card) => (selected.Contains(card.LocalCard.Value) ? HandRankLayout.SelectedDepth : openRank == card.LocalCard.Value.Rank ? HandRankLayout.OpenDepth : 0) * HandScale;
+
+        void UpdateHandFraming(Camera camera)
+        {
+            if (camera == null || localAnchor == null) return;
+            if (framedAnchor != null && lastView != null && lastView.Phase != GamePhase.Playing) return; // revelation zoom is not a new neutral camera
+            if (framedAnchor == localAnchor && framedTilt == localHandTilt && framedScale == HandScale && framedFov == camera.fieldOfView &&
+                framedAspect == camera.aspect && framedWidth == camera.pixelWidth && framedHeight == camera.pixelHeight && framedPreference == localHandOffset) return;
+            CurrentHandFrame = HandRankFraming.Fit(localHandTilt, HandScale, localHandOffset, camera.fieldOfView, camera.aspect, camera.pixelWidth, camera.pixelHeight);
+            framedAnchor = localAnchor; framedTilt = localHandTilt; framedScale = HandScale; framedFov = camera.fieldOfView;
+            framedAspect = camera.aspect; framedWidth = camera.pixelWidth; framedHeight = camera.pixelHeight; framedPreference = localHandOffset;
+            handOrigin = localAnchor.TransformPoint(CurrentHandFrame.Offset);
+            handRotation = localAnchor.rotation * Quaternion.Euler(localHandTilt, 0, 0);
+            for (int i = 0; i < ownHand.Count; i++)
+            {
+                var card = ownHand[i];
+                var group = groupedHand.Groups[(int)card.LocalCard.Value.Rank - 1];
+                var pose = HandRankFraming.RestPose(group.Rank, i - group.First, group.Count, HandScale);
+                card.BasePosition = handOrigin + handRotation * pose.position;
+                card.BaseRotation = handRotation * pose.rotation;
+            }
+        }
+
+        void BuildStableAreas(Camera camera)
+        {
+            stableAreas.Clear(); pointerOrder.Clear();
+            // Match depth order: closed groups, then open group, then all raised cards.
+            for (int pass = 0; pass < 3; pass++)
             foreach (var card in ownHand)
             {
-                Vector3 center = card.BasePosition + card.BaseRotation * Vector3.forward *
-                    (selected.Contains(card.LocalCard.Value) ? SelectedLift : 0);
-                Vector3 Project(float x, float z)
-                {
-                    return camera != null ? camera.WorldToScreenPoint(center + card.BaseRotation * new Vector3(x, 0, z)) : Vector3.zero;
-                }
+                bool chosen = selected.Contains(card.LocalCard.Value);
+                int priority = chosen ? 2 : openRank == card.LocalCard.Value.Rank ? 1 : 0;
+                if (priority != pass) continue;
+                pointerOrder.Add(card);
+                Vector3 center = card.BasePosition + card.BaseRotation * new Vector3(GroupSpread(card), GroupDepth(card), chosen ? SelectedLift : 0);
+                Quaternion rotation = card.BaseRotation * Quaternion.Euler(chosen ? -SelectedTilt : 0, 0, 0);
+                Vector3 Project(float x, float z) => camera != null ? camera.WorldToScreenPoint(center + rotation * (new Vector3(x, 0, z) * HandScale)) : Vector3.zero;
                 Vector3 a = Project(-CardWidth / 2, -CardHeight / 2), b = Project(-CardWidth / 2, CardHeight / 2),
                     c = Project(CardWidth / 2, CardHeight / 2), d = Project(CardWidth / 2, -CardHeight / 2);
                 float near = camera != null ? camera.nearClipPlane : 0;
                 stableAreas.Add(a.z > near && b.z > near && c.z > near && d.z > near
-                    ? new ScreenCardArea(new ScreenPoint(a.x, a.y), new ScreenPoint(b.x, b.y), new ScreenPoint(c.x, c.y), new ScreenPoint(d.x, d.y))
-                    : default);
+                    ? new ScreenCardArea(new ScreenPoint(a.x, a.y), new ScreenPoint(b.x, b.y), new ScreenPoint(c.x, c.y), new ScreenPoint(d.x, d.y)) : default);
             }
-            if (!suspended && camera != null)
+        }
+
+        // Called after the EventSystem, even outside the player's turn (inspection is still useful).
+        public bool UpdateHandPointer(Camera camera, Vector2 position, bool suspended, float seconds, bool clicked,
+            float maximumDistance, int selectableLayers, out Card value)
+        {
+            UpdateHandFraming(camera);
+            UpdateBadges(camera, maximumDistance, selectableLayers);
+            HoveredRank = null; HandHoverHelp = "";
+            if (!suspended)
+                for (int i = 0; i < badges.Length; i++)
+                    if (badgeVisible[i] && (position - badgeCenters[i]).sqrMagnitude <= badgeRadius * badgeRadius)
+                    {
+                        HoveredRank = (CardRank)(i + 1);
+                        int count = groupedHand.Groups[i].Count;
+                        bool all = groupedHand.Cards.Where(c => c.Rank == HoveredRank.Value).All(selected.Contains);
+                        HandHoverHelp = all ? $"Retirer ces {count} cartes" : $"Choisir les {count} cartes";
+                        break;
+                    }
+            BuildStableAreas(camera);
+            // Apply the same 6 px / 30 ms hysteresis BEFORE switching/opening ranks.
+            int picked = suspended || camera == null ? -1 : loupe.Tick(stableAreas, position.x, position.y, seconds, clicked);
+            // A click that opens a closed group still acts on the physical card originally hit.
+            CardInstance clickedCard = clicked && picked >= 0 && !HoveredRank.HasValue ? pointerOrder[picked] : null;
+            CardRank? nextRank = suspended ? null : HoveredRank ?? (picked >= 0 ? pointerOrder[picked].LocalCard.Value.Rank : (CardRank?)null);
+            bool rankChanged = nextRank != openRank;
+            if (rankChanged)
+            {
+                openRank = nextRank; loupe.Reset(); BuildStableAreas(camera);
+            }
+            if (!suspended && camera != null && !HoveredRank.HasValue)
             {
                 int candidate = HandLoupeTarget.Pick(stableAreas, position.x, position.y);
                 if (candidate >= 0)
                 {
-                    var card = ownHand[candidate]; var ray = camera.ScreenPointToRay(position);
-                    var plane = new Plane(card.BaseRotation * Vector3.up, card.BasePosition);
+                    var card = pointerOrder[candidate]; var ray = camera.ScreenPointToRay(position);
+                    Vector3 center = card.BasePosition + card.BaseRotation * new Vector3(GroupSpread(card), GroupDepth(card), selected.Contains(card.LocalCard.Value) ? SelectedLift : 0);
+                    var plane = new Plane(card.BaseRotation * Vector3.up, center);
                     // Occlusion/range still matter, but the animated hand colliders cannot choose the target.
                     if (!plane.Raycast(ray, out float distance) || distance > maximumDistance ||
                         Physics.Raycast(ray, Mathf.Max(0, distance - .002f), ~selectableLayers, QueryTriggerInteraction.Ignore)) suspended = true;
                 }
             }
-            if (suspended || camera == null) loupe.Reset();
-            else loupe.Tick(stableAreas, position.x, position.y, seconds, clicked);
-            for (int i = 0; i < ownHand.Count; i++) AnimateCard(ownHand[i], HandLoupePose.For(i, loupe.Target, selected.Contains(ownHand[i].LocalCard.Value)), camera);
-            value = loupe.Target >= 0 && loupe.Target < ownHand.Count ? ownHand[loupe.Target].LocalCard.Value : default;
-            return !suspended && loupe.Target >= 0 && loupe.Target < ownHand.Count;
+            if (suspended || camera == null || HoveredRank.HasValue) loupe.Reset();
+            else if (rankChanged) loupe.Tick(stableAreas, position.x, position.y, 0, clicked);
+            CardInstance target = loupe.Target >= 0 && loupe.Target < pointerOrder.Count ? pointerOrder[loupe.Target] : null;
+            if (!suspended && clickedCard != null) target = clickedCard;
+            foreach (var card in ownHand)
+            {
+                var group = groupedHand.Groups[(int)card.LocalCard.Value.Rank - 1];
+                int index = Array.IndexOf(groupedHand.Cards, card.LocalCard.Value) - group.First;
+                int targetIndex = target != null && target.LocalCard.Value.Rank == group.Rank ? Array.IndexOf(groupedHand.Cards, target.LocalCard.Value) - group.First : -1;
+                AnimateCard(card, HandLoupePose.ForGroup(index, targetIndex, selected.Contains(card.LocalCard.Value), GroupSpread(card)), camera);
+            }
+            value = target != null ? target.LocalCard.Value : default;
+            return !suspended && !HoveredRank.HasValue && target != null;
         }
 
         void AnimateCard(CardInstance card, HandLoupePose pose, Camera camera)
@@ -132,9 +271,9 @@ namespace Dubito.Presentation
             card.Scale = Mathf.Lerp(card.FromScale, card.ToScale, t); card.Lift = Mathf.Lerp(card.FromLift, card.ToLift, t); card.Spread = Mathf.Lerp(card.FromSpread, card.ToSpread, t);
             bool chosen = selected.Contains(card.LocalCard.Value);
             card.Chosen = UiStyle.ReducedMotion ? (chosen ? 1 : 0) : Mathf.MoveTowards(card.Chosen, chosen ? 1 : 0, Time.unscaledDeltaTime / .12f);
-            card.Transform.position = card.BasePosition + card.BaseRotation * new Vector3(card.Spread, 0, card.Lift);
+            card.Transform.position = card.BasePosition + card.BaseRotation * new Vector3(card.Spread, GroupDepth(card), card.Lift);
             card.Transform.rotation = card.BaseRotation * Quaternion.Euler(-SelectedTilt * card.Chosen, 0, 0);
-            card.Transform.localScale = card.BaseScale * card.Scale;
+            card.Transform.localScale = card.BaseScale * (card.Scale * HandScale);
             ApplyWarmth(card);
             // D-140: no outline and no check on a chosen card; only the short contact flash stays.
             card.Frame.SetActive(Time.unscaledTime < card.ContactUntil); card.Check.SetActive(false);
@@ -147,7 +286,7 @@ namespace Dubito.Presentation
                 Vector2 screen = camera.WorldToScreenPoint(p);
                 float pixels = Mathf.Min(Vector2.Distance(screen, camera.WorldToScreenPoint(p + card.BaseRotation * Vector3.right * .01f)),
                     Vector2.Distance(screen, camera.WorldToScreenPoint(p + card.BaseRotation * Vector3.forward * .01f)));
-                float width = Mathf.Clamp(.02f / Mathf.Max(1, pixels) / card.Scale, .0002f, .003f);
+                float width = Mathf.Clamp(.02f / Mathf.Max(1, pixels) / (card.Scale * HandScale), .0002f, .003f);
                 if (Time.unscaledTime < card.ContactUntil) width *= 1.25f;
                 if (Mathf.Abs(width - card.FrameWidth) > .00002f) { card.FrameWidth = width; BuildFrame(card.FrameMesh, width); }
             }
@@ -208,10 +347,12 @@ namespace Dubito.Presentation
                     if (hand != null) for (int i = 0; i < view.LastAnnouncement.CardCount; i++) departure.Add((hand.TransformPoint(0, 0, OpponentGripOffset), hand.rotation));
                 }
             }
-            if (lastView == null || lastView.PlayerId != view.PlayerId || !new HashSet<Card>(lastView.Hand).SetEquals(view.Hand)) loupe.Reset();
+            if (lastView == null || lastView.PlayerId != view.PlayerId || !new HashSet<Card>(lastView.Hand).SetEquals(view.Hand))
+            { loupe.Reset(); openRank = null; }
             ownHand.Clear();
             used = 0;
             HandOrder.CopySorted(view.Hand, sortedHand);
+            groupedHand = new HandRankLayout(view.Hand);
             for (int seat = 0; seat < seatOrder.Count; seat++)
             {
                 Transform anchor = seating.SeatAnchor(seat);
@@ -225,12 +366,14 @@ namespace Dubito.Presentation
                     var hands = hand.parent.GetComponentInChildren<SeatedOpponentHands>();
                     if (hands != null) hands.SetFan(count, opponentFanRadius, opponentFanMaxAngle, opponentFanSpacing);
                 }
-                Vector3 origin = local ? anchor.TransformPoint(localHandOffset) : hand.TransformPoint(0, 0, OpponentGripOffset);
+                Vector3 origin = local ? anchor.TransformPoint(framedAnchor == anchor ? CurrentHandFrame.Offset : localHandOffset) : hand.TransformPoint(0, 0, OpponentGripOffset);
                 // Opponents: the HandFan anchor follows the card socket of the hand, already in the card frame.
                 Quaternion rotation = local ? anchor.rotation * Quaternion.Euler(localHandTilt, 0, 0) : hand.rotation;
+                if (local) { localAnchor = anchor; handOrigin = origin; handRotation = rotation; }
                 for (int i = 0; i < count; i++)
                 {
-                    Pose pose = local ? HandFanLayout.CardPose(i, count, fanRadius, fanMaxAngle, fanSpacing)
+                    var group = local ? groupedHand.Groups[(int)sortedHand[i].Rank - 1] : default;
+                    Pose pose = local ? HandRankFraming.RestPose(group.Rank, i - group.First, group.Count, HandScale)
                         : HandFanLayout.CardPose(i, count, opponentFanRadius, opponentFanMaxAngle, opponentFanSpacing);
                     Place(origin + rotation * pose.position, rotation * pose.rotation,
                         local ? materials.Face(sortedHand[i]) : materials.Back, local ? sortedHand[i] : (Card?)null,
@@ -278,11 +421,11 @@ namespace Dubito.Presentation
             card.LocalCard = localCard;
             card.BasePosition = position;
             card.BaseRotation = rotation;
-            if (!sameCard) { card.Scale = card.FromScale = card.ToScale = 1; card.Lift = card.FromLift = card.ToLift = 0; card.Spread = card.FromSpread = card.ToSpread = 0; card.RefusedUntil = card.ContactUntil = 0; }
+            if (!sameCard) { card.Scale = card.FromScale = card.ToScale = 1; card.Lift = card.FromLift = card.ToLift = 0; card.Spread = card.FromSpread = card.ToSpread = 0; card.Chosen = 0; card.RefusedUntil = card.ContactUntil = 0; }
             card.Hit.enabled = localCard.HasValue;
             card.Transform.gameObject.layer = localCard.HasValue ? LayerMask.NameToLayer("SelectableCards") : 0;
             card.Transform.SetPositionAndRotation(position + (localCard.HasValue && selected.Contains(localCard.Value) ? rotation * Vector3.forward * SelectedLift : Vector3.zero), rotation);
-            card.Transform.localScale = card.BaseScale;
+            card.Transform.localScale = card.BaseScale * (localCard.HasValue ? HandScale : 1);
             card.Frame.SetActive(false); card.Check.SetActive(false); card.Cross.SetActive(false);
             foreach (var renderer in card.Renderers) renderer.enabled = true;
             if (localCard.HasValue) ownHand.Add(card);
@@ -425,8 +568,8 @@ namespace Dubito.Presentation
         }
         void OnDestroy() { CancelFlights(); foreach (var card in pool) if (card.Transform != null) DestroyCard(card); if (markerMaterial != null) Destroy(markerMaterial); }
 
-        void OnDisable() { loupe.Reset(); CancelFlights(); if (poolRoot != null) poolRoot.gameObject.SetActive(false); }
-        void OnEnable() { if (poolRoot != null) poolRoot.gameObject.SetActive(true); }
+        void OnDisable() { loupe.Reset(); openRank = null; HoveredRank = null; HandHoverHelp = ""; CancelFlights(); if (poolRoot != null) poolRoot.gameObject.SetActive(false); if (badgeCanvas != null) badgeCanvas.gameObject.SetActive(false); }
+        void OnEnable() { if (poolRoot != null) poolRoot.gameObject.SetActive(true); if (badgeCanvas != null) badgeCanvas.gameObject.SetActive(handUiBound); }
     }
 
     internal static class ViewSeats

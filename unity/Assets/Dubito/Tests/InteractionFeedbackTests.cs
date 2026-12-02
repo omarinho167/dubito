@@ -39,9 +39,10 @@ namespace Dubito.Tests
         }
 
         [Test]
-        public void LoupeReachesEveryStableCardIncludingBothEndsWithOneToTwentySixCards()
+        public void LoupeReachesEveryStableCardIncludingBothEndsWithOneToFiftyOneCards()
         {
-            for (int count = 1; count <= 26; count++)
+            // D-141 also covers pickup hands of 40–51, not only the 26-card two-player deal.
+            for (int count = 1; count <= 51; count++)
             {
                 var areas = Enumerable.Range(0, count).Select(i => Area(i * 20)).ToArray();
                 var target = new HandLoupeTarget();

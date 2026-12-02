@@ -77,6 +77,12 @@ namespace Dubito.Presentation
             float spread = target < 0 ? 0 : Math.Sign(index - target) * Math.Min(distance, 2) * .008f;
             return new HandLoupePose(scale, Math.Min(MaxLift, (selected ? SelectedLift : 0) + lift), spread);
         }
+        // Group opening provides the stable spread. Loupe enlargement must not move those targets.
+        public static HandLoupePose ForGroup(int ordinal, int targetOrdinal, bool selected, float spread)
+        {
+            var pose = For(ordinal, targetOrdinal, selected);
+            return new HandLoupePose(pose.Scale, pose.Lift, spread);
+        }
     }
 
     public enum HoldSource { Mouse, Keyboard }

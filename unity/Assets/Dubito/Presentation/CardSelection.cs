@@ -17,6 +17,27 @@ namespace Dubito.Presentation
             cards.Add(card);
             return true;
         }
+        public bool ContainsRank(IReadOnlyList<Card> hand, CardRank rank)
+        {
+            bool found = false;
+            foreach (var card in hand)
+                if (card.Rank == rank) { found = true; if (!Contains(card)) return false; }
+            return found;
+        }
+        // Validate the entire addition before changing anything: no partial group at the limit.
+        public bool ToggleRank(IReadOnlyList<Card> hand, CardRank rank)
+        {
+            if (ContainsRank(hand, rank))
+            {
+                cards.RemoveAll(card => card.Rank == rank);
+                return true;
+            }
+            int missing = 0;
+            foreach (var card in hand) if (card.Rank == rank && !Contains(card)) missing++;
+            if (missing == 0 || Count + missing > 4) return false;
+            foreach (var card in hand) if (card.Rank == rank && !Contains(card)) cards.Add(card);
+            return true;
+        }
         public void Reset() => cards.Clear();
     }
 

@@ -62,6 +62,7 @@ namespace Dubito.Presentation
             selection.Reset(); view = null; chosenRank = CardRank.Ace; ownTurns = 0;
             pending = false; awaiting = null; Messages?.SetHostWaiting(false); CancelHold(); confirm = false; hoverReason = "";
             EnsureUI();
+            cards.ConfigureHandUi(theme, Bold, session != null);
             root.transform.parent.gameObject.SetActive(session != null);
             if (session == null) { root.SetActive(false); return; }
             session.ViewChanged += Render;
@@ -152,7 +153,7 @@ namespace Dubito.Presentation
             if (keyboardAllowed && allowed && doubtInput.WasPressedThisFrame()) hold.Press(HoldSource.Keyboard, Time.unscaledTimeAsDouble);
             if (doubtInput.WasReleasedThisFrame()) { hold.Release(HoldSource.Keyboard); if (!hold.Held) pointerHeld = false; }
             if (!keyboardAllowed && !pointerHeld) CancelHold();
-            string state = hoverReason;
+            string state = hoverReason.Length > 0 ? hoverReason : cards.HandHoverHelp;
             status.text = state.Length > 0 ? state : idleHint;
             status.color = state.Length > 0 ? UiStyle.Gold : UiStyle.Hint;
             bool timed = hud != null && view.Phase == GamePhase.Playing && !view.IsTimerPaused;
@@ -183,10 +184,22 @@ namespace Dubito.Presentation
                 if (uiHits.Any(hit => hit.module is GraphicRaycaster)) suspended = true;
             }
             bool clicked = !suspended && model.Visible && selectInput.WasPressedThisFrame();
-            if (cards.UpdateHandPointer(viewCamera, position, suspended, Time.unscaledDeltaTime, clicked, rayDistance, selectableMask, out var card) && clicked)
+            bool cardTarget = cards.UpdateHandPointer(viewCamera, position, suspended, Time.unscaledDeltaTime, clicked, rayDistance, selectableMask, out var card);
+            if (clicked && cards.HoveredRank.HasValue)
+            {
+                var rank = cards.HoveredRank.Value;
+                if (!selection.ToggleRank(view.Hand, rank))
+                {
+                    ShowMessage("4 cartes maximum : retire une carte");
+                    foreach (var c in view.Hand) if (c.Rank == rank) cards.Refuse(c);
+                }
+                else foreach (var c in view.Hand) if (c.Rank == rank) cards.Contact(c);
+                Refresh();
+            }
+            else if (cardTarget && clicked)
             {
                 cards.Contact(card);
-                if (!selection.Toggle(card)) { ShowMessage("4 cartes maximum"); cards.Refuse(card); }
+                if (!selection.Toggle(card)) { ShowMessage("4 cartes maximum : retire une carte"); cards.Refuse(card); }
                 Refresh();
             }
         }
