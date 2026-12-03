@@ -18,7 +18,7 @@ Conséquences pour Dubito :
 
 - **Ne pas cloner Liar's Bar**, ni sa présentation (bar sombre, personnages animaux, roulette) ni ses éléments propres.
 - Les règles du jeu traditionnel (Cheat, Doute, Menteur…) sont libres, mais la direction artistique, les personnages et la mise en scène doivent être originaux.
-- La différence doit venir d'abord des **mécaniques** (ci-dessus), puis d'une direction artistique propre (plus tard).
+- La différence vient du dilemme décrit ci-dessus et de la mise en scène dans le tribunal de Dubito.
 
 Détails et sources : [research/CONCURRENCE.md](research/CONCURRENCE.md).
 
@@ -29,7 +29,7 @@ Détails et sources : [research/CONCURRENCE.md](research/CONCURRENCE.md).
 | 2 à 6 joueurs en ligne via Steam (amis, invitations) | Matchmaking public, classement |
 | Un joueur héberge la partie (hôte) | Serveurs dédiés, migration d'hôte, reconnexion |
 | Règles complètes de [RULES.md](RULES.md) | Bluff sur le nombre, Guillotine, variantes |
-| 3D basique : table, sièges, cartes, personnages simples | Direction artistique finale, décor détaillé |
+| Tribunal en 3D stylisée : table, sièges, cartes et personnages simples | Décors et thèmes supplémentaires |
 | 1re personne assis, regard limité | Déplacement, emotes |
 | Souris + clavier | Manette, Steam Deck |
 | Sons simples | Musique, ambiance dynamique, vocal intégré (Discord suffit) |
@@ -40,11 +40,9 @@ Détails et sources : [research/CONCURRENCE.md](research/CONCURRENCE.md).
 
 ## Direction artistique
 
-**En cours de définition** (phase DA de la ROADMAP, D-67) : le jeu marche en greybox, le style est choisi avant le contenu de la V1, en tenant compte de la section Concurrence.
+Le tribunal et la 3D stylisée ont été retenus pour donner à Dubito son identité de jeu de bluff entre amis. La [charte et le décor](ASSETS.md) donnent les références de style.
 
-Pistes déjà évoquées, aucune n'est retenue : taverne infernale (trop proche de Liar's Bar), sci-fi désert (piste Unreal de juillet), tribunal infernal des serments, salon clandestin années 20.
-
-Seule contrainte posée : **personnages stylisés simples** (un squelette commun, des variantes), pas de réalisme type MetaHuman.
+L’ambition est de concevoir **l’expérience V1 de bout en bout**. De l’invitation à la revanche, on doit pouvoir comprendre ce que le joueur voit, ce qu’il peut faire et ce que le jeu lui montre en réponse. Les maquettes du tribunal doivent rendre ces décisions lisibles et le dossier doit permettre à quelqu’un de reprendre la production avec des références claires pour les écrans, les interactions et les animations. Le périmètre et le critère de fin sont dans la [fiche DA.7](fiches/DA.7-refonte-conceptuelle.md).
 
 ## Pour plus tard (V2 et après)
 

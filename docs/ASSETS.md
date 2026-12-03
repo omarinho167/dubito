@@ -1,6 +1,6 @@
 # Dubito : assets de la V1
 
-> Ce qu'il faut à l'écran, d'où ça vient, qui le fait. Le style est volontairement **greybox** tant que la direction artistique n'est pas choisie (DECISIONS D-11, D-40).
+> Ce qu’il faut à l’écran, d’où ça vient et qui le fait. La table de test en formes simples est décrite au §1. La charte et le décor choisis figurent aux §6–7.
 > Ce que le joueur voit : [UX.md](UX.md). Méthodes de fabrication : skills listés par `dubito-route`.
 
 ## 1. Phase 2 : table jouable (greybox)
@@ -42,7 +42,7 @@ Licence Mixamo : libre de droits dans un jeu, redistribution des fichiers bruts 
 
 ## 4. Plus tard
 
-Personnages définitifs et décor d'ambiance : après le choix de la direction artistique (VISION). Sons : phase 5 (UX §7).
+Pour les personnages et le décor du tribunal, voir §5–7. Les sons relèvent de la phase 5 (UX §7).
 
 ## 5. Personnage jouable (fiche DA.6)
 
@@ -96,3 +96,7 @@ Vue d'ensemble de référence : `art/style/2-tribunal/D-salle.png`. Style : char
 - **Autour** : enceinte de balustrades autour de la table, banc du juge surélevé derrière (horloge en laiton, rideaux rouges), bancs du public vides, hautes fenêtres en arc avec clair de lune bleu.
 - **Objet de jeu** : **marteau du juge** posé sur la table ; il frappe quand un joueur doute (son et animation à définir avec l'interface).
 - Dimensions de la table et place de la caméra : à fixer avec le test de caméra plus large (D-90).
+
+## 8. Interface du tribunal
+
+La finition des commandes du pupitre suit [D-151](DECISIONS.md). Le [catalogue DA.7](fiches/DA.7-inventaire-maquettes.md) indique les planches de composants à préparer et les états à montrer.

@@ -1,7 +1,7 @@
 # Dubito : expérience joueur (V1)
 
 > Ce que le joueur voit, peut faire et ressent. Les règles elles-mêmes sont dans [RULES.md](RULES.md).
-> La direction artistique n'est **pas** fixée : V1 est en 3D basique (formes simples), voir [VISION.md](VISION.md).
+> La charte du tribunal figure dans [ASSETS §6–8](ASSETS.md). La [fiche DA.7](fiches/DA.7-refonte-conceptuelle.md) décrit le travail de conception en cours. Les deux vues B validées sont référencées dans [D-149](DECISIONS.md).
 
 ## 1. Principes
 
@@ -16,9 +16,9 @@
 - **Table** : ronde, de 2 à 6 places réparties régulièrement. On est toujours placé face au centre. Le joueur suivant est assis à sa droite (D-55).
 - **Adversaires** : personnages stylisés simples assis (en phase 2 : mannequins neutres, `ASSETS.md`), avec **nom Steam** et **couleur** de siège.
 - **Main des adversaires** : chacun tient ses cartes de dos en **paquet serré dans une main** (D-92), dont l'épaisseur suit le nombre ; l'autre main reste libre pour les gestes. Le nombre exact est affiché en 3D au-dessus du joueur (`RULES §9`).
-- **Sa propre main** : tenue par **ses mains visibles** en bas de l'écran (D-88), cartes face visible, triées par valeur, en éventail serré. **Effet loupe** (D-91) : quand la souris passe sur l'éventail, les cartes proches du curseur s'écartent, montent et grossissent ; les autres restent serrées. Clic gauche pour sélectionner, comme avant.
+- **Sa propre main** : les cartes sont regroupées par valeur dans des positions stables. Seul le groupe survolé s’ouvre et s’agrandit, même après un gros ramassage. Les cartes choisies se soulèvent. Voir la [fiche de la main regroupée](fiches/5.1-main-regroupee.md) et D-150.
 - **Tas** : au centre, cartes de dos. Son nombre de cartes est affiché, ainsi que la **valeur de manche** en grand (ou « Ouverture libre » si le tas est vide).
-- **Dernière annonce** : affichée près du tas : « Léa : 3 × Q ».
+- **Dernière annonce** : dans les deux vues B du répondant, le pupitre garde visible l’annonce publique. Pendant la sélection, la préparation privée se lit près de Jouer ([D-149](DECISIONS.md)).
 - **Joueur actif** : son siège est mis en évidence (lumière, contour) et son chrono est visible au-dessus de lui.
 
 ## 3. Actions possibles
@@ -30,6 +30,8 @@ Quelles actions sont possibles : voir la matrice de `RULES §4`. Côté affichag
 - hors de son tour, le panneau d'action est masqué.
 
 Message au survol d'une action grisée, exemples : « Ce n'est pas ton tour », « Rien à douter : le tas est vide », « Interdit : Léa attend sa victoire ».
+
+Au repos, au survol, à l’appui et au maintien, chaque commande doit rester identifiable et à la même place. La [matrice des retours](fiches/DA.7-inventaire-maquettes.md#matrice-des-retours-et-des-effets) précise les états à représenter. La finition retenue est décrite en D-151.
 
 ## 4. Interactions (souris + clavier)
 
@@ -44,6 +46,7 @@ Message au survol d'une action grisée, exemples : « Ce n'est pas ton tour », 
 ### Douter
 
 - Bouton **Douter** : **maintenir** environ 0,6 s pour valider (pas de clic accidentel). Une jauge se remplit.
+- Le maintien et sa jauge sont visibles par le joueur qui agit. La révélation commence à l’acceptation par l’hôte. Voir l’[étude de conception du doute](research/2026-12-03-DOUTE-ET-MENUS.md) pour les propositions par point de vue.
 
 ### Défausser
 

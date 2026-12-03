@@ -72,3 +72,67 @@ Single full-body character reference image for AI image-to-3D modeling. A comedi
 
 - Les images **B** serviront aussi de référence pour le test Meshy AI (DA.3) : vue de face et de profil, pose en A, fond uni.
 - La charte d'interface (DA.2) partira de la palette et des formes de la direction choisie.
+
+## DA.7 · Lot 1, disposition B
+
+Voir [l’inventaire](../../docs/fiches/DA.7-inventaire-maquettes.md). Références dans cet ordre : vue B du tour normal (organisation), puis A-maquette-jeu-2 (direction 3D). Sorties brutes dans `ui/da7/_gen/` et une image 16:9 par appel.
+
+**Bloc commun**
+
+```text
+Design a single original 16:9 PC video game interface concept screenshot for Dubito, a friendly bluffing card game in a whimsical old courtroom. Use the first reference only for the approved B information layout, and the second only for the stylized 3D judges, carved wood, red velvet curtains and amber overhead lighting. Keep a wide seated first-person camera at the round table with exactly three stylized opponents: Hugo on the left in a muted red accent, Léa at center in cool blue, Sam at right in muted green. Their faces and hands are visible. Period courtroom materials with restrained dark burgundy and warm ivory HUD, a high-contrast readable font, clean French typography, no ornate flourishes over text, no watermark, no background lettering. Maintain a generous unoccluded playable table between the faces and the bottom screen-fixed dock. The dock has a steady public top strip and two clear lower zones, private hand on the left and status or actions on the right. Only the local player's hand shows its faces. Opponent decks and earlier pile cards remain face down. Follow the specific state and labels below verbatim.
+```
+
+**01-tour-normal**
+
+```text
+Normal turn, local player preparing a move. Public strip says “Hugo a annoncé 2 × Q” on the left and “À toi de jouer · 32 s” on the right. At the middle of the table show a small face-down stack and its label “Tas · 7 cartes”. Four-player counts: Hugo 10, Léa 13, Sam 12, local hand 6, pile 7, with clear small labels above each opponent. Show exactly six ordered local cards in the bottom left: 2♣, 4♦, 7♣, 9♣, Q♥, K♦. Raise just 7♣ and Q♥ by a little with a warm highlight. In the lower right clearly separate “Ton annonce en préparation” and “2 × Q” from the public strip. Three stable buttons “Jouer”, “Douter”, “Défausser le tas”, with “Maintenir” inside Douter. All three are available. No modal, no doubt progress bar. One scene only.
+```
+
+**05-doute-maintien**
+
+```text
+Same ordinary four-player turn as the approved layout reference. The local player is currently holding down Douter and can still release. Show “Hugo a annoncé 2 × Q” and “À toi de jouer · 31 s” in the public strip, the label “Tas · 7 cartes” by the still face-down pile, and the private draft “Ton annonce en préparation · 2 × Q” next to Jouer. The local 7♣ and Q♥ remain lifted. Keep the three buttons in their regular positions. Show a clearly measurable half-filled progress track within the Douter button, with “Maintenir” still legible and a pointer on it. Opponents remain in their normal seated waiting poses and no card has turned over. No verdict. One image of the mid-hold state.
+```
+
+**06-verdict-mensonge**
+
+```text
+Reveal verdict after a normal turn. Keep the same four-player table and counts immediately before pickup: Hugo 10, Léa 13, Sam 12, local hand 6, pile 7. Above the central stack show exactly TWO large, unobscured face-up cards, Q♠ and 7♥. Keep the five remaining cards underneath face down. The local hand is settled, with no raised cards. Its six cards remain 2♣, 4♦, 7♣, 9♣, Q♥, K♦. In the bottom dock, public top strip “Hugo a annoncé 2 × Q” and “Chrono en pause”. The right decision zone shows “Hugo a menti” and “Hugo ramasse les 7 cartes”. The active play buttons are replaced by the verdict. The 7 and Q on the central cards must be much more legible than decorative details. The cards are still on the table, before the pickup. No winner screen, no extra cards face-up, no bright full-screen effects. One scene only.
+```
+
+### Retouches du lot 1
+
+Les blocs suivants documentent l’itération du lot et ses retouches. Le dossier `ui/da7/_gen/` contient le manifeste Flow.
+
+**Verrouillage du pupitre B appliqué à 01 v2**
+
+```text
+Composition lock: the public strip containing BOTH the announcement and turn timer must be directly attached to the TOP EDGE OF THE BOTTOM DOCK, at about 68% down from the top of the screenshot, above the local hand and the actions. It spans nearly the full width as one continuous horizontal dark strip with left and right labels. The TOP EDGE of the screenshot contains only the courtroom background. Leave generous safe margins around the six local cards and around the buttons, all inside the bottom dock. Match the first reference's dock structure exactly.
+```
+
+**01 v3 · étude des matériaux**
+
+```text
+Edit this Dubito screenshot. Preserve the 3D scene, seated view, every opponent, pile, bottom dock structure, names and the two public labels in the strip across the top of the BOTTOM dock. Change only the styling of the bottom dock, the buttons, and the clarity of the selected cards.  Interface refinement: make the bottom panel look like a single crafted courtroom writing desk insert, with a slim dark stained walnut edge, ink-dark burgundy panels, fine recessed rules and discrete brass fastenings. Keep the existing layout and scale. Use short French labels in a warm ivory Spectral-like serif. Give the three controls distinct silhouettes or material treatments inside one straight horizontal row with constant rectangular hit zones. Jouer is a pale matte parchment slip with a dark engraved label and crisp cut corners, Douter is an oxblood inset plaque with a very slim recessed linear hold track below its sublabel, and Défausser le tas is a subdued dark wood control with a narrow brass lead mark. No pills, no identical button frames, no gradients that look like app dashboard cards, no ornamental clutter. Do not mark hover or progress except when the requested state says so. Keep the six local cards and subtly lift both 7♣ and Q♥ above their neighbors. Jouer is labeled simply “Jouer”, Douter says “Douter” and “Maintenir”, the last button reads “Défausser le tas” and “7 cartes”. The announcement and private preparation both read 2 × Q. Make the face cards consistent with the embossed court-illustrated playing card references if supplied. Output one single 16:9 screenshot.
+```
+
+**05-doute-maintien · retouche sur 01 v3**
+
+```text
+Edit the supplied single Dubito video game screenshot. Keep the same 16:9 camera, characters, bottom walnut courtroom desk user interface and the three distinct controls: pale parchment Jouer, burgundy Douter with recessed linear progress track, dark stained wood Défausser le tas. Fix the privacy mistake: every card held by Hugo, Léa and Sam shows its patterned BACK, no opponent card faces whatsoever. Keep the central stack face down. In the public strip attached to the top edge of the bottom dock, write only “Hugo a annoncé 2 × Q” on the left and “À toi de jouer · 31 s” on the right. Keep “Ton annonce en préparation” and “2 × Q”. Raise both 7♣ and Q♥ above the other four local cards. The three right-hand buttons read exactly “Jouer”, “Douter”, “Défausser le tas”. Add “Maintenir” under Douter and “7 cartes” under Défausser le tas. Jouer has no sublabel, erase the stray English text completely. Show clearly visible half-filled warm ivory progress inside the burgundy Douter button, with the pointer there. No verdict. Do not change the location of labels or buttons elsewhere. Original 16:9 gameplay screen concept.
+```
+
+**06-verdict-mensonge · retouche sur 01 v3**
+
+```text
+Edit the supplied single Dubito video game screenshot into the verdict of an accepted challenge. Preserve the same seated first-person camera, three stylized judges, exact courtroom and the dark walnut and brass HUD dock at the bottom. Every card held by Hugo, Léa and Sam shows its patterned BACK. At center of the playable table, above the face-down pile, place exactly TWO large unobscured face-up cards: a queen of spades Q♠ on the left and a seven of hearts 7♥ on the right. Both card values and suits are very legible and exactly match these instructions. No other card in the table pile is face up. Keep the six local cards in the bottom left, none lifted. The fixed public strip atop the bottom dock reads “Hugo a annoncé 2 × Q” on the left and “Chrono en pause” on the right. Replace the three controls on the bottom right with a decisive burgundy and brass court verdict: exact French heading “Hugo a menti” and French subline “Hugo ramasse les 7 cartes”. Keep the text away from faces and from the two revealed cards. This is the instant just before pickup. No winner screen, no new symbols, no subtitle anywhere else. Original 16:9 gameplay screen concept.
+```
+
+### Prochaine retouche · Contours du pupitre D-151
+
+Utiliser [05 · Maintien](ui/da7/05-doute-maintien.png) comme seule référence. Vérifier la lisibilité à taille réelle et en réduction 720p. Comparer les contours avant de décliner la finition sur les autres états.
+
+```text
+Refine only the outlines of the three action buttons in the supplied Dubito screenshot. Match their border weight, corner treatment and inset depth so they feel crafted for the same walnut courtroom desk. Use a single fine chiseled edge on each control and preserve clear contrast where the edge meets the dock. Preserve the three distinct materials: matte pale parchment for “Jouer”, deep burgundy for “Douter”, and dark stained wood for “Défausser le tas”. Keep the thin half-filled ivory hold indicator visible in the Douter control. Preserve the size, order, placement, exact French labels, and availability of all three controls. Preserve the bottom dock, game state, camera, players, cards, and all other labels exactly as shown in the reference. Output one 16:9 screenshot.
+```

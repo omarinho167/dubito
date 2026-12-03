@@ -1,0 +1,15 @@
+# Fiche de conception : DA.7 — Refonte conceptuelle de la présentation
+
+Méthode : skill `dubito-conception`. Périmètre et décisions de départ dans [D-144 à D-148](../DECISIONS.md).
+
+| Rubrique | Contenu |
+|---|---|
+| Objectif | Livrer la conception complète définie dans [VISION](../VISION.md#direction-artistique), avec des captures de référence qu’on comprend sans commentaire oral. Le terrain de conception comprend l’interface, la caméra, la disposition de table et les réactions qui rendent le jeu lisible. |
+| Références | [Composition et comportement de l’interface](../research/2026-12-03-REFONTE-CONCEPTUELLE-UX.md), [main de 40 cartes](../research/2026-12-03-MAIN-40-CARTES.md), [doute, menus et prises à filmer](../research/2026-12-03-DOUTE-ET-MENUS.md), [charte du tribunal](../ASSETS.md#6-charte-de-style-d-95). |
+| Méthode | Partir des parcours et des états décrits dans [UX](../UX.md) et dans l’[inventaire](DA.7-inventaire-maquettes.md). Relier chaque geste public aux prises de tournage et chaque état retenu à une référence visuelle ou à une planche de composants. Passer par [PROMPTS.md](../../art/style/PROMPTS.md) et Google Flow selon D-148. |
+| Mesures et couverture | Couvrir les 23 entrées de l’inventaire et les transitions associées. Préparer les contrôles à 2, 4 et 6 joueurs, en 1920 × 1080 et 1280 × 720, avec petite main, distribution et 40 à 51 cartes. Inclure les limites du regard, les noms longs, les erreurs, les départs et la réduction des animations. |
+| Budget proposé | Aucun nouvel abonnement ni asset externe. MCP existant (D-143) ; images seulement, coût affiché 0 crédit, une variante par appel, 1K pour explorer puis 2K pour les références retenues si disponible. Plafond initial : **24 générations et 8 téléchargements 2K**, par lots de **8 générations maximum**, interrompus au refus de Google. Quota réel du compte à vérifier, pas déduit des limites configurées du MCP. Effort estimé : 2–4 jours de travail hors délais de réponse et tests tiers ; estimation à réviser après le premier comparatif. |
+| Critère de fin | Le propriétaire a validé les parcours, les références visuelles, les états des commandes et le brief des animations. Pour chaque entrée, le dossier permet de retrouver la référence, les textes utiles, l’information visible par siège et le résultat d’une action, d’une annulation ou d’un refus. Les décisions figurent dans UX, ASSETS et DECISIONS sans divergence avec [RULES](../RULES.md). La relecture croisée précède la clôture. Les interactions réelles, les dimensions et la lisibilité en mouvement se contrôlent ensuite en Play. |
+| Risques et repli | Vérifier les libellés, les faces de cartes et les proportions de chaque sortie Flow. Reprendre le cadrage si les cartes ou les visages se masquent. Le dossier textuel reste utilisable pour préparer les parcours et les tournages quand le quota Flow est atteint. |
+
+Pour reprendre le travail, partir de la [ligne DA.7 de la feuille de route](../ROADMAP.md). Les [notes du premier lot](../../art/style/ui/da7/NOTES.md) donnent les défauts à corriger et le premier prompt à préparer.

@@ -67,6 +67,8 @@ Choisir le style avant le contenu de la V1 (D-67). Prompts et dépôt des images
 
 **Fin de phase** : style validé, et un personnage de ce style, animé, assis à la table dans Unity.
 
+- [ ] **DA.7 — Chantier actuel : conception complète de l’expérience joueur.** [Fiche et critère de fin](fiches/DA.7-refonte-conceptuelle.md), [inventaire des maquettes](fiches/DA.7-inventaire-maquettes.md). Reprise le **4 décembre 2026** par l’étude UX et UI complète (D-152) ; l’[affinage du premier lot Flow](../art/style/ui/da7/NOTES.md) attend sa fin.
+
 ## Phase 3D : production de la 3D du jeu (D-109)
 
 Produire le contenu 3D de la vue cible (D-93) selon ASSETS §5–7, avant l'animation (DA.4). Méthode : image Nano Banana validée → Meshy (détaillé) ou Codex dans Blender (simple) → Unity.
@@ -84,7 +86,7 @@ Produire le contenu 3D de la vue cible (D-93) selon ASSETS §5–7, avant l'anim
 ## Phase 5 : V1 jouable
 
 - [ ] 5.1 Menus, écran Règles, options (volume, sensibilité, réduction des animations), messages d'erreur (`UX §6`).
-  - 2026-12-01 : écran de partie habillé et simplifié (disposition A, D-130 à D-137), validé sur image ; reste la validation en Play, puis révélation, fin de partie, menus, Règles, options.
+  - 2026-12-01 : habillage du prototype Unity validé sur image (D-130 à D-137). La suite de l’interface se prépare dans la fiche DA.7 ci-dessus.
 - [ ] 5.2 Sons simples (`UX §7`).
 - [ ] 5.3 Personnages stylisés simples (placeholders) aux places.
 - [ ] 5.4 Playtests avec des amis, réglage des points `RULES §11`.
