@@ -27,7 +27,7 @@ Quelles actions sont possibles : voir la matrice de `RULES §4`. Côté affichag
 
 - les trois boutons sont toujours visibles pendant son tour, grisés quand l'action est impossible ;
 - **Douter est mis en avant** (couleur, pulsation légère) quand on peut douter, surtout face à une victoire en attente ;
-- hors de son tour, le panneau d'action est masqué.
+- hors de son tour, la bande publique du pupitre (dernière annonce, joueur actif, chrono) reste visible à la même place ; seuls les boutons et la préparation disparaissent ou se grisent (D-158).
 
 Message au survol d'une action grisée, exemples : « Ce n'est pas ton tour », « Rien à douter : le tas est vide », « Interdit : Léa attend sa victoire ».
 
@@ -64,11 +64,11 @@ Au repos, au survol, à l’appui et au maintien, chaque commande doit rester id
 ## 5. Moments clés
 
 - **Pose d'un adversaire** : son paquet de cartes glisse vers le tas, l'annonce apparaît, un son discret.
-- **Doute (le seul moment cinématique)** : léger zoom sur le tas, les cartes du dernier coup se retournent une par une, verdict en grand (« MENSONGE » / « VÉRITÉ »), puis le tas glisse vers le perdant. Environ 3 s, toute la table regarde.
+- **Doute (le seul moment cinématique)** : sans zoom, le regard reste libre (D-165) ; les cartes du dernier coup se retournent une par une, verdict en grand (« MENSONGE » / « VÉRITÉ »), puis le tas glisse vers le perdant. Environ 2,5 s jusqu'au verdict et 1 s pour le trajet du tas ; les réactions des personnages ne retardent pas la suite ([synthèse UX/UI](research/2026-12-04-SYNTHESE-UX-UI.md), D-167).
 - **Défausse** : le tas part sur le côté, disparaît.
 - **Victoire en attente** : bannière « Léa n'a plus de cartes ! [Suivant] peut douter… ».
-- **Fin de partie** : écran de résultat (gagnant), puis **Revanche** (même salon) ou **Quitter**.
-- **Tour sauté** : message « Temps écoulé : tour de Léa sauté ». Au 1er tour sauté, un avertissement pour le joueur concerné : « Encore un tour sauté et tu seras exclu ».
+- **Fin de partie** : écran de résultat (gagnant), puis **Revanche** directe depuis cet écran (l'hôte relance dès 2 joueurs, sans repasser par le salon), **Retour au salon** ou **Quitter** (D-156).
+- **Tour sauté** : message « Temps écoulé : tour de Léa sauté ». Au 1er tour sauté, le joueur concerné trouve au **début de son tour suivant**, jusqu'à sa première action : « Ton tour précédent a été sauté. Encore un et tu seras exclu. » (D-162).
 
 ## 6. Écrans hors partie
 
@@ -81,6 +81,7 @@ Au repos, au survol, à l’appui et au maintien, chaque commande doit rester id
 3. **Écran Règles** : une page illustrée qui résume `RULES §1, §4 et §6` en langage simple (schémas : poser, douter, défausser, dernier doute). C'est **la seule aide au jeu en V1** : pas de tutoriel, pas de bulles d'aide, pas d'historique des coups.
 4. **Options** : volume, sensibilité de la souris, réduction des animations.
 5. **Messages d'erreur** clairs : salon plein, partie déjà commencée, hôte parti, Steam non lancé.
+   - L'hôte qui quitte en partie confirme d'abord : « Quitter arrête la partie pour les N autres joueurs. » Les invités voient la cause, puis le menu (D-155).
 
 ## 7. Son (V1 minimal)
 
@@ -88,7 +89,7 @@ Sons simples : poser, retourner, verdict du doute, ramasser, défausser, victoir
 
 ## 8. Accessibilité (base V1)
 
-- Option **Réduction des animations** : pas de zoom caméra, révélation instantanée mais lisible.
+- Option **Réduction des animations** : révélation instantanée mais lisible. Les autres options d'accessibilité sont pour la V2 (D-159).
 - Le résultat ne repose jamais sur la couleur seule (texte + icône).
 - Textes lisibles en 1920×1080 et en 1280×720.
 
