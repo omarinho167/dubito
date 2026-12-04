@@ -45,7 +45,7 @@ Les exemples ci-dessous distinguent la présentation observée ou documentée de
 
 ### Cadre et portée
 
-Contexte lu : [UX §1–§5](../UX.md), [fiche 5.1](../fiches/5.1-passe-ux.md), [première recherche](2026-12-01-UX-ECRAN-PARTIE.md), [RULES](../RULES.md), D-133/D-134 et la [planche Unity/maquette](../../art/style/_planches/2026-12-01-ecran-partie-unity.png). L’examen visuel ci-dessous porte sur les deux vues Unity à droite. Les images de gauche servent de référence de composition ; elles ne sont pas une preuve du comportement actuel.
+Contexte lu : [UX §1–§5](../UX.md), [fiche 5.1](../fiches/5.1-passe-ux.md), [première recherche](2026-12-01-UX-ECRAN-PARTIE.md), [RULES](../RULES.md), D-133/D-134 et la [planche Unity/maquette](../../art/style/_planches/_archive/2026-12-01-ecran-partie-unity.png). L’examen visuel ci-dessous porte sur les deux vues Unity à droite. Les images de gauche servent de référence de composition ; elles ne sont pas une preuve du comportement actuel.
 
 **Déjà décidé** : une place par information ; annonce près du tas ; bulle retirée ; un seul message au-dessus de sa main. **À choisir après cette recherche** : contenu du panneau vide, rappels de touches et réglages de présentation associés. Les « 2 s » et « 3 premiers tours » de la fiche sont des propositions à éprouver, pas des résultats établis par la littérature. Ce document propose ; il ne modifie ni la fiche, ni UX, ni les décisions, ni le jeu.
 

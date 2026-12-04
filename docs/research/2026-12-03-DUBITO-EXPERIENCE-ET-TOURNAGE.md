@@ -77,9 +77,9 @@ Poser l'iPhone sur un support fixe à trois quarts, côté main libre, avec une 
 
 | Piste et question | Test où elle risque d'échouer | Si cela arrive |
 |---|---|---|
-| [A · Au plus près du tas](../review/2026-12-03-compositions/A.png). Le lien entre déclaration, cartes et poseur aide-t-il à suivre le bluff ? | Tourner la tête quand Hugo et le tas quittent l'écran. Demander qui a annoncé quoi. | Essayer un relais unique dans la zone de décision lorsque l'objet sort du champ. Vérifier le retour sans saut ni doublon. |
+| [A · Au plus près du tas](../review/2026-12-03-compositions/_archive/A.png). Le lien entre déclaration, cartes et poseur aide-t-il à suivre le bluff ? | Tourner la tête quand Hugo et le tas quittent l'écran. Demander qui a annoncé quoi. | Essayer un relais unique dans la zone de décision lorsque l'objet sort du champ. Vérifier le retour sans saut ni doublon. |
 | [B · Le pupitre du joueur](../review/2026-12-03-compositions/B.png). Une bande personnelle fixe permet-elle d'agir tout en regardant les autres ? | Six sièges et grande main. Observer si la bande coupe les poignets proches ou attire tous les regards pendant le verdict. | Essayer un pupitre plus bas hors décision et réserver les places des boutons quand il revient. |
-| [C · Le dossier latéral](../review/2026-12-03-compositions/C.png). Regrouper le coup à juger et les réponses améliore-t-il le premier clic ? | À 720p, demander de relier Hugo dans le panneau à sa place et à sa réaction lors du verdict. | Rapprocher le cadrage de l'acteur ou redonner de la largeur à la scène. |
+| [C · Le dossier latéral](../review/2026-12-03-compositions/_archive/C.png). Regrouper le coup à juger et les réponses améliore-t-il le premier clic ? | À 720p, demander de relier Hugo dans le panneau à sa place et à sa réaction lors du verdict. | Rapprocher le cadrage de l'acteur ou redonner de la largeur à la scène. |
 
 **Ordre de test proposé.** Commencer par B et A, qui opposent deux façons de lire la même déclaration. C sert à vérifier si une personne trouve plus facilement la conséquence d'un bouton quand toute la décision est regroupée. Alterner l'ordre de présentation d'une personne à l'autre.
 

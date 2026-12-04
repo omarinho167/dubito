@@ -67,7 +67,7 @@ Choisir le style avant le contenu de la V1 (D-67). Prompts et dépôt des images
 
 **Fin de phase** : style validé, et un personnage de ce style, animé, assis à la table dans Unity.
 
-- [ ] **DA.7 — Chantier actuel : conception complète de l’expérience joueur.** [Fiche et critère de fin](fiches/DA.7-refonte-conceptuelle.md), [inventaire des maquettes](fiches/DA.7-inventaire-maquettes.md). Étude UX et UI (D-152) : recherche faite et arbitrée le 4 décembre ([synthèse](research/2026-12-04-SYNTHESE-UX-UI.md), D-155 à D-167) ; pas de schémas (D-168) ; suite : écrans et catalogue de maquettes. L’[affinage du premier lot Flow](../art/style/ui/da7/NOTES.md) attend la fin de l’étude.
+- [ ] **DA.7 — Chantier actuel : conception complète de l’expérience joueur.** [Fiche et critère de fin](fiches/DA.7-refonte-conceptuelle.md), [inventaire des maquettes](fiches/DA.7-inventaire-maquettes.md). Étude UX et UI (D-152) : recherche faite et arbitrée le 4 décembre ([synthèse](research/2026-12-04-SYNTHESE-UX-UI.md), D-155 à D-167) ; pas de schémas (D-168) ; [catalogue v2](fiches/DA.7-inventaire-maquettes.md) validé (D-169) ; suite : lot 1 Flow. L’[affinage du premier lot Flow](../art/style/ui/da7/NOTES.md) attend la fin de l’étude.
 
 ## Phase 3D : production de la 3D du jeu (D-109)
 

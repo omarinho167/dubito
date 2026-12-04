@@ -37,7 +37,7 @@ Sources : `UX §1–5` (ce que le joueur doit savoir et faire), `RULES §4, §9`
 
 ## 3. Zones de l'écran
 
-Plan : `art/style/ui/U-zones-v1.png`.
+Plan : `art/style/ui/_archive/U-zones-v1.png`.
 
 - **Haut centre** : message du moment (temporaire).
 - **Au-dessus des juges** : étiquettes nom et cartes ; anneau de chrono sur le joueur actif ; bulle d'annonce.

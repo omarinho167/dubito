@@ -22,18 +22,18 @@ Lire les choix d’interface dans [DECISIONS, D-99/D-100 et D-130 à D-135](../D
 
 Les principes de contenu, de priorité et de durée des messages restent dans la [recherche générale du même jour](2026-12-01-UX-REGLES-GENERALES.md). La [première passe sur l’écran de partie](2026-12-01-UX-ECRAN-PARTIE.md) explique la suppression des répétitions. Ici, on étudie **la place disponible et les risques de recouvrement**, sans recréer ces prescriptions.
 
-Les maquettes [ton tour](../../art/style/ui/U-ton-tour.png), [tour adverse](../../art/style/ui/U-tour-autre.png) et [planche des écrans](../../art/style/ui/U-planche-ecrans.png) donnent une intention artistique. Leurs tailles de table, de main et de tas diffèrent du jeu. Elles ne prouvent pas qu’un rouleau de mêmes proportions tiendra dans Unity. Leurs anciens textes ou bulles ne remplacent pas les décisions plus récentes.
+Les maquettes [ton tour](../../art/style/ui/U-ton-tour.png), [tour adverse](../../art/style/ui/_archive/U-tour-autre.png) et [planche des écrans](../../art/style/ui/U-planche-ecrans.png) donnent une intention artistique. Leurs tailles de table, de main et de tas diffèrent du jeu. Elles ne prouvent pas qu’un rouleau de mêmes proportions tiendra dans Unity. Leurs anciens textes ou bulles ne remplacent pas les décisions plus récentes.
 
 ## Les preuves visuelles
 
 | Planche | Contenu |
 |---|---|
-| [01 — Diagnostic du centre](../../art/style/_planches/2026-12-01-zones-01-diagnostic.png) | Visages, mains, tas, éventail ; conflits actuels et parcours de lecture. |
-| [02 — Ouverture et tour adverse](../../art/style/_planches/2026-12-01-zones-02-ouverture-attente.png) | Le message sur les cartes à l’ouverture ; les réserves à conserver hors de son tour. |
+| [01 — Diagnostic du centre](../../art/style/_planches/_archive/2026-12-01-zones-01-diagnostic.png) | Visages, mains, tas, éventail ; conflits actuels et parcours de lecture. |
+| [02 — Ouverture et tour adverse](../../art/style/_planches/_archive/2026-12-01-zones-02-ouverture-attente.png) | Le message sur les cartes à l’ouverture ; les réserves à conserver hors de son tour. |
 | [03 — Deux, quatre, six joueurs](../../art/style/_planches/2026-12-01-zones-03-2-4-6-joueurs.png) | Comparaison des occupations réelles, notamment les mains proches à six. |
-| [04 — A, recommandation](../../art/style/_planches/2026-12-01-zones-04-a-recommande.png) | Tous les éléments sur `ton-tour-hotseat.png`, avec la destination de la main. |
-| [05 — B, message à gauche](../../art/style/_planches/2026-12-01-zones-05-b-message-gauche.png) | Même capture, message dans le coin bas gauche. |
-| [06 — C, message près des actions](../../art/style/_planches/2026-12-01-zones-06-c-message-actions.png) | Même capture, bloc personnel à droite. |
+| [04 — A, recommandation](../../art/style/_planches/_archive/2026-12-01-zones-04-a-recommande.png) | Tous les éléments sur `ton-tour-hotseat.png`, avec la destination de la main. |
+| [05 — B, message à gauche](../../art/style/_planches/_archive/2026-12-01-zones-05-b-message-gauche.png) | Même capture, message dans le coin bas gauche. |
+| [06 — C, message près des actions](../../art/style/_planches/_archive/2026-12-01-zones-06-c-message-actions.png) | Même capture, bloc personnel à droite. |
 | [07 — A à six joueurs](../../art/style/_planches/2026-12-01-zones-07-a-six-joueurs.png) | Vérification de composition sur la vue la plus chargée. |
 
 **Comment les lire :** rouge = scène à préserver ; cyan = réserve du tas et des cartes révélées ; vert = emplacement proposé ; orange = conflit ou élément de l’ancien affichage ; jaune pointillé = trajet supposé du regard. Ces couleurs et lettres servent à l’étude, pas à l’habillage final.
@@ -144,7 +144,7 @@ Le sceau et l’étiquette forment un groupe proche, avec deux rôles distincts 
 
 ### 1 — A : créer une bande au-dessus de la main, recommandation
 
-Planches [04](../../art/style/_planches/2026-12-01-zones-04-a-recommande.png) et [07 à six joueurs](../../art/style/_planches/2026-12-01-zones-07-a-six-joueurs.png).
+Planches [04](../../art/style/_planches/_archive/2026-12-01-zones-04-a-recommande.png) et [07 à six joueurs](../../art/style/_planches/2026-12-01-zones-07-a-six-joueurs.png).
 
 | Élément propre à A | Place proposée |
 |---|---|
@@ -161,7 +161,7 @@ Planches [04](../../art/style/_planches/2026-12-01-zones-04-a-recommande.png) et
 
 ### 2 — B : un coin bas gauche réservé au message
 
-Planche [05](../../art/style/_planches/2026-12-01-zones-05-b-message-gauche.png).
+Planche [05](../../art/style/_planches/_archive/2026-12-01-zones-05-b-message-gauche.png).
 
 | Élément propre à B | Place proposée |
 |---|---|
@@ -176,7 +176,7 @@ Planche [05](../../art/style/_planches/2026-12-01-zones-05-b-message-gauche.png)
 
 ### 3 — C : message et actions dans un bloc personnel à droite
 
-Planche [06](../../art/style/_planches/2026-12-01-zones-06-c-message-actions.png).
+Planche [06](../../art/style/_planches/_archive/2026-12-01-zones-06-c-message-actions.png).
 
 | Élément propre à C | Place proposée |
 |---|---|

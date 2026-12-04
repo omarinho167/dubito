@@ -8,7 +8,7 @@
 
 Ce document est une **recherche et une proposition**, pas une décision du propriétaire ni une fiche de production approuvée. Le nom de fichier demandé porte le 2 décembre 2026 ; les consultations ont été effectuées le **1er décembre 2026**. Aucun code, son ou visuel n’est produit ici. Les durées et amplitudes proposées plus bas sont des points de départ pour Dubito, **pas des valeurs mesurées dans les jeux cités**.
 
-Contexte : [UX §2–§4, §7–§8](../UX.md), [RULES §4–§5 et §8–§9](../RULES.md), [DECISIONS D-91, D-99 et D-130 à D-137](../DECISIONS.md), [recherche générale du 1er décembre](2026-12-01-UX-REGLES-GENERALES.md), [étude des zones](2026-12-01-UX-ZONES-ECRAN.md) et [planche actuelle, disposition A](../../art/style/_planches/2026-12-01-ecran-partie-disposition-a.png). La planche montre des états fixes à deux, quatre et six joueurs et une vue de référence annotée ; elle ne permet pas de juger un survol en mouvement. D-137 conserve une validation en Play à faire.
+Contexte : [UX §2–§4, §7–§8](../UX.md), [RULES §4–§5 et §8–§9](../RULES.md), [DECISIONS D-91, D-99 et D-130 à D-137](../DECISIONS.md), [recherche générale du 1er décembre](2026-12-01-UX-REGLES-GENERALES.md), [étude des zones](2026-12-01-UX-ZONES-ECRAN.md) et [planche actuelle, disposition A](../../art/style/_planches/_archive/2026-12-01-ecran-partie-disposition-a.png). La planche montre des états fixes à deux, quatre et six joueurs et une vue de référence annotée ; elle ne permet pas de juger un survol en mouvement. D-137 conserve une validation en Play à faire.
 
 Lecture du code actuel :
 

@@ -136,3 +136,24 @@ Utiliser [05 · Maintien](ui/da7/05-doute-maintien.png) comme seule référence.
 ```text
 Refine only the outlines of the three action buttons in the supplied Dubito screenshot. Match their border weight, corner treatment and inset depth so they feel crafted for the same walnut courtroom desk. Use a single fine chiseled edge on each control and preserve clear contrast where the edge meets the dock. Preserve the three distinct materials: matte pale parchment for “Jouer”, deep burgundy for “Douter”, and dark stained wood for “Défausser le tas”. Keep the thin half-filled ivory hold indicator visible in the Douter control. Preserve the size, order, placement, exact French labels, and availability of all three controls. Preserve the bottom dock, game state, camera, players, cards, and all other labels exactly as shown in the reference. Output one 16:9 screenshot.
 ```
+
+
+## DA.7 · Bloc commun du catalogue v2
+
+Pour les futurs lots, compléter ce bloc avec l’état et le cadrage de l’image dans le [catalogue v2](../../docs/fiches/DA.7-inventaire-maquettes.md). Les anciens prompts du lot 1 documentent les essais. La première retouche reprend le prompt D-151 ci-dessus, avec des contours mesurés à 3:1 contre le pupitre. Les libellés existants servent uniquement de repères de placement pour cette retouche. Composer ensuite les textes exacts d’après le catalogue.
+
+### Écrans, variantes et storyboards · référence
+
+```text
+One 16:9 interface reference for Dubito, a stylized 3D courtroom card game. Warm spotlight, varnished walnut, dark burgundy, matte parchment and restrained brass. Use the supplied Dubito images for the requested layout or material. Leave clean space for all text and card indices to be composited afterwards. No generated lettering, numbers, logos or decorative captions. Keep useful information clear at 720p. For play, use the fixed bottom dock with a persistent public strip, the local hand and the relevant action or verdict area. Keep the table, gesture and faces unobstructed. Show only the local hand face up, plus the exact authorized played cards when the requested state is an accepted reveal. Opponent hands are tight face-down packs. No forced camera zoom, edge arrows, seat symbols or full-screen flashes. Reserve space for name and color together. Parchment for Play, a burgundy plaque with room for an ivory hold track for Challenge, dark walnut for Discard. Keep outlines distinct against the dock. For menus, reserve space for French labels and the exact recovery or cancel action from the catalog. Show only the requested state.
+```
+
+Utiliser les vraies faces et les libellés français dans la composition de revue. Les formes sont réalisées par script. Les états des commandes, le rail et la progression sont rendus dans Unity. [D-151, D-155 à D-167](../../docs/DECISIONS.md)
+
+### Matières planes et éléments isolés · asset D-163
+
+```text
+One isolated flat material swatch or a single small ornament as specified, front-facing and orthographic, centered with generous margin. Use the supplied Dubito reference for color and finish only. Low-detail material with even soft lighting and no reflections of the background. Plain pure green #00FF00 background, or flat medium neutral gray for reflective material, varnished wood and ivory. No text, letters, figures, watermark, shadow, gradient, frame, assembled button, progress track or perspective view. Output one square image, then obtain the selected source at 2K.
+```
+
+Choisir le fond dans la ligne M du catalogue. Contrôler le détourage sur deux fonds et utiliser le masque du script pour les formes régulières. [Méthode DA et éléments IA](../../docs/research/2026-12-04-DA-UI-ET-ELEMENTS-IA.md)

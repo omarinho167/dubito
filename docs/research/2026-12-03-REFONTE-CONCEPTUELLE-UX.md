@@ -6,7 +6,7 @@ Recherche du **3 décembre 2026**, cadrée par [D-144](../DECISIONS.md). Premiè
 
 La [recherche générale du 1er décembre](2026-12-01-UX-REGLES-GENERALES.md) traite déjà de la hiérarchie, de la lisibilité, des états des boutons et des jeux de référence. L'[étude des zones](2026-12-01-UX-ZONES-ECRAN.md) compare trois placements de messages sur une scène largement conservée. L'[étude de la main](2026-12-02-MAIN-SELECTION.md) approfondit la lecture et la sélection. Elles restent utiles ; leurs propositions étaient contraintes par les décisions de leur date.
 
-L'examen de `art/style/_planches/2026-12-01-ecran-partie-disposition-a.png` et `2026-12-02-main-regroupee-finale.png` porte sur des captures historiques, dont la seconde recadre surtout la main. Il ne prouve pas l'état actuel en Play. On y voit une grande surface de table, des informations publiques dispersées entre plaques et tas, et des commandes dans un petit panneau latéral. Ce sont des points à comparer, pas des défauts d'usage mesurés.
+L'examen de `art/style/_planches/_archive/2026-12-01-ecran-partie-disposition-a.png` et `2026-12-02-main-regroupee-finale.png` porte sur des captures historiques, dont la seconde recadre surtout la main. Il ne prouve pas l'état actuel en Play. On y voit une grande surface de table, des informations publiques dispersées entre plaques et tas, et des commandes dans un petit panneau latéral. Ce sont des points à comparer, pas des défauts d'usage mesurés.
 
 | Question encore ouverte | Travail nécessaire |
 |---|---|
