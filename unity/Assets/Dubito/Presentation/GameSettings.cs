@@ -5,7 +5,7 @@ namespace Dubito.Presentation
     // Player options (UX §6.4): volume, mouse sensitivity, reduced motion. Saved on this PC (PlayerPrefs).
     public static class GameSettings
     {
-        const string VolumeKey = "dubito.volume", SensitivityKey = "dubito.sensitivity", ReducedKey = "dubito.reducedMotion";
+        const string VolumeKey = "dubito.volume", SensitivityKey = "dubito.sensitivity", ReducedKey = "dubito.reducedMotion", HideCodeKey = "dubito.hideLobbyCode";
 
         public static float Volume
         {
@@ -24,6 +24,13 @@ namespace Dubito.Presentation
         {
             get => PlayerPrefs.GetInt(ReducedKey, 0) == 1;
             set { PlayerPrefs.SetInt(ReducedKey, value ? 1 : 0); UiStyle.ReducedMotion = value; }
+        }
+
+        // O-01, S-03: hide the Steam lobby code on screen (streams); copying still works.
+        public static bool HideLobbyCode
+        {
+            get => PlayerPrefs.GetInt(HideCodeKey, 0) == 1;
+            set => PlayerPrefs.SetInt(HideCodeKey, value ? 1 : 0);
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]

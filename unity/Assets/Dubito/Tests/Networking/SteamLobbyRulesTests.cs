@@ -75,7 +75,7 @@ namespace Dubito.Tests.Networking
         [TestCase("999999")]
         public void MissingOrDifferentProtocolIsRejectedBeforeConnecting(string version)
         {
-            Assert.That(SteamLobbyRules.ValidateLobbyData("1", version, Host, out ulong id), Does.StartWith("Version différente"));
+            Assert.That(SteamLobbyRules.ValidateLobbyData("1", version, Host, out ulong id), Is.EqualTo(SteamLobbyRules.VersionMismatch));
             Assert.That(id, Is.Zero);
         }
 

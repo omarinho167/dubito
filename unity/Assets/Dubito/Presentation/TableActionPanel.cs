@@ -142,7 +142,7 @@ namespace Dubito.Presentation
             if (menu == null) return;
             if (menu.activeSelf != open) TableSounds.Cue(open ? TableCue.MenuOpen : TableCue.MenuClose);
             menu.SetActive(open);
-            if (menuPage != null) { menuPage.SetActive(true); optionsPage.SetActive(false); title.text = "Partie en cours"; }
+            if (menuPage != null) ShowOptions(false);
             if (open) CancelHold(HoldCancelReason.Escape);
         }
         GameObject menuPage, optionsPage;
@@ -358,50 +358,27 @@ namespace Dubito.Presentation
             var mark = UiStyle.Box(panel.transform, "Diamond", UiStyle.Brass, Color.clear, 0, 1);
             UiStyle.Place(mark, new Vector2(.5f, 1), new Vector2(.5f, .5f), new Vector2(0, -52), new Vector2(14, 14)); mark.transform.localRotation = Quaternion.Euler(0, 0, 45);
             MenuButton(panel.transform, "Reprendre", -250, UiStyle.Parchment, UiStyle.DarkInk, () => SetMenu(false));
-            MenuButton(panel.transform, "Options", -366, UiStyle.Hex(0x5E3B26), UiStyle.Ink, () => { menuPage.SetActive(false); optionsPage.SetActive(true); title.text = "Options"; });
+            MenuButton(panel.transform, "Options", -366, UiStyle.Hex(0x5E3B26), UiStyle.Ink, () => ShowOptions(true));
             MenuButton(panel.transform, "Quitter la partie", -482, UiStyle.Hex(0x7A1F2A), UiStyle.Ink, () => { SetMenu(false); QuitRequested?.Invoke(); });
             // The three buttons are the menu page; the options page replaces them in the same frame (UX §6.4).
             menuPage = new GameObject("MenuPage", typeof(RectTransform)); menuPage.transform.SetParent(panel.transform, false); UiStyle.Stretch(menuPage.GetComponent<RectTransform>());
             foreach (var name in new[] { "Reprendre", "Options", "Quitter la partie" }) panel.transform.Find(name).SetParent(menuPage.transform, true);
             optionsPage = new GameObject("OptionsPage", typeof(RectTransform)); optionsPage.transform.SetParent(panel.transform, false); UiStyle.Stretch(optionsPage.GetComponent<RectTransform>());
-            OptionSlider(optionsPage.transform, "Volume", -236, 0, 1, GameSettings.Volume, v => GameSettings.Volume = v);
-            OptionSlider(optionsPage.transform, "Sensibilité de la souris", -326, .3f, 2, GameSettings.Sensitivity, v => GameSettings.Sensitivity = v);
-            OptionToggle(optionsPage.transform, "Réduire les animations", -416, GameSettings.ReducedMotion, v => GameSettings.ReducedMotion = v);
-            MenuButton(optionsPage.transform, "Retour", -520, UiStyle.Parchment, UiStyle.DarkInk, () => { optionsPage.SetActive(false); menuPage.SetActive(true); title.text = "Partie en cours"; PlayerPrefs.Save(); });
+            UiControls.Options(optionsPage.transform, theme, -214, 620, UiStyle.Ink, UiStyle.Muted);
+            MenuButton(optionsPage.transform, "Retour", -664, UiStyle.Parchment, UiStyle.DarkInk, () => ShowOptions(false));
             optionsPage.SetActive(false);
             menu.SetActive(false);
         }
 
-        void OptionSlider(Transform parent, string label, float y, float min, float max, float value, Action<float> changed)
+        // O-01: the options page needs a taller panel than the three menu buttons.
+        void ShowOptions(bool show)
         {
-            var text = UiStyle.Text(parent, label, Body, 30, UiStyle.Ink, TextAlignmentOptions.Left);
-            UiStyle.Place(text, new Vector2(.5f, 1), new Vector2(0, .5f), new Vector2(-330, y), new Vector2(330, 50)); text.text = label;
-            text.enableAutoSizing = true; text.fontSizeMin = 22; text.fontSizeMax = 30;
-            var track = UiStyle.Box(parent, label + "Slider", UiStyle.Hex(0x2A1A12), UiStyle.Brass, 1.5f, 8);
-            UiStyle.Place(track, new Vector2(.5f, 1), new Vector2(0, .5f), new Vector2(20, y), new Vector2(310, 16));
-            var fillArea = new GameObject("Fill Area", typeof(RectTransform)); fillArea.transform.SetParent(track.transform, false); UiStyle.Stretch(fillArea.GetComponent<RectTransform>());
-            var fill = UiStyle.Box(fillArea.transform, "Fill", UiStyle.Gold, Color.clear, 0, 8); UiStyle.Stretch(fill);
-            var handleArea = new GameObject("Handle Area", typeof(RectTransform)); handleArea.transform.SetParent(track.transform, false); UiStyle.Stretch(handleArea.GetComponent<RectTransform>());
-            var handle = UiStyle.Box(handleArea.transform, "Handle", UiStyle.Parchment, UiStyle.Brass, 2, 16);
-            ((RectTransform)handle.transform).sizeDelta = new Vector2(32, 32); handle.raycastTarget = true;
-            var slider = track.gameObject.AddComponent<Slider>();
-            slider.fillRect = (RectTransform)fill.transform; slider.handleRect = (RectTransform)handle.transform; slider.targetGraphic = handle;
-            slider.minValue = min; slider.maxValue = max; slider.value = value; track.raycastTarget = true;
-            slider.navigation = new Navigation { mode = Navigation.Mode.None };
-            slider.onValueChanged.AddListener(v => changed(v));
-        }
-
-        void OptionToggle(Transform parent, string label, float y, bool value, Action<bool> changed)
-        {
-            var text = UiStyle.Text(parent, label, Body, 30, UiStyle.Ink, TextAlignmentOptions.Left);
-            UiStyle.Place(text, new Vector2(.5f, 1), new Vector2(0, .5f), new Vector2(-330, y), new Vector2(420, 50)); text.text = label;
-            var box = UiStyle.Box(parent, label + "Toggle", UiStyle.Hex(0x2A1A12), UiStyle.Brass, 2, 6);
-            UiStyle.Place(box, new Vector2(.5f, 1), new Vector2(0, .5f), new Vector2(286, y), new Vector2(44, 44)); box.raycastTarget = true;
-            var check = UiStyle.Box(box.transform, "Check", UiStyle.Gold, Color.clear, 0, 4); UiStyle.Stretch(check, 9);
-            var toggle = box.gameObject.AddComponent<Toggle>();
-            toggle.graphic = check; toggle.targetGraphic = box; toggle.isOn = value;
-            toggle.navigation = new Navigation { mode = Navigation.Mode.None };
-            toggle.onValueChanged.AddListener(v => changed(v));
+            menuPage.SetActive(!show); optionsPage.SetActive(show);
+            title.text = show ? "Options" : "Partie en cours";
+            var panel = (RectTransform)menuPage.transform.parent;
+            panel.sizeDelta = new Vector2(800, show ? 760 : 640);
+            panel.anchoredPosition = new Vector2(0, show ? 0 : 40);
+            if (!show) PlayerPrefs.Save();
         }
 
         Button MenuButton(Transform parent, string label, float y, Color fill, Color ink, Action clicked)

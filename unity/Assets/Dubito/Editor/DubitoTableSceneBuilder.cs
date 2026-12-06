@@ -131,7 +131,7 @@ namespace Dubito.EditorTools
             network.maxConnections = 6;
             // Steam and local lobbies (UX §6.2).
             var lobbyScreen = new GameObject("LobbyScreen").AddComponent<LobbyScreen>();
-            Assign(lobbyScreen, ("network", network), ("table", controller), ("font", font));
+            Assign(lobbyScreen, ("network", network), ("table", controller), ("font", font), ("theme", uiTheme));
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             AddToBuildSettings(ScenePath);

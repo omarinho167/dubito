@@ -27,6 +27,7 @@ namespace Dubito.Networking
         public bool IsSteam { get; private set; }
         public bool IsSteamReady => steamLobby != null && steamLobby.IsReady;
         public bool IsBusy => IsHosting || IsConnectingOrConnected || (steamLobby != null && steamLobby.IsBusy);
+        public string SteamPlayerName => steamLobby != null ? steamLobby.LocalPlayerName : "";
         public ulong SteamLobbyId => steamLobby != null ? steamLobby.LobbyId : 0;
         public int ConnectedPlayers => authority?.PlayerCount ?? 0;
         public bool CanStartMatch => IsHosting && authority != null && authority.CanStart;
@@ -82,7 +83,7 @@ namespace Dubito.Networking
             StopSession();
             error = null; connected = false;
             IsSteam = true;
-            Status = "Création du salon Steam…";
+            Status = "Création du salon…";
             steamLobby.CreateLobby(MaxPlayers);
         }
 
@@ -93,7 +94,7 @@ namespace Dubito.Networking
             StopSession();
             error = null; connected = false;
             IsSteam = true;
-            Status = "Connexion au salon Steam…";
+            Status = "Connexion au salon…";
             steamLobby.JoinLobby(lobbyId);
         }
 
@@ -238,10 +239,10 @@ namespace Dubito.Networking
         public override void OnStartClient()
         {
             Session = new NetworkGameSession(bytes => NetworkClient.Send(new DubitoPacket { Payload = bytes }));
-            Session.VersionMismatch += _ => Fail("Version différente : l'hôte et le client doivent utiliser la même version.");
+            Session.VersionMismatch += _ => Fail(SteamLobbyRules.VersionMismatch);
             Session.ProtocolError += _ => Fail("Message réseau invalide reçu de l'hôte.");
             Session.JoinRefused += reason => Fail(reason == JoinRefusal.LobbyFull
-                ? "Salon plein : toutes les places sont prises." : "La partie a déjà commencé.");
+                ? SteamLobbyRules.LobbyFull : SteamLobbyRules.AlreadyStarted);
             NetworkClient.RegisterHandler<DubitoPacket>(packet => Session?.Receive(packet.Payload));
             SessionCreated?.Invoke(Session);
         }

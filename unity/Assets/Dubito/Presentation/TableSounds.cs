@@ -60,11 +60,12 @@ namespace Dubito.Presentation
         };
         readonly Dictionary<TableCue, AudioClip[]> clips = new Dictionary<TableCue, AudioClip[]>();
         AudioSource source;
-        static TableSounds instance;
+        // The menus (lobby, rules) have their own instance without table events: the table's one is inactive there.
+        public bool TableEvents = true;
+        static readonly List<TableSounds> active = new List<TableSounds>();
 
         void Awake()
         {
-            instance = this;
             source = gameObject.AddComponent<AudioSource>();
             source.playOnAwake = false; source.spatialBlend = 0;
             AudioListener.volume = GameSettings.Volume;
@@ -82,12 +83,15 @@ namespace Dubito.Presentation
 
         void OnEnable()
         {
+            active.Add(this);
+            if (!TableEvents) return;
             RevelationPresenter.CardFlipped += OnFlip;
             RevelationPresenter.VerdictShown += OnVerdict;
         }
 
         void OnDisable()
         {
+            active.Remove(this);
             RevelationPresenter.CardFlipped -= OnFlip;
             RevelationPresenter.VerdictShown -= OnVerdict;
         }
@@ -95,7 +99,8 @@ namespace Dubito.Presentation
         void OnFlip() => Play(TableCue.Flip);
         void OnVerdict(bool lie) => Play(TableCue.Gavel, lie ? 1f : .8f);
 
-        public static void Cue(TableCue cue) { if (instance != null) instance.Play(cue); }
+        // The most recently enabled instance plays: the table's during a game, the menu's otherwise.
+        public static void Cue(TableCue cue) { if (active.Count > 0) active[active.Count - 1].Play(cue); }
 
         public void OnView(PlayerView before, PlayerView after)
         {

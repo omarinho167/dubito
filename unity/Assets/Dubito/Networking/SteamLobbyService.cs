@@ -100,14 +100,14 @@ namespace Dubito.Networking
         public void JoinLobby(string code)
         {
             if (!SteamLobbyRules.TryParseLobbyCode(code, out ulong lobby))
-            { network.SetStatus("Code du salon invalide : colle l'identifiant numérique du salon Steam."); return; }
+            { network.SetStatus(SteamLobbyRules.CodeDigitsOnly); return; }
             network.JoinSteam(lobby);
         }
 
         internal void JoinLobby(ulong lobbyId)
         {
             var id = new CSteamID(lobbyId);
-            if (!id.IsValid() || !id.IsLobby()) { network.Fail("Code du salon invalide."); return; }
+            if (!id.IsValid() || !id.IsLobby()) { network.Fail(SteamLobbyRules.UnknownLobby); return; }
             int request = Begin();
             CallResult<LobbyEnter_t> result = null;
             result = CallResult<LobbyEnter_t>.Create((value, failed) =>
@@ -124,7 +124,7 @@ namespace Dubito.Networking
                     if (!entered)
                     {
                         network.Fail(!failed && value.m_EChatRoomEnterResponse == (uint)EChatRoomEnterResponse.k_EChatRoomEnterResponseFull
-                            ? "Salon plein : toutes les places sont prises." : SteamLobbyRules.ConnectionFailed);
+                            ? SteamLobbyRules.LobbyFull : SteamLobbyRules.ConnectionFailed);
                         return;
                     }
                     LobbyId = value.m_ulSteamIDLobby;
@@ -137,7 +137,7 @@ namespace Dubito.Networking
                     var hostSteamId = new CSteamID(host);
                     // No migration: Steam may transfer lobby ownership when the actual host leaves.
                     if (!hostSteamId.IsValid() || !hostSteamId.BIndividualAccount() || SteamMatchmaking.GetLobbyOwner(id).m_SteamID != host)
-                    { network.Fail("L'hôte a quitté la partie."); return; }
+                    { network.Fail(SteamLobbyRules.LobbyClosed); return; }
                     hostId = host;
                     network.StartSteamClient(host);
                 }
@@ -182,7 +182,7 @@ namespace Dubito.Networking
                 EChatMemberStateChange.k_EChatMemberStateChangeBanned);
             if ((value.m_rgfChatMemberStateChange & departed) != 0 &&
                 (value.m_ulSteamIDUserChanged == hostId || value.m_ulSteamIDUserChanged == bootstrap.LocalSteamId))
-                network.Fail(value.m_ulSteamIDUserChanged == hostId ? "L'hôte a quitté la partie." : SteamLobbyRules.ConnectionFailed);
+                network.Fail(value.m_ulSteamIDUserChanged == hostId ? SteamLobbyRules.LobbyClosed : SteamLobbyRules.ConnectionFailed);
         }
 
         // Called by the manager for local switches, cancel, leave, errors and disconnects.

@@ -11,8 +11,14 @@ namespace Dubito.Networking
         public const string GameValue = "1";
         public const string ProtocolKey = "dubito_protocol";
         public const string HostKey = "dubito_host";
-        public const string SteamUnavailable = "Steam n'est pas lancé";
-        public const string ConnectionFailed = "Connexion Steam impossible. Réessaie ou demande une nouvelle invitation.";
+        public const string SteamUnavailable = "Steam n’est pas lancé. Ouvre Steam, puis réessaie.";
+        public const string VersionMismatch = "Les versions de Dubito sont différentes. Vérifiez tous les deux les mises à jour dans Steam, puis réessaie.";
+        public const string LobbyFull = "Le salon est plein. Demande une nouvelle invitation quand une place se libère.";
+        public const string AlreadyStarted = "La partie a déjà commencé. Demande à tes amis de t’inviter après la partie.";
+        public const string LobbyClosed = "Le salon a été fermé. Demande un nouveau code à l’hôte.";
+        public const string UnknownLobby = "Ce code ne correspond à aucun salon ouvert. Vérifie le code reçu.";
+        public const string CodeDigitsOnly = "Le code du salon contient uniquement des chiffres. Vérifie le code reçu.";
+        public const string ConnectionFailed = "Connexion à Steam indisponible. Vérifie que Steam est en ligne, puis réessaie.";
 
         public static bool TryParseLobbyCode(string code, out ulong lobbyId) =>
             ulong.TryParse(code?.Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out lobbyId) && lobbyId != 0;
@@ -33,7 +39,7 @@ namespace Dubito.Networking
             hostId = 0;
             if (game != GameValue) return "Ce salon n'est pas une partie Dubito";
             if (protocol != ProtocolInfo.Version.ToString(CultureInfo.InvariantCulture))
-                return "Version différente : l'hôte et le client doivent utiliser la même version.";
+                return VersionMismatch;
             if (!TryParseLobbyCode(host, out hostId)) return ConnectionFailed;
             return null;
         }

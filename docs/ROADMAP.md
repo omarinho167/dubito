@@ -91,6 +91,7 @@ Produire le contenu 3D de la vue cible (D-93) selon ASSETS §5–7, avant l'anim
 - [ ] 5.1 Interface en partie, menus, écran Règles, options (volume, sensibilité, réduction des animations) et messages d’erreur ([UX](UX.md), [références DA.7](../art/style/ui/da7/NOTES.md#maquettes-de-linterface-en-partie-validées)).
   - 2026-12-01 : habillage du prototype Unity validé sur image (D-130 à D-137). La suite de l’interface se prépare dans la fiche DA.7 ci-dessus.
   - 2026-12-06 : cinq maquettes DA.7 intégrées (repères texte, barre du pupitre, révélation plein écran commune, menu Échap) ; captures `art/style/ui/da7/unity/`. Reste : validation en Play, écran Options.
+  - 2026-12-06 : accueil, Rejoindre, erreurs de connexion, Options, Règles et salon refaits d’après U-menu, U-regles et U-salon (catalogue A, J, C, S, R, O). Reste : validation en Play de tout 5.1.
 - [ ] 5.2 Sons simples (`UX §7`).
   - 2026-12-06 : sons branchés (ASSETS §9, D-196) et écran Options dans le menu Échap (volume, sensibilité, réduction des animations). Reste : écoute et validation en Play.
 - [ ] 5.3 Personnages stylisés simples (placeholders) aux places.
