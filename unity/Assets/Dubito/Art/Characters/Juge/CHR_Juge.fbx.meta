@@ -19,6 +19,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: M_MainSnow_R
     second: {fileID: 2100000, guid: bd26ba522615b164b91c7225d1aef000, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Veste
+    second: {fileID: 2100000, guid: 79f1e7a64a8a32348993440bf8b50af3, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

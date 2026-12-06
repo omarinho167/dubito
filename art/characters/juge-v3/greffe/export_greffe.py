@@ -64,6 +64,44 @@ for t in me.loop_triangles:
     temple = (np.abs(x) > .096) & (np.abs(x) < .119) & (z > 1.548) & (z < 1.563) & (y < -.110)
     mask = inside & (rim | bridge | temple)
     region = pixels[lo[1]:hi[1] + 1, lo[0]:hi[0] + 1, :3]; region[mask] = dark; painted += int(mask.sum())
+# 3b. jacket in its own material M_Veste (3D.5, D-103): dark faces of the torso and arms (shoes are below 0.2 m,
+# glasses above 1.49 m, hands are separate objects). Their texels become light grey, shading kept, so that
+# Unity can tint the jacket per seat with _BaseColor.
+lin = pixels[..., :3]
+nf = len(me.polygons); nl = len(me.loops)
+loop_uv = np.empty(nl * 2, np.float32); me.uv_layers.active.data.foreach_get('uv', loop_uv); loop_uv = loop_uv.reshape(nl, 2)
+loop_vert = np.empty(nl, np.int32); me.loops.foreach_get('vertex_index', loop_vert)
+loop_start = np.empty(nf, np.int32); me.polygons.foreach_get('loop_start', loop_start)
+loop_total = np.empty(nf, np.int32); me.polygons.foreach_get('loop_total', loop_total)
+centers = np.empty(nf * 3, np.float32); me.polygons.foreach_get('center', centers); centers = centers.reshape(nf, 3)
+lx = np.clip((loop_uv[:, 0] * w).astype(int), 0, w - 1); ly = np.clip((loop_uv[:, 1] * h).astype(int), 0, h - 1)
+loop_lum = lin[ly, lx].mean(1)
+face_of_loop = np.repeat(np.arange(nf), loop_total)
+face_lum = np.bincount(face_of_loop, loop_lum, nf) / loop_total
+jacket = (face_lum < .035) & (centers[:, 2] > .6) & (centers[:, 2] < 1.45)
+nv = len(me.vertices)
+for _ in range(2):  # majority vote through shared vertices: no speckles at the jacket border
+    vs = np.bincount(loop_vert, jacket[face_of_loop].astype(float), nv) / np.maximum(np.bincount(loop_vert, None, nv), 1)
+    jacket = ((np.bincount(face_of_loop, vs[loop_vert], nf) / loop_total) > .5) & (centers[:, 2] > .6) & (centers[:, 2] < 1.45)
+veste = me.materials[0].copy(); veste.name = 'M_Veste'; me.materials.append(veste)
+mat_index = np.zeros(nf, np.int32); mat_index[jacket] = 1; me.polygons.foreach_set('material_index', mat_index)
+lightened = 0
+for t in me.loop_triangles:
+    if not jacket[t.polygon_index]: continue
+    coords = np.array([uv[i].uv[:] for i in t.loops]) * [w, h] - .5
+    lo = np.maximum(np.floor(coords.min(axis=0)).astype(int), 0); hi = np.minimum(np.ceil(coords.max(axis=0)).astype(int), [w - 1, h - 1])
+    if np.any(hi < lo): continue
+    xx, yy = np.meshgrid(np.arange(lo[0], hi[0] + 1), np.arange(lo[1], hi[1] + 1))
+    a, b, c = coords; den = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1])
+    if abs(den) < 1e-8: continue
+    u = ((b[1] - c[1]) * (xx - c[0]) + (c[0] - b[0]) * (yy - c[1])) / den
+    v = ((c[1] - a[1]) * (xx - c[0]) + (a[0] - c[0]) * (yy - c[1])) / den
+    region = pixels[lo[1]:hi[1] + 1, lo[0]:hi[0] + 1, :3]
+    lum = region.mean(axis=2)
+    mask = (u >= -.05) & (v >= -.05) & (u + v <= 1.05) & (lum < .08)
+    region[mask] = np.clip(.6 + (lum[mask] - .012) * 6, .4, .85)[:, None]; lightened += int(mask.sum())
+print('JACKET faces', int(jacket.sum()), 'texels', lightened)
+
 (JV3 / 'textures').mkdir(exist_ok=True)
 im.pixels.foreach_set(pixels.ravel()); im.filepath_raw = str(JV3 / 'textures/T_Juge_BaseColor.png'); im.file_format = 'PNG'; im.save()
 mat = me.materials[0]; mat.name = 'M_Juge'
@@ -86,6 +124,7 @@ bpy.context.scene.unit_settings.system = 'METRIC'; bpy.context.scene.unit_settin
 bpy.context.view_layer.update()
 stats = {'judge_triangles': sum(len(p.vertices) - 2 for p in me.polygons), 'hand_triangles': [sum(len(p.vertices) - 2 for p in hh.data.polygons) for hh in hands],
          'bones': len(rig.data.bones), 'painted_texels': painted,
+         'jacket_faces': int(jacket.sum()), 'jacket_texels': lightened,
          'max_influences': max(max(len(v.groups) for v in o.data.vertices) for o in [judge] + hands)}
 bpy.ops.wm.save_as_mainfile(filepath=str(HERE / 'juge-v3-greffe-export.blend'))
 for o in bpy.context.scene.objects: o.select_set(o in [rig, judge] + hands)

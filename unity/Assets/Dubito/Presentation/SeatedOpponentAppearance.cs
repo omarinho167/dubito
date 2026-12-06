@@ -62,16 +62,25 @@ namespace Dubito.Presentation
                 animator.Play(IdleState, 0, Random.value);
         }
 
+        public static bool IsTinted(string materialName) => materialName == "M_Veste" || materialName == "M_Mannequin";
+
         void ApplyTint()
         {
             if (tintedRenderers == null) return;
             block ??= new MaterialPropertyBlock();
+            // Only the tinted material slot (judge jacket M_Veste, or the placeholder M_Mannequin) takes the seat colour.
+            // A per-slot property block on at most five renderers: the SRP Batcher cost is negligible here.
             foreach (var r in tintedRenderers)
             {
                 if (r == null) continue;
-                r.GetPropertyBlock(block);
-                block.SetColor(BaseColorId, seatColor);
-                r.SetPropertyBlock(block);
+                var mats = r.sharedMaterials;
+                for (int i = 0; i < mats.Length; i++)
+                {
+                    if (mats[i] == null || !IsTinted(mats[i].name)) continue;
+                    r.GetPropertyBlock(block, i);
+                    block.SetColor(BaseColorId, seatColor);
+                    r.SetPropertyBlock(block, i);
+                }
             }
         }
     }

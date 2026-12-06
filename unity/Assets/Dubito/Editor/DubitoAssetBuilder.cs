@@ -381,9 +381,9 @@ namespace Dubito.EditorTools
             foreach (var r in body.GetComponentsInChildren<SkinnedMeshRenderer>().Where(r => r.name.StartsWith("MainSnow")))
                 r.updateWhenOffscreen = true;
 
-            // Tint only the placeholder. The judge keeps its original texture (D-80).
+            // Tint only the jacket slot of the judge (3D.5, D-103) or the placeholder mannequin.
             var renderers = body.GetComponentsInChildren<SkinnedMeshRenderer>()
-                .Where(r => r.sharedMaterial != null && r.sharedMaterial.name == "M_Mannequin")
+                .Where(r => r.sharedMaterials.Any(m => m != null && SeatedOpponentAppearance.IsTinted(m.name)))
                 .Cast<Renderer>().ToArray();
             var appearance = root.AddComponent<SeatedOpponentAppearance>();
             appearance.EditorSetup(animator, renderers);

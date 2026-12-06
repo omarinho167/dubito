@@ -19,9 +19,16 @@ mat.SetTexture("_BumpMap", AssetDatabase.LoadAssetAtPath<Texture2D>(folder+"T_Ju
 mat.SetTexture("_MetallicGlossMap", AssetDatabase.LoadAssetAtPath<Texture2D>(folder+"T_Juge_MetallicSmoothness.png"));
 mat.EnableKeyword("_NORMALMAP"); mat.EnableKeyword("_METALLICSPECGLOSSMAP"); mat.SetFloat("_Smoothness", 1f);
 EditorUtility.SetDirty(mat);
+// 3D.5: the jacket has its own material (light grey texels), tinted per seat at runtime by SeatedOpponentAppearance.
+var vp = folder + "M_Veste.mat";
+var veste = AssetDatabase.LoadAssetAtPath<Material>(vp);
+if (veste == null) { veste = new Material(mat); AssetDatabase.CreateAsset(veste, vp); }
+veste.CopyPropertiesFromMaterial(mat); veste.SetColor("_BaseColor", new Color(0.12f, 0.11f, 0.13f));
+EditorUtility.SetDirty(veste);
 // Snow's grafted hands (CC BY 4.0, Blender Studio): one URP/Lit material per hand, baked judge-toned base colour.
 var mi = (ModelImporter)AssetImporter.GetAtPath(folder+"CHR_Juge.fbx");
 mi.AddRemap(new AssetImporter.SourceAssetIdentifier(typeof(Material), "M_Juge"), mat);
+mi.AddRemap(new AssetImporter.SourceAssetIdentifier(typeof(Material), "M_Veste"), veste);
 foreach (string side in new[] { "R", "L" }) {
     var tp = folder + "T_MainSnow_" + side + "_BC.png";
     var tti = (TextureImporter)AssetImporter.GetAtPath(tp); tti.sRGBTexture = true; tti.maxTextureSize = 2048; tti.SaveAndReimport();

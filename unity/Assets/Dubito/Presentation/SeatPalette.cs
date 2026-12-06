@@ -7,9 +7,10 @@ namespace Dubito.Presentation
     {
         static readonly Color32[] Colors =
         {
-            new Color32(0x3B, 0x82, 0xF6, 255), new Color32(0xE5, 0x48, 0x4D, 255),
-            new Color32(0x30, 0xA4, 0x6C, 255), new Color32(0xF5, 0xA5, 0x24, 255),
-            new Color32(0x8E, 0x4E, 0xC6, 255), new Color32(0x12, 0xA5, 0x94, 255)
+            // Jacket colours of D-103 (art/style/2-tribunal/V-variantes.png): red, navy, green, plum, ochre, slate grey.
+            new Color32(0x7A, 0x1F, 0x24, 255), new Color32(0x26, 0x38, 0x62, 255),
+            new Color32(0x2A, 0x4A, 0x28, 255), new Color32(0x5E, 0x2A, 0x48, 255),
+            new Color32(0xB0, 0x7A, 0x28, 255), new Color32(0x6A, 0x70, 0x78, 255)
         };
 
         public static Color Get(int seat)
