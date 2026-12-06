@@ -33,7 +33,7 @@ metadata:
 | Cycles/EEVEE settings, compositor, batch render | `blender-rendering` |
 | Lighting, HDRI, camera, turntable | `blender-lighting-lookdev` |
 | Toon/cel/anime shading, outlines, Line Art, Grease Pencil | `blender-stylized-npr` |
-| Terrain, biome scatter, modular kits | `blender-environment-kits` |
+| Terrain, biome scatter, modular kits | `blender-environment-kits` (in `.agents/skills-library/`) |
 | Video editing (VSE), motion tracking, camera solve | `blender-video-editing` |
 | Time of day, night, sunset, fog, mood (cyberpunk, horror...) | `blender-time-of-day` |
 | Rain, snow, wet surfaces, puddles, lightning, dust/embers | `blender-weather-fx` |

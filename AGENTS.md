@@ -33,6 +33,7 @@ Ordre de lecture pour une tâche : ROADMAP (étape en cours), puis le fichier co
 10. Ne pas mettre d'avancement, de compte rendu ou d'astuce d'outil dans les docs de conception. Ça va dans les commits ou dans ROADMAP (une ligne).
 11. **Rechercher avant de choisir** (D-119) : tout nouvel outil, nouvelle technique ou choix de méthode passe par Internet (doc officielle, changelog, forums récents), résumé avec sources dans `docs/research/`. Skill `dubito-conception`.
 12. **Concevoir avant de produire** (D-120) : chaque étape de production a sa fiche `docs/fiches/<étape>.md` (objectif, méthode, mesures chiffrées, coût, critère de validation) validée par le propriétaire avant de dépenser temps ou crédits.
+13. **Économiser les tokens** (D-188) : une session par étape de la ROADMAP, reprise par un court fichier de reprise ; chercher dans les gros fichiers (`DECISIONS.md` par `D-xxx`, logs) au lieu de les lire en entier ; captures et rendus en basse résolution pour les contrôles intermédiaires, pleine résolution pour la validation du propriétaire. Codex : `codex:luna` pour le travail mécanique, `codex:sol` sinon, effort `max` seulement si justifié ; pas de Codex pour une petite modification ; brief qui renvoie aux fichiers sans les recopier ; rapport court (changements, tests, sources) ; relecture croisée en fin d'étape seulement.
 
 ## Claude et Codex
 

@@ -49,3 +49,12 @@ _gen/
 
 # Captures and videos of other games: study only, never published (D-87)
 art/references/
+
+# Journaux et caches des scripts Blender/outils (relus par erreur par les agents)
+*.log
+__pycache__/
+/out.txt
+
+# Sauvegardes automatiques de scènes Unity après un plantage
+/unity/Assets/_Recovery/
+/unity/Assets/_Recovery.meta
