@@ -72,6 +72,8 @@ namespace Dubito.Tests
         {
             Assert.That(RevelationScript.Duration(2), Is.InRange(2.5f, 3.5f));
             Assert.That(RevelationScript.FlipsEnd(4), Is.LessThan(RevelationScript.SlideStart(4)));
+            // The network host resolves after a fixed delay: the presentation of 4 cards must fit in it.
+            Assert.That(RevelationScript.Duration(4), Is.LessThanOrEqualTo((float)HostAuthority.RevelationDelaySeconds));
         }
 
         [Test]

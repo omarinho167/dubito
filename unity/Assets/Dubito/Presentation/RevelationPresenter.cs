@@ -35,6 +35,7 @@ namespace Dubito.Presentation
         readonly RawImage[] faces = new RawImage[MaxCards];
         readonly GameObject[] offRank = new GameObject[MaxCards];
         readonly bool[] isOff = new bool[MaxCards];
+        readonly float[] baseX = new float[MaxCards];
         Texture[] faceTextures = new Texture[MaxCards];
 
         public bool IsPlaying => playingRevision >= 0;
@@ -75,7 +76,7 @@ namespace Dubito.Presentation
                 bool used = i < cardCount;
                 slots[i].gameObject.SetActive(used);
                 if (!used) continue;
-                slots[i].anchoredPosition = new Vector2(-total / 2 + CardWidth / 2 + i * (CardWidth + CardGap), 30);
+                baseX[i] = -total / 2 + CardWidth / 2 + i * (CardWidth + CardGap);
                 faceTextures[i] = materials != null ? materials.Face(revelation.Cards[i]).mainTexture : null;
                 isOff[i] = RevelationScript.IsOffRank(revelation.Cards[i], view.RoundRank);
             }
@@ -102,29 +103,52 @@ namespace Dubito.Presentation
 
         void Animate()
         {
-            float fadeIn = Smooth(elapsed / RevelationScript.ZoomIn);
+            float fadeIn = Smooth(elapsed / .3f);
             float fadeOut = Smooth((elapsed - RevelationScript.SlideStart(cardCount)) / RevelationScript.Slide);
             group.alpha = reduced ? (fadeOut < 1 ? 1 : 0) : fadeIn * (1f - fadeOut);
+            float flipsEnd = RevelationScript.FlipsEnd(cardCount);
+            bool verdict = elapsed >= flipsEnd;
 
             for (int i = 0; i < cardCount; i++)
             {
-                // Each card turns on its vertical axis: its width shrinks to the edge, the face replaces the back.
+                // 1. Deal-in: each card rises face down from below the screen, a little after the previous one.
+                float deal = reduced ? 1 : EaseOutBack(Mathf.Clamp01((elapsed - .08f * i) / RevelationScript.DealIn));
+                // 2. Flip one by one on the vertical axis, lifted while it turns, with a small landing bounce.
                 float start = RevelationScript.ZoomIn + RevelationScript.FlipEach * i;
-                float flip = reduced ? (elapsed >= RevelationScript.ZoomIn ? 1 : 0) : Smooth((elapsed - start) / RevelationScript.FlipTime);
+                float t = (elapsed - start) / RevelationScript.FlipTime;
+                float flip = reduced ? (verdict ? 1 : 0) : Smooth(t);
                 bool faceUp = flip >= .5f;
+                float lift = reduced ? 0 : Mathf.Sin(Mathf.Clamp01(t) * Mathf.PI) * .1f;
+                float land = reduced || t < 1 ? 0 : Mathf.Exp(-(t - 1) * 6) * Mathf.Sin((t - 1) * 18) * .035f;
+                // 3. The card that proves the lie gives a short shake when the verdict falls.
+                float shake = !reduced && verdict && isOff[i] ? Mathf.Exp(-(elapsed - flipsEnd) * 7) * Mathf.Sin((elapsed - flipsEnd) * 55) * 9 : 0;
+
                 faces[i].texture = faceUp ? faceTextures[i] : materials != null ? materials.Back.mainTexture : null;
-                slots[i].localScale = new Vector3(Mathf.Max(.02f, Mathf.Abs(Mathf.Cos(flip * Mathf.PI))), 1, 1);
-                offRank[i].SetActive(faceUp && isOff[i] && elapsed >= RevelationScript.FlipsEnd(cardCount));
+                float size = 1 + lift + land;
+                slots[i].localScale = new Vector3(Mathf.Max(.02f, Mathf.Abs(Mathf.Cos(flip * Mathf.PI))) * size, size, 1);
+                slots[i].anchoredPosition = new Vector2(baseX[i] + shake, 30 + Mathf.LerpUnclamped(-720, 0, deal) + lift * 120);
+                offRank[i].SetActive(faceUp && isOff[i] && verdict);
             }
 
-            bool verdict = elapsed >= RevelationScript.FlipsEnd(cardCount);
             plateTitle.text = verdict ? RevelationScript.Verdict(revelation) : "Révélation en cours…";
             plateTitle.font = verdict ? Display : Bold;
-            plateTitle.fontSize = verdict ? 66 : 46;
             plateTitle.rectTransform.anchoredPosition = new Vector2(0, verdict ? 28 : 0);
             plateLine.gameObject.SetActive(verdict);
             plateRule.gameObject.SetActive(verdict);
             plate.color = verdict && revelation.IsDoubtCorrect ? UiStyle.Hex(0x5E1A22) : UiStyle.Hex(0x3A2418);
+            // The verdict lands like a stamp: big, then settles.
+            float stamp = reduced || !verdict ? 1 : Mathf.Lerp(1.6f, 1f, EaseOutBack(Mathf.Clamp01((elapsed - flipsEnd) / .3f)));
+            plateTitle.fontSize = verdict ? 66 : 46;
+            plateTitle.rectTransform.localScale = Vector3.one * stamp;
+            // While the cards wait face down, "Révélation en cours…" breathes gently.
+            plateTitle.alpha = verdict || reduced ? 1 : .75f + .25f * Mathf.Cos(elapsed * 6);
+        }
+
+        static float EaseOutBack(float t)
+        {
+            const float c = 1.4f;
+            t -= 1;
+            return 1 + (c + 1) * t * t * t + c * t * t;
         }
 
         public void Cancel() { if (IsPlaying) Stop(); }

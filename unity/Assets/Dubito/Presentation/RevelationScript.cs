@@ -6,7 +6,9 @@ namespace Dubito.Presentation
     // (RevelationView.IsDoubtCorrect); nothing here decides a rule.
     public static class RevelationScript
     {
-        public const float ZoomIn = 0.4f;
+        // Intro: the screen darkens and the contested cards slide in face down, then hold a beat (owner, 2026-12-06).
+        public const float ZoomIn = 0.8f;
+        public const float DealIn = 0.45f;
         public const float FlipEach = 0.35f;
         public const float FlipTime = 0.3f;
         public const float VerdictHold = 1.3f;
