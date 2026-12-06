@@ -2,6 +2,8 @@
 
 Étude de conception du 3 décembre 2026 pour DA.7. Les dispositions B validées servent de référence pour le pupitre. Les séquences, textes et mises en scène proposés ici servent à préparer les futures maquettes. Les règles et les cas limites sont définis dans [RULES §4.2, §5–9](../RULES.md) et [CASES](../CASES.md).
 
+La présentation et les pronoms de cette étude précèdent D-186. Pour la composition plein écran commune, les textes publics et le retour à la table, suivre [UX §5](../UX.md#5-moments-clés) et [P-13 à P-15](../fiches/DA.7-inventaire-maquettes.md#partie-à-la-table).
+
 ## La scène à faire comprendre
 
 Hugo a annoncé **2 × Q**. Le tas contient **7 cartes**. Dans le scénario de référence à quatre, Hugo et toi avez 11 cartes chacun, Léa en a 12 et Sam 11. Tu as déjà commencé à choisir tes propres cartes. Le joueur doit pouvoir raconter la séquence dans cet ordre : **« J’ai contesté Hugo. J’ai vu ses deux cartes. Je comprends le verdict. Je sais qui ramasse et à qui c’est. »**

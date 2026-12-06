@@ -1,6 +1,6 @@
 ---
 name: dubito-mirror-steam
-description: Implémente et vérifie le réseau de Dubito (Mirror, messages du protocole, association connexion → siège, vues privées par joueur, lobby et invitations Steam avec Steamworks.NET et FizzySteamworks). À utiliser pour les phases 3 et 4 de la ROADMAP et pour tout code qui envoie ou reçoit des données de partie.
+description: Implémente et vérifie Mirror, le protocole et les vues privées de Dubito. À utiliser pour les connexions, salons, invitations et départs Steam, la revanche ou tout échange de données de partie.
 ---
 
 # Réseau Mirror + Steam
@@ -11,23 +11,22 @@ Architecture et flux : `docs/ARCHITECTURE.md` §3 et §5. Règles de départ et 
 
 Les principes (hôte arbitre, siège déduit de la connexion, vue filtrée par joueur, pas d'objet réseau par carte, identifiant + révision par commande) sont dans ARCHITECTURE §3. En pratique avec Mirror :
 
-- Échanges en `NetworkMessage` (pas de `SyncVar` d'état de partie) ; siège retrouvé depuis la `NetworkConnectionToClient` qui envoie.
+- `ProtocolCodec` encode les données du protocole. Mirror transporte le résultat dans l'enveloppe `DubitoPacket : NetworkMessage`. Le serveur retrouve le siège à partir de la `NetworkConnectionToClient` qui envoie.
 - La vue de chaque destinataire est construite **avant la sérialisation**, y compris pour le client local du joueur hôte.
 - Valider toute donnée reçue (taille, valeurs, siège) avant de la passer à Core.
 
 ## Versions
 
-- Mirror, FizzySteamworks et Steamworks.NET sont **figés** et notés dans ARCHITECTURE §1 à l'installation. Vérifier qu'aucune dépendance n'est installée deux fois (Steamworks.NET est requis par Fizzy).
-- Installation d'un package = accord du propriétaire (`AGENTS.md` règle 8).
+- Vérifier les versions installées dans `unity/Packages/manifest.json`, `packages-lock.json` et les dépendances intégrées à `unity/Assets/`, selon ARCHITECTURE §1. Pour installer ou mettre à jour un package, suivre `dubito-unity-foundation`.
 
-## Ordre de travail (ROADMAP)
+## Sessions et parcours
 
-1. **Phase 3, sans Steam** : transport KCP sur `localhost`. Plusieurs instances sur un PC : éditeur + builds, ou Multiplayer Play Mode d'Unity 6 si validé. ParrelSync n'est garanti que jusqu'à Unity 2022.
-2. **Phase 4, Steam** : App ID 480 au début, lobbies filtrés par une clé Dubito + version du protocole. Lobby ≠ connexion : après l'invitation, le client démarre Mirror vers l'identité Steam de l'hôte. Steam initialisé une fois, callbacks à chaque image, arrêt propre. `steam_appid.txt` jamais livré.
+- Reprendre `HostAuthority`, `NetworkGameSession`, `DubitoNetworkManager` et `SteamLobbyService`. Suivre [ARCHITECTURE §5](../../../docs/ARCHITECTURE.md#5-pièges-steam-connus) pour distinguer l'entrée dans le salon Steam de la connexion Mirror. Le code de salon est le chemin vérifié avec l'App ID de test (D-66). Vérifier l'overlay séparément.
+- Pour la cible, utiliser les sections connexion, salon et résultat du [catalogue DA.7 v2](../../../docs/fiches/DA.7-inventaire-maquettes.md#écrans-et-états). D-155 décrit la sortie en cas de perte de l'hôte, D-170 le délai de connexion et D-156/D-172 le parcours de revanche. Le retour au salon déjà câblé dans le prototype sert à repérer les points d'intégration. La cible a deux actions distinctes, Revanche et Retour au salon.
 
 ## Vérification
 
 - Tests `C-PRV-*` sur les **vrais messages sérialisés** : un client ne reçoit aucune valeur hors de sa main et des révélations.
-- Tests de départ (`C-DEC-*`) avec plusieurs instances.
+- Tests de départ (`C-DEC-*`) et de parcours concernés avec plusieurs instances. Pour le réseau local, utiliser KCP sur `localhost` et Multiplayer Play Mode (D-61).
 - Steam : deux PC, deux comptes, deux réseaux (le propriétaire fait le test).
 - Puis `dubito-cross-review` (réseau et confidentialité sont toujours « importants »).

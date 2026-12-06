@@ -13,7 +13,7 @@ namespace Dubito.Protocol
         internal DecodeResult(IProtocolMessage message, string error) { Message = message; Error = error; }
     }
 
-    // V1: type:u8, wireVersion:i32, payload. BinaryWriter uses little endian.
+    // type:u8, wireVersion:i32, payload. BinaryWriter uses little endian.
     // Counts/IDs/enums/bools/cards use u8; null rank=0, null ID/active -1=255.
     // Strings: byteLength:u16 + strict UTF-8; GUID: .NET Guid.ToByteArray order.
     // Revisions:i64, remaining time:f64. No padding, extension fields or trailing bytes.
@@ -22,7 +22,7 @@ namespace Dubito.Protocol
         private enum MessageType : byte
         {
             Hello = 1, Command = 2, Ready = 3, Welcome = 4,
-            View = 5, CommandRejected = 6, VersionMismatch = 7, LobbyState = 8, JoinRefused = 9, TableEvent = 10
+            View = 5, CommandRejected = 6, VersionMismatch = 7, LobbyState = 8, JoinRefused = 9, TableEvent = 10, Leave = 11
         }
 
         public static byte[] Encode(IProtocolMessage message)
@@ -42,6 +42,8 @@ namespace Dubito.Protocol
                     writer.Write((byte)command.Kind); Cards(writer, command.Cards);
                     Rank(writer, command.AnnouncedRank);
                     break;
+                case LeaveMessage _:
+                    Header(writer, MessageType.Leave); break;
                 case ReadyMessage ready:
                     Header(writer, MessageType.Ready); writer.Write(ready.IsReady);
                     break;
@@ -97,7 +99,7 @@ namespace Dubito.Protocol
                 using var reader = new BinaryReader(stream, Check.Utf8, true);
                 var type = (MessageType)reader.ReadByte();
                 Check.EnumValue(type);
-                Check.Require(reader.ReadInt32() == ProtocolInfo.Version, "Unsupported wire version.");
+                Check.Require(reader.ReadInt32() == WireVersion(type), "Unsupported wire version.");
                 IProtocolMessage message;
                 switch (type)
                 {
@@ -106,6 +108,8 @@ namespace Dubito.Protocol
                     case MessageType.Command:
                         message = new CommandMessage(new Guid(Exact(reader, 16)), reader.ReadInt64(),
                             (CommandKind)reader.ReadByte(), ReadCards(reader, 4), ReadRank(reader)); break;
+                    case MessageType.Leave:
+                        message = new LeaveMessage(); break;
                     case MessageType.Ready:
                         message = new ReadyMessage(Bool(reader)); break;
                     case MessageType.Welcome:
@@ -145,7 +149,11 @@ namespace Dubito.Protocol
         }
 
         private static void Header(BinaryWriter writer, MessageType type)
-        { writer.Write((byte)type); writer.Write(ProtocolInfo.Version); }
+        { writer.Write((byte)type); writer.Write(WireVersion(type)); }
+
+        // Keep the handshake readable across versions so either peer can explain the mismatch.
+        private static int WireVersion(MessageType type) =>
+            type == MessageType.Hello || type == MessageType.VersionMismatch ? 1 : ProtocolInfo.Version;
         private static void Name(BinaryWriter writer, string value)
         {
             byte[] bytes = Check.Utf8.GetBytes(value);
@@ -243,13 +251,20 @@ namespace Dubito.Protocol
             {
                 var reveal = view.Revelation;
                 writer.Write((byte)reveal.AccusedPlayerId); writer.Write((byte)reveal.DoubterId);
-                writer.Write(reveal.IsAutomatic); Cards(writer, reveal.Cards);
+                Cards(writer, reveal.Cards);
                 writer.Write(reveal.IsDoubtCorrect); Id(writer, reveal.PileRecipientId);
             }
             Id(writer, view.PendingWinnerId); Id(writer, view.WinnerId);
             writer.Write((byte)view.OwnSkippedTurns); writer.Write(view.Revision);
             writer.Write((byte)view.AllowedActions.Count);
             foreach (var action in view.AllowedActions) writer.Write((byte)action);
+            writer.Write(view.Departure != null);
+            if (view.Departure != null)
+            {
+                writer.Write((byte)view.Departure.PlayerId);
+                writer.Write((byte)view.Departure.Reason);
+                writer.Write(view.Departure.IsHost);
+            }
         }
         private static PlayerView ReadView(BinaryReader reader)
         {
@@ -268,16 +283,19 @@ namespace Dubito.Protocol
             if (Bool(reader))
             {
                 int accused = reader.ReadByte(), doubter = reader.ReadByte();
-                bool automatic = Bool(reader); var cards = ReadCards(reader, 4);
-                reveal = RevelationView.Restore(accused, doubter, automatic, cards, Bool(reader), ReadId(reader));
+                var cards = ReadCards(reader, 4);
+                reveal = RevelationView.Restore(accused, doubter, cards, Bool(reader), ReadId(reader));
             }
             int? pending = ReadId(reader), winner = ReadId(reader);
             int skipped = reader.ReadByte(); long revision = reader.ReadInt64();
             int actionCount = Count(reader, 0, 3);
             var actions = new List<CommandKind>(actionCount);
             for (int i = 0; i < actionCount; i++) actions.Add((CommandKind)reader.ReadByte());
+            GameDeparture departure = null;
+            if (Bool(reader))
+                departure = new GameDeparture(reader.ReadByte(), (DepartureReason)reader.ReadByte(), Bool(reader));
             return PlayerView.Restore(player, hand, counts, order, pile, rank, play, active,
-                remaining, paused, phase, reveal, pending, winner, skipped, revision, actions);
+                remaining, paused, phase, reveal, pending, winner, skipped, revision, actions, departure);
         }
     }
 }

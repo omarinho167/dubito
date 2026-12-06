@@ -188,15 +188,15 @@ namespace Dubito.Tests.Networking
         public void LobbyDepartureCompactsProvisionalIdsAndRejectsLateJoin()
         {
             var host = new HostAuthority();
-            host.Join(9, new HelloMessage(1, "A")); host.Join(3, new HelloMessage(1, "B"));
-            host.Join(88, new HelloMessage(1, "C")); host.Disconnect(3);
+            host.Join(9, new HelloMessage(ProtocolInfo.Version, "A")); host.Join(3, new HelloMessage(ProtocolInfo.Version, "B"));
+            host.Join(88, new HelloMessage(ProtocolInfo.Version, "C")); host.Disconnect(3);
             var packets = host.StartGame(new GameConfig(2), new SystemRandomSource(2));
             var welcomes = packets.Select(p => (p.ConnectionId, Message: ProtocolCodec.Decode(p.Payload).Message))
                 .Where(p => p.Message is WelcomeMessage).ToArray();
             Assert.That(((WelcomeMessage)welcomes[0].Message).PlayerId, Is.Zero);
             Assert.That(welcomes[1].ConnectionId, Is.EqualTo(88));
             Assert.That(((WelcomeMessage)welcomes[1].Message).PlayerId, Is.EqualTo(1));
-            Assert.That(host.Join(10, new HelloMessage(1, "D")).Single().DisconnectAfterSend, Is.True);
+            Assert.That(host.Join(10, new HelloMessage(ProtocolInfo.Version, "D")).Single().DisconnectAfterSend, Is.True);
         }
 
         [Test]
@@ -255,17 +255,6 @@ namespace Dubito.Tests.Networking
             Assert.That(client.RemainingTurnSeconds, Is.EqualTo(45));
             w.Tick(2);
             Assert.That(client.RemainingTurnSeconds, Is.EqualTo(43));
-        }
-
-        [Test]
-        public void RevelationDepartureDoesNotRestartDeadlineAndLargeTickDoesNotChargeNextTurn()
-        {
-            var w = new Wire(4);
-            w.Play(); w.Active.Doubt(); w.Tick(3);
-            int other = w.Oracle.State.TurnOrder.First(id => id != w.Oracle.State.Revelation.AccusedPlayerId && id != w.Oracle.State.Revelation.DoubterId);
-            w.Disconnect(other); w.Tick(30);
-            Assert.That(w.Active.CurrentView.Phase, Is.EqualTo(GamePhase.Playing));
-            Assert.That(w.Active.RemainingTurnSeconds, Is.EqualTo(45));
         }
 
         [Test]
@@ -339,36 +328,6 @@ namespace Dubito.Tests.Networking
                 Assert.That(ProtocolTestData.ReachableCards(client.CurrentView).Overlaps(w.Oracle.State.RemovedCards), Is.False);
         }
 
-        [TestCase(TestName = "C-PRV-06 (flux hôte)")]
-        public void AutomaticRevelationOnPendingWinnerDepartureExposesOnlyFinalCards()
-        {
-            var w = new Wire();
-            int target = w.Oracle.State.TurnOrder[1];
-            int safety = 0;
-            while (w.Client(target).CurrentView.Hand.Count > 2)
-            {
-                Assert.That(++safety, Is.LessThan(50));
-                int count = w.Active.ControlledPlayerId == target ? Math.Min(4, w.Client(target).CurrentView.Hand.Count - 2) : 1;
-                w.Play(count); w.Active.Discard();
-            }
-            int next = w.Oracle.State.TurnOrder[(w.Oracle.State.TurnOrder.ToList().IndexOf(target) + 1) % 3];
-            if (w.Active.ControlledPlayerId == target) w.Tick(45);
-            else if (w.Active.ControlledPlayerId != next) { w.Play(); w.Active.Discard(); }
-            w.Play(4); w.Play(3);
-            Assert.That(w.Active.ControlledPlayerId, Is.EqualTo(target));
-            var final = w.Active.CurrentView.Hand.ToArray();
-            w.Play(2);
-            var earlier = w.Oracle.State.Pile.Except(final).ToArray();
-            Assert.That(w.Oracle.State.Pile.Count, Is.EqualTo(9));
-            w.Disconnect(target);
-            foreach (var client in w.Clients.Values)
-            {
-                Assert.That(client.CurrentView.Revelation.Cards, Is.EqualTo(final));
-                Assert.That(client.CurrentView.Revelation.IsAutomatic, Is.True);
-                Assert.That(ProtocolTestData.ReachableCards(client.CurrentView).Overlaps(earlier), Is.False);
-            }
-            w.Tick(4);
-            Assert.That(w.Oracle.State.Phase, Is.Not.EqualTo(GamePhase.Revelation));
-        }
+
     }
 }

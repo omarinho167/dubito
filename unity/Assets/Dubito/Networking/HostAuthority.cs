@@ -26,12 +26,15 @@ namespace Dubito.Networking
         readonly HashSet<int> ready = new HashSet<int>(); // connection ids marked "Prêt" in the lobby
         GameEngine engine;
         double revelationElapsed;
+        long nextMatchRevision;
         int hostConnectionId = -1;
         public int PlayerCount => players.Count;
         public bool IsStarted => engine != null;
         // Host settings (UX §6.2), editable until the game starts.
         public int TurnSeconds { get; private set; } = 45;
         public int MaxPlayers { get; private set; } = 6;
+        public bool HasHostLeft { get; private set; }
+        public bool CanRematch => IsFinished && !HasHostLeft && PlayerCount >= 2;
         public bool IsFinished => engine != null && engine.State.Phase == GamePhase.Finished;
         // UX §6.2: at least 2 players and everyone ready; the host's own "Lancer" counts as ready.
         public bool CanStart => !IsStarted && PlayerCount >= 2 &&
@@ -55,16 +58,33 @@ namespace Dubito.Networking
         public IReadOnlyList<OutgoingPacket> StartGame(IRandomSource random) =>
             StartGame(new GameConfig(PlayerCount, TurnSeconds), random);
 
-        // "Revanche" (UX §5): everyone goes back to the same lobby, readiness reset.
+        public IReadOnlyList<OutgoingPacket> Rematch(IRandomSource random)
+        {
+            if (!CanRematch) return Array.Empty<OutgoingPacket>();
+            ResetMatch();
+            return StartGame(random);
+        }
+
         public IReadOnlyList<OutgoingPacket> ReturnToLobby()
         {
-            if (!IsStarted) return Array.Empty<OutgoingPacket>();
+            if (!IsFinished || HasHostLeft) return Array.Empty<OutgoingPacket>();
+            ResetMatch();
+            return LobbyPackets();
+        }
+
+        void ResetMatch()
+        {
+            // Commands delayed across matches must still fail their revision check.
+            nextMatchRevision = engine.State.Revision + 1;
             engine = null;
             revelationElapsed = 0;
             ready.Clear();
-            // Players who left during the game are gone: make IDs dense again for GameSetup.
+            CompactSeats();
+        }
+
+        void CompactSeats()
+        {
             for (int i = 0; i < players.Count; i++) seats[players[i].ConnectionId] = i;
-            return LobbyPackets();
         }
 
         public IReadOnlyList<OutgoingPacket> Join(int connectionId, HelloMessage hello)
@@ -87,7 +107,8 @@ namespace Dubito.Networking
         {
             if (IsStarted || PlayerCount < 2) throw new InvalidOperationException("At least two lobby players required.");
             if (config == null || config.PlayerCount != PlayerCount) throw new ArgumentException("Lobby/config count mismatch.", nameof(config));
-            engine = new GameEngine(GameSetup.Create(config, random));
+            int? host = seats.TryGetValue(hostConnectionId, out int idOfHost) ? (int?)idOfHost : null;
+            engine = new GameEngine(GameSetup.Create(config, random), host, nextMatchRevision);
             var names = new Dictionary<int, string>();
             foreach (var player in players)
             {
@@ -104,21 +125,31 @@ namespace Dubito.Networking
             return packets;
         }
 
-        public IReadOnlyList<OutgoingPacket> Receive(int connectionId, byte[] bytes)
+        public IReadOnlyList<OutgoingPacket> Receive(int connectionId, byte[] bytes, double elapsedSeconds = 0)
         {
-            if (bytes == null || bytes.Length > ProtocolInfo.MaxMessageBytes) return Close(connectionId);
             var decoded = ProtocolCodec.Decode(bytes);
-            if (!decoded.Success) return Close(connectionId);
+            if (decoded.Message is LeaveMessage && seats.ContainsKey(connectionId)) return Leave(connectionId);
+
+            // Charge the elapsed turn time before an arriving command. A departure
+            // observed while a revelation is pending stops it immediately.
+            var timePackets = elapsedSeconds == 0 ? Array.Empty<OutgoingPacket>() : Tick(elapsedSeconds);
+            var response = decoded.Success ? ReceiveMessage(connectionId, decoded.Message) : Close(connectionId);
+            return timePackets.Count == 0 ? response : timePackets.Concat(response).ToArray();
+        }
+
+        IReadOnlyList<OutgoingPacket> ReceiveMessage(int connectionId, IProtocolMessage message)
+        {
             if (!seats.TryGetValue(connectionId, out int id))
-                return decoded.Message is HelloMessage hello ? Join(connectionId, hello) : Close(connectionId);
+                return message is HelloMessage hello ? Join(connectionId, hello) : Close(connectionId);
             if (engine == null)
             {
-                if (!(decoded.Message is ReadyMessage readiness)) return Close(connectionId);
+                if (nextMatchRevision > 0 && message is CommandMessage) return Array.Empty<OutgoingPacket>();
+                if (!(message is ReadyMessage readiness)) return Close(connectionId);
                 if (readiness.IsReady) ready.Add(connectionId); else ready.Remove(connectionId);
                 return LobbyPackets();
             }
-            if (decoded.Message is ReadyMessage) return Array.Empty<OutgoingPacket>(); // late click, harmless
-            if (!(decoded.Message is CommandMessage command)) return Close(connectionId);
+            if (message is ReadyMessage) return Array.Empty<OutgoingPacket>(); // late click, harmless
+            if (!(message is CommandMessage command)) return Close(connectionId);
             long revision = engine.State.Revision;
             var result = engine.Execute(id, command.ToGameCommand());
             if (result.Status == CommandStatus.Rejected)
@@ -145,25 +176,57 @@ namespace Dubito.Networking
             int active = engine.State.ActivePlayerId;
             engine.AdvanceTime(seconds);
             if (engine.State.Revision == revision) return Array.Empty<OutgoingPacket>();
-            var kind = engine.State.TurnOrder.Contains(active) ? TableEventKind.TurnSkipped : TableEventKind.Excluded;
-            return Announce(new TableEventMessage(kind, active), Changed(revision));
+            var departure = engine.State.Departure;
+            if (departure != null)
+            {
+                int connection = players.Single(p => seats[p.ConnectionId] == departure.PlayerId).ConnectionId;
+                // Send the excluded player a final view with their cause before closing their connection.
+                var packets = new List<OutgoingPacket>(Changed(revision));
+                RemoveConnection(connection);
+                if (!departure.IsHost) packets.Add(new OutgoingPacket(connection, null, true));
+                return packets;
+            }
+            var views = Changed(revision);
+            return IsFinished ? views : Announce(new TableEventMessage(TableEventKind.TurnSkipped, active), views);
         }
 
-        public IReadOnlyList<OutgoingPacket> Disconnect(int connectionId)
+        public IReadOnlyList<OutgoingPacket> Leave(int connectionId) =>
+            Depart(connectionId, DepartureReason.Voluntary, true);
+
+        public IReadOnlyList<OutgoingPacket> Disconnect(int connectionId) =>
+            Depart(connectionId, DepartureReason.Disconnected, false);
+
+        IReadOnlyList<OutgoingPacket> Depart(int connectionId, DepartureReason reason, bool close)
         {
             if (!seats.TryGetValue(connectionId, out int id)) return Array.Empty<OutgoingPacket>();
+            RemoveConnection(connectionId);
+
+            var packets = new List<OutgoingPacket>();
+            if (engine == null)
+            {
+                CompactSeats();
+                packets.AddRange(LobbyPackets());
+            }
+            else
+            {
+                long revision = engine.State.Revision;
+                engine.RemovePlayer(id, reason);
+                packets.AddRange(Changed(revision));
+                if (close && connectionId == hostConnectionId && engine.State.Revision != revision)
+                    packets.Add(ViewPacket(connectionId, id));
+            }
+
+            if (close && connectionId != hostConnectionId)
+                packets.Add(new OutgoingPacket(connectionId, null, true));
+            return packets;
+        }
+
+        void RemoveConnection(int connectionId)
+        {
             seats.Remove(connectionId);
             ready.Remove(connectionId);
             players.RemoveAll(p => p.ConnectionId == connectionId);
-            if (engine == null)
-            {
-                for (int i = 0; i < players.Count; i++) seats[players[i].ConnectionId] = i;
-                return LobbyPackets();
-            }
-            long revision = engine.State.Revision;
-            engine.RemovePlayer(id);
-            // RULES §7: everyone still at the table is told who left, then gets the new views.
-            return Announce(new TableEventMessage(TableEventKind.Left, id), Changed(revision));
+            if (connectionId == hostConnectionId) HasHostLeft = true;
         }
 
         // The event goes to every connected player first, so it is shown with the view that follows.
@@ -179,7 +242,6 @@ namespace Dubito.Networking
         IReadOnlyList<OutgoingPacket> Changed(long previousRevision)
         {
             if (engine.State.Revision == previousRevision) return Array.Empty<OutgoingPacket>();
-            // A departure during an existing revelation does not restart its deadline.
             if (engine.State.Phase != GamePhase.Revelation) revelationElapsed = 0;
             var packets = new List<OutgoingPacket>();
             foreach (var player in players) packets.Add(ViewPacket(player.ConnectionId, seats[player.ConnectionId]));

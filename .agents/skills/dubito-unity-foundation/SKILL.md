@@ -23,9 +23,9 @@ Le découpage et ses interdits sont dans `docs/ARCHITECTURE.md` §2 et §6. Ce s
 ## Fichiers .meta, scènes et prefabs
 
 - Un asset et son `.meta` vont ensemble. Le GUID d'un asset existant ne change jamais.
-- Déplacer ou renommer dans Unity (éditeur, MCP, `AssetDatabase.MoveAsset`). Si on déplace un fichier hors Unity, déplacer aussi son `.meta`.
+- Déplacer ou renommer dans Unity (`AssetDatabase.MoveAsset`, via l'éditeur ou Unity CLI). Si on déplace un fichier hors Unity, déplacer aussi son `.meta`.
 - Nouveaux assets : laisser Unity créer le `.meta`. Ne jamais supprimer un `.meta` pour « réparer ».
-- YAML des scènes et prefabs : **lecture autorisée pour diagnostiquer, modification interdite à la main** (fileID, GUID, références de scripts, overrides). Passer par Unity (`SerializedObject`, `PrefabUtility`, MCP) puis sauvegarder.
+- Inspecter le YAML des scènes et prefabs au besoin. Modifier par l'API Unity (`SerializedObject`, `PrefabUtility`) et sauvegarder, en suivant `dubito-unity-editor`.
 - Éditables à la main : scripts `.cs`, `.asmdef`, `.uss`, `.uxml`, `manifest.json` (avec accord si ça change une version).
 
 ## Git

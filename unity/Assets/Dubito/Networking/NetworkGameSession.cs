@@ -17,6 +17,7 @@ namespace Dubito.Networking
         public IReadOnlyDictionary<int, string> PlayerNames { get; private set; } = new Dictionary<int, string>();
         public PlayerView CurrentView { get; private set; }
         public bool IsReady => CurrentView != null;
+        public string HostName { get; private set; }
         public double RemainingTurnSeconds => CurrentView == null ? 0 :
             CurrentView.IsTimerPaused ? CurrentView.RemainingTurnSeconds :
             Math.Max(0, CurrentView.RemainingTurnSeconds - Math.Max(0, clock() - receivedAt));
@@ -44,9 +45,10 @@ namespace Dubito.Networking
             {
                 case VersionMismatchMessage mismatch: VersionMismatch?.Invoke(mismatch.ExpectedVersion); return;
                 case JoinRefusedMessage refused: JoinRefused?.Invoke(refused.Reason); return;
-                case WelcomeMessage welcome when !welcomed:
+                case WelcomeMessage welcome when !welcomed || CurrentView?.Phase == GamePhase.Finished:
                     if (welcome.ProtocolVersion != ProtocolInfo.Version) { VersionMismatch?.Invoke(welcome.ProtocolVersion); return; }
                     Lobby = null;
+                    CurrentView = null;
                     ControlledPlayerId = welcome.PlayerId;
                     SeatOrder = welcome.SeatOrder;
                     PlayerNames = welcome.PlayerNames;
@@ -70,6 +72,8 @@ namespace Dubito.Networking
                     ControlledPlayerId = -1;
                     SeatOrder = Array.Empty<int>();
                     Lobby = lobby;
+                    foreach (var player in lobby.Players)
+                        if (player.PlayerId == lobby.HostPlayerId) HostName = player.PlayerName;
                     LobbyChanged?.Invoke(lobby);
                     return;
                 default: ProtocolError?.Invoke("Message inattendu de l'hôte."); return;
@@ -82,6 +86,8 @@ namespace Dubito.Networking
             if (Lobby == null) return;
             send(ProtocolCodec.Encode(new ReadyMessage(isReady)));
         }
+
+        public void Leave() => send(ProtocolCodec.Encode(new LeaveMessage()));
 
         public void Play(IReadOnlyList<Card> cards, CardRank announcedRank) => Send(CommandKind.Play, cards, announcedRank);
         public void Doubt() => Send(CommandKind.Doubt);

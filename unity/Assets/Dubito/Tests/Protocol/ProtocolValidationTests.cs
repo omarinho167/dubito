@@ -12,11 +12,11 @@ namespace Dubito.Tests.Protocol
     public class ProtocolValidationTests
     {
         // Independent wire writer deliberately bypasses all production constructors.
-        private static byte[] Packet(byte type, Action<BinaryWriter> payload, int wireVersion = 1)
+        private static byte[] Packet(byte type, Action<BinaryWriter> payload, int? wireVersion = null)
         {
             using var stream = new MemoryStream();
             using var w = new BinaryWriter(stream, Encoding.UTF8, true);
-            w.Write(type); w.Write(wireVersion); payload(w); w.Flush();
+            w.Write(type); w.Write(wireVersion ?? (type == 1 || type == 7 ? 1 : 2)); payload(w); w.Flush();
             return stream.ToArray();
         }
         private static void Bytes(BinaryWriter w, byte[] bytes) { w.Write((byte)bytes.Length); w.Write(bytes); }
@@ -40,11 +40,17 @@ namespace Dubito.Tests.Protocol
             internal byte[] Announcement = { 0, 1, 1 };
             internal byte Active = 0, Paused = 0, Phase = 0, RevealFlag = 0;
             internal double Time = 45;
-            internal byte Accused = 0, Doubter = 1, Automatic = 0, Correct = 0, Recipient = 0;
+            internal byte Accused = 0, Doubter = 1, Correct = 0, Recipient = 0;
             internal byte[] RevealCards = { 3 };
             internal byte Pending = 255, Winner = 255, Skipped = 0;
             internal long Revision = 0;
             internal byte[] Actions = { 0 };
+            internal byte DepartureFlag = 0, Departed = 1, Reason = 2, IsHost = 0;
+            internal void Stop()
+            {
+                Phase = 2; Paused = 1; Active = 255; Order = new byte[] { 0 }; Counts[1] = 0;
+                Actions = Array.Empty<byte>(); DepartureFlag = 1;
+            }
             internal byte[] Encode() => Packet(5, w =>
             {
                 w.Write(Player); Bytes(w, Hand); Bytes(w, Counts); Bytes(w, Order);
@@ -53,10 +59,12 @@ namespace Dubito.Tests.Protocol
                 w.Write(Active); w.Write(Time); w.Write(Paused); w.Write(Phase); w.Write(RevealFlag);
                 if (RevealFlag != 0)
                 {
-                    w.Write(Accused); w.Write(Doubter); w.Write(Automatic); Bytes(w, RevealCards);
+                    w.Write(Accused); w.Write(Doubter); Bytes(w, RevealCards);
                     w.Write(Correct); w.Write(Recipient);
                 }
                 w.Write(Pending); w.Write(Winner); w.Write(Skipped); w.Write(Revision); Bytes(w, Actions);
+                w.Write(DepartureFlag);
+                if (DepartureFlag != 0) { w.Write(Departed); w.Write(Reason); w.Write(IsHost); }
             });
         }
         private static byte[] View(Action<WireView> change)
@@ -70,7 +78,7 @@ namespace Dubito.Tests.Protocol
             yield return Bad("Empty", Array.Empty<byte>());
             yield return Bad("Over16KiB", new byte[ProtocolInfo.MaxMessageBytes + 1]);
             yield return Bad("UnknownType", Packet(255, _ => { }));
-            yield return Bad("UnknownWireVersion", Packet(3, w => w.Write((byte)1), 2));
+            yield return Bad("UnknownWireVersion", Packet(3, w => w.Write((byte)1), 1));
             yield return Bad("ZeroWireVersion", Packet(3, w => w.Write((byte)1), 0));
             yield return Bad("NegativeWireVersion", Packet(3, w => w.Write((byte)1), -1));
             yield return Bad("TrailingBytes", Packet(3, w => { w.Write((byte)1); w.Write((byte)0); }));
@@ -128,8 +136,13 @@ namespace Dubito.Tests.Protocol
             yield return Bad("ViewRevealAccused", View(v => { v.RevealFlag = 1; v.Accused = 2; }));
             yield return Bad("ViewRevealDoubter", View(v => { v.RevealFlag = 1; v.Doubter = 2; }));
             yield return Bad("ViewRevealRecipient", View(v => { v.RevealFlag = 1; v.Recipient = 2; }));
-            yield return Bad("ViewRevealAutomaticFlag", View(v => { v.RevealFlag = 1; v.Automatic = 2; }));
             yield return Bad("ViewRevealVerdictFlag", View(v => { v.RevealFlag = 1; v.Correct = 2; }));
+            yield return Bad("ViewDepartureFlag", View(v => v.DepartureFlag = 2));
+            yield return Bad("ViewDepartureInvalidPlayer", View(v => { v.Stop(); v.Departed = 2; }));
+            yield return Bad("ViewDepartureInvalidReason", View(v => { v.Stop(); v.Reason = 4; }));
+            yield return Bad("ViewDepartureHostFlag", View(v => { v.Stop(); v.IsHost = 2; }));
+            yield return Bad("ViewDepartureWithWinner", View(v => { v.Stop(); v.Winner = 0; }));
+            yield return Bad("ViewDepartureWhilePlaying", View(v => v.DepartureFlag = 1));
             yield return Bad("ViewPendingWinner", View(v => v.Pending = 2));
             yield return Bad("ViewWinner", View(v => v.Winner = 2));
             yield return Bad("ViewSkippedTurns", View(v => v.Skipped = 3));

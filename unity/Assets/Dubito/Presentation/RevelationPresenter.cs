@@ -43,14 +43,7 @@ namespace Dubito.Presentation
                 if (IsPlaying) Stop();
                 return;
             }
-            if (IsPlaying)
-            {
-                // Same revelation republished (e.g. a departure, RULES §7): keep the timing, update
-                // who picks up the pile and the wording; the verdict itself never changes.
-                revelation = view.Revelation;
-                ApplyOutcome(view, seatOrder);
-                return;
-            }
+            if (IsPlaying) return;
 
             finished = onFinished;
             revelation = view.Revelation;
@@ -78,19 +71,19 @@ namespace Dubito.Presentation
             EnsureCanvas();
             verdict.text = RevelationScript.Verdict(revelation);
             verdict.color = revelation.IsDoubtCorrect ? new Color(1f, .42f, .36f) : new Color(.55f, .95f, .6f);
-            ApplyOutcome(view, seatOrder);
+            ApplyOutcome(seatOrder);
             canvas.SetActive(false);
             Animate();
         }
 
         // Pile destination and outcome text come from Core's RevelationView.PileRecipientId.
-        void ApplyOutcome(PlayerView view, IReadOnlyList<int> seatOrder)
+        void ApplyOutcome(IReadOnlyList<int> seatOrder)
         {
             Vector3 pile = cards.PileCenter;
             int? picker = RevelationScript.PickerId(revelation);
             Vector3 target = picker.HasValue ? SeatPosition(seatOrder, picker.Value) : pile + faceUp * new Vector3(1.2f, 0f, 0f);
             slideOffset = Vector3.ProjectOnPlane(target - pile, Vector3.up) * 0.65f;
-            outcome.text = RevelationScript.Outcome(revelation, pileCount, view.PendingWinnerId);
+            outcome.text = RevelationScript.Outcome(revelation, pileCount);
         }
 
         void Update()

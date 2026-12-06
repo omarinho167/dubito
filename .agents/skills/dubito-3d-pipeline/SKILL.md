@@ -5,7 +5,7 @@ description: Chaîne complète d'un modèle 3D de Dubito, de l'image Nano Banana
 
 # Chaîne 3D de Dubito (image → Meshy → Blender → Unity)
 
-Décisions : D-81, D-104, D-111 à D-118. Contenu attendu : `docs/ASSETS.md`. Ce skill dit **comment** ; les choix de style restent dans ASSETS et la DA (`dubito-art-direction`).
+Lire la fiche 3D de l'étape et les décisions qu'elle cite. Le contenu et le style sont dans `docs/ASSETS.md`. Pour le juge v3, partir de la [fiche 3D.1](../../../docs/fiches/3D.1-juge.md), de la [fiche de raccord manchette](../../../docs/fiches/3D.1-juge-manchettes.md) et de l'état d'intégration dans la ROADMAP.
 
 ## 0. Choisir la méthode (avant toute image)
 
@@ -52,9 +52,13 @@ python tools/meshy/meshy_api.py rig art/<x>/meshy/task-rig.json <task_id_multi> 
 
 `check` (1 crédit) dit si le modèle est riggable (bras écartés, debout, de face). `rig` (5 crédits) : `include_fingers: true`, squelette `unity_humanoid` (Avatar Humanoid direct), marche et course en bonus. Ensuite `dubito-character-import`.
 
-**Tester les doigts dans Unity, par les muscles Humanoid** (`art/characters/juge-v3/unity_finger_test.cs` : import Humanoid dans un dossier de test, poing et index pointé, captures) et non en tournant les os dans Blender : les axes d'un rig importé y sont faciles à rater, et un faux échec a coûté deux tâches Codex (D-124). Les poids Meshy du juge v3 sont bons à -0,7 de flexion ; à -1, les bouts de doigts traversent la paume. Les poses de mains se font donc en clips de muscles Humanoid dans Unity.
+**Tester les doigts dans Unity par les muscles Humanoid** (`art/characters/juge-v3/unity_finger_test.cs`, D-124). Vérifier l'Avatar, le poing, l'index et la prise du paquet sur le modèle à livrer. Une rotation locale arbitraire dans Blender a faussé le diagnostic initial des poids. Pour le juge v3, utiliser les clips de muscles Humanoid et la plage de flexion de D-124.
+
+Pour le raccord greffé de D-126, rouvrir la [fiche manchettes](../../../docs/fiches/3D.1-juge-manchettes.md) et les scripts de `art/characters/juge-v3/greffe/`. Contrôler le raccord peau, manchette et revers aux angles et gestes de la fiche. Pour vérifier le paquet, passer au prefab réimporté et à une partie en Play avec `dubito-character-import`.
 
 ## 4. Finition Blender
+
+Appliquer la réduction et la cuisson ci-dessous aux objets prévus dans leur fiche. Pour le juge v3, appliquer le choix de maillage et de textures D-122. Mesurer le coût avec six juges en jeu avant de proposer un autre budget.
 
 Scripts réutilisables dans `art/props/scripts/` (lancés en ligne de commande, `--factory-startup --python-exit-code 1`) :
 

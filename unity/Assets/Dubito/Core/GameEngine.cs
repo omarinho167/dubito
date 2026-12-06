@@ -9,11 +9,15 @@ namespace Dubito.Core
     {
         private readonly HashSet<(int PlayerId, Guid CommandId)> processed =
             new HashSet<(int, Guid)>();
+        private readonly int? hostPlayerId;
         public GameState State { get; private set; }
 
-        public GameEngine(GameState initialState)
+        public GameEngine(GameState initialState, int? hostPlayerId = null, long? initialRevision = null)
         {
             State = initialState ?? throw new ArgumentNullException(nameof(initialState));
+            this.hostPlayerId = hostPlayerId;
+            if (initialRevision.HasValue)
+                State = new GameState(initialState) { Revision = initialRevision.Value };
         }
 
         public CommandResult Execute(int playerId, GameCommand command)
@@ -70,27 +74,18 @@ namespace Dubito.Core
             if (State.Phase != GamePhase.Revelation) return Result(CommandError.NoRevelation);
             var next = new GameState(State);
             var reveal = next.Revelation;
-            int? winner = reveal.IsDoubtCorrect ? null : next.PendingWinnerId;
-            int recipient = reveal.IsAutomatic ? -1 :
-                (reveal.IsDoubtCorrect ? reveal.AccusedPlayerId : reveal.DoubterId);
-            if (recipient < 0 || next.MutablePendingDepartures.Contains(recipient))
-                next.MutableRemovedCards.AddRange(next.Pile);
-            else next.MutableHands[recipient].AddRange(next.Pile);
-            int active = reveal.IsAutomatic || reveal.IsDoubtCorrect
-                ? reveal.DoubterId : NextPlayer(next, reveal.DoubterId);
-            next.PendingWinnerId = null;
+            bool correct = reveal.IsDoubtCorrect;
+            int? winner = correct ? null : next.PendingWinnerId;
+            int recipient = correct ? reveal.AccusedPlayerId : reveal.DoubterId;
+            next.MutableHands[recipient].AddRange(next.Pile);
             ClearRound(next);
-            next.Phase = GamePhase.Playing;
-            // Find the next surviving seat before removing seats from the ring.
-            while (next.MutablePendingDepartures.Contains(active) &&
-                   next.PendingDepartures.Count < next.TurnOrder.Count)
-                active = NextPlayer(next, active);
-            foreach (int player in next.PendingDepartures) RemoveSeat(next, player);
-            next.MutablePendingDepartures.Clear();
             if (winner.HasValue) Finish(next, winner.Value);
-            else if (next.TurnOrder.Count == 1) Finish(next, next.TurnOrder[0]);
-            else if (next.TurnOrder.Count == 0) FinishWithoutWinner(next);
-            else Activate(next, active);
+            else
+            {
+                next.PendingWinnerId = null;
+                next.Phase = GamePhase.Playing;
+                Activate(next, correct ? reveal.DoubterId : NextPlayer(next, reveal.DoubterId));
+            }
             Publish(next);
             return Result(CommandError.None);
         }
@@ -113,13 +108,8 @@ namespace Dubito.Core
                 next.MutableSkippedTurns[player]++;
                 if (next.LastPlay != null && next.LastPlay.RespondentId == player)
                     next.LastPlay = next.LastPlay.CloseDoubtWindow();
-                if (next.PendingWinnerId.HasValue)
-                {
-                    int winner = next.PendingWinnerId.Value;
-                    if (next.SkippedTurns[player] >= 2) RemoveSeat(next, player);
-                    Finish(next, winner);
-                }
-                else if (next.SkippedTurns[player] >= 2) Depart(next, player);
+                if (next.PendingWinnerId.HasValue) Finish(next, next.PendingWinnerId.Value);
+                else if (next.SkippedTurns[player] >= 2) Depart(next, player, DepartureReason.Inactivity);
                 else Activate(next, NextPlayer(next, player));
             }
             if (next.Phase == GamePhase.Playing) next.RemainingTurnSeconds -= seconds;
@@ -129,67 +119,28 @@ namespace Dubito.Core
             return Result(CommandError.None);
         }
 
-        // Authenticated host event, not a player command. During revelation the
-        // departure is recorded without allowing it to override the verdict.
-        public CommandResult RemovePlayer(int playerId)
+        // A departure is an authenticated host event, ordered with gameplay commands.
+        public CommandResult RemovePlayer(int playerId, DepartureReason reason = DepartureReason.Disconnected)
         {
             if (State.Phase == GamePhase.Finished) return Result(CommandError.GameFinished);
-            if (!State.MutableTurnOrder.Contains(playerId) || State.MutablePendingDepartures.Contains(playerId))
-                return Result(CommandError.PlayerNotInGame);
+            if (!State.MutableTurnOrder.Contains(playerId)) return Result(CommandError.PlayerNotInGame);
             var next = new GameState(State);
-            if (next.Phase == GamePhase.Revelation)
-                next.MutablePendingDepartures.Add(playerId);
-            else if (next.PendingWinnerId == playerId)
-            {
-                next.MutablePendingDepartures.Add(playerId);
-                next.Revelation = new DoubtRevelation(next.LastPlay, next.LastPlay.RespondentId, true);
-                next.LastPlay = next.LastPlay.CloseDoubtWindow();
-                next.Phase = GamePhase.Revelation;
-            }
-            else Depart(next, playerId);
+            Depart(next, playerId, reason);
             Publish(next);
             return Result(CommandError.None);
         }
 
-        // Host departure ends the session without evaluating any pending verdict.
-        public CommandResult StopGame()
+        private void Depart(GameState state, int player, DepartureReason reason)
         {
-            if (State.Phase == GamePhase.Finished) return Result(CommandError.GameFinished);
-            var next = new GameState(State);
-            foreach (int player in next.PendingDepartures) RemoveSeat(next, player);
-            next.MutablePendingDepartures.Clear();
-            FinishWithoutWinner(next);
-            Publish(next);
-            return Result(CommandError.None);
-        }
-
-        private static void Depart(GameState s, int player)
-        {
-            int following = NextPlayer(s, player);
-            bool wasActive = s.ActivePlayerId == player;
-            int? winner = wasActive ? s.PendingWinnerId : null;
-            if (s.LastPlay != null && (wasActive || s.LastPlay.PlayerId == player || s.LastPlay.RespondentId == player))
-                s.LastPlay = s.LastPlay.CloseDoubtWindow();
-            RemoveSeat(s, player);
-            if (winner.HasValue) Finish(s, winner.Value);
-            else if (s.TurnOrder.Count == 1) Finish(s, s.TurnOrder[0]);
-            else if (wasActive) Activate(s, following);
-        }
-
-        private static void RemoveSeat(GameState s, int player)
-        {
-            s.MutableRemovedCards.AddRange(s.Hands[player]);
-            s.MutableHands[player].Clear();
-            s.MutableTurnOrder.Remove(player);
-        }
-
-        private static void FinishWithoutWinner(GameState s)
-        {
-            s.Revelation = null;
-            s.WinnerId = null;
-            s.PendingWinnerId = null;
-            s.Phase = GamePhase.Finished;
-            if (s.LastPlay != null) s.LastPlay = s.LastPlay.CloseDoubtWindow();
+            state.MutableRemovedCards.AddRange(state.Hands[player]);
+            state.MutableHands[player].Clear();
+            state.MutableTurnOrder.Remove(player);
+            state.Departure = new GameDeparture(player, reason, player == hostPlayerId);
+            state.ActivePlayerId = -1;
+            state.Revelation = null;
+            state.PendingWinnerId = null;
+            state.Phase = GamePhase.Finished;
+            if (state.LastPlay != null) state.LastPlay = state.LastPlay.CloseDoubtWindow();
         }
 
         private CommandError Validate(int playerId, GameCommand c)

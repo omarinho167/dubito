@@ -77,6 +77,16 @@ namespace Dubito.Protocol
                 EnumValue(kind);
                 Require(actions.Add(kind), "Duplicate allowed action.");
             }
+            if (view.Departure != null)
+            {
+                Id(view.Departure.PlayerId, count);
+                EnumValue(view.Departure.Reason);
+                Require(view.Phase == GamePhase.Finished && view.IsTimerPaused && view.ActivePlayerId == -1 &&
+                    !view.PendingWinnerId.HasValue && !view.WinnerId.HasValue && view.Revelation == null &&
+                    !seen.Contains(view.Departure.PlayerId) && view.CardCounts[view.Departure.PlayerId] == 0 &&
+                    view.AllowedActions.Count == 0,
+                    "Invalid departure result.");
+            }
             if (view.LastAnnouncement != null)
             {
                 Id(view.LastAnnouncement.PlayerId, count);

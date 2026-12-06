@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using Dubito.Core;
 
 namespace Dubito.Presentation
@@ -21,26 +20,16 @@ namespace Dubito.Presentation
         // "MENSONGE" when at least one revealed card is not the round rank (RULES §4.2).
         public static string Verdict(RevelationView revelation) => revelation.IsDoubtCorrect ? "MENSONGE" : "VÉRITÉ";
 
-        // Who picks up the pile, as computed by Core (departures and confirmed victory included).
         public static int? PickerId(RevelationView revelation) => revelation.PileRecipientId;
 
-        public static string Outcome(RevelationView revelation, int pileCount, int? pendingWinnerId)
+        public static string Outcome(RevelationView revelation, int pileCount)
         {
             string accused = CardNames.PlayerName(revelation.AccusedPlayerId);
-            if (revelation.IsAutomatic)
-                return revelation.IsDoubtCorrect
-                    ? $"{accused} avait menti : sa victoire est annulée, le tas est retiré"
-                    : $"{accused} avait dit vrai : victoire confirmée";
             string pile = CardNames.CardCount(pileCount);
+            if (revelation.IsDoubtCorrect) return $"{accused} a menti et ramasse le tas ({pile})";
+            if (!revelation.PileRecipientId.HasValue) return $"{accused} a dit vrai : victoire confirmée";
             string doubter = CardNames.PlayerName(revelation.DoubterId);
-            if (revelation.IsDoubtCorrect)
-                return revelation.PileRecipientId.HasValue
-                    ? $"{accused} a menti et ramasse le tas ({pile})"
-                    : $"{accused} a menti et est parti : le tas est retiré";
-            if (revelation.PileRecipientId.HasValue) return $"{accused} a dit vrai : {doubter} ramasse le tas ({pile})";
-            return pendingWinnerId != revelation.AccusedPlayerId
-                ? $"{accused} a dit vrai et {doubter} est parti : le tas est retiré"
-                : $"{accused} a dit vrai : victoire confirmée";
+            return $"{accused} a dit vrai : {doubter} ramasse le tas ({pile})";
         }
     }
 
@@ -63,47 +52,40 @@ namespace Dubito.Presentation
         // What happened when a timer tick changed the game, comparing the view before and after.
         public static string AfterTimeout(PlayerView before, PlayerView after)
         {
-            if (before == null || before.Phase != GamePhase.Playing) return "";
-            // Only time passes in a tick: a new revision while playing is always a timeout (RULES §5),
-            // even when it confirms a pending victory and ends the game.
+            if (before == null || before.Phase != GamePhase.Playing || after.Phase == GamePhase.Finished) return "";
             int skipped = before.ActivePlayerId;
             string name = CardNames.PlayerName(skipped);
-            if (!Contains(after.TurnOrder, skipped))
-                return $"Temps écoulé : {name} est exclu (2 tours sautés)";
             string message = $"Temps écoulé : tour de {name} sauté";
             // UX §5: warn at the first skipped turn, by name (the seat shown may change right after).
-            if (after.PlayerId == skipped && after.OwnSkippedTurns == 1 && after.Phase != GamePhase.Finished)
+            if (after.PlayerId == skipped && after.OwnSkippedTurns == 1)
                 message += $". Encore un et {name} sera exclu";
             return message;
         }
 
-        // Online (step 3.5): events announced by the host. `me` is the reader's player id.
-        public static string ForEvent(Dubito.Protocol.TableEventKind kind, int playerId, int me)
+        public static string ForSkippedTurn(int playerId, int me) =>
+            playerId == me && !PlayerVoice.HotSeat
+                ? "Temps écoulé : ton tour est sauté. Encore un et tu seras exclu"
+                : $"Temps écoulé : tour de {CardNames.PlayerName(playerId)} sauté";
+
+        public static string ResultTitle(PlayerView view)
         {
-            bool mine = playerId == me && !PlayerVoice.HotSeat;
-            string name = CardNames.PlayerName(playerId);
-            switch (kind)
-            {
-                // A skipped turn that does not exclude is always the first one in a row (RULES §5).
-                case Dubito.Protocol.TableEventKind.TurnSkipped:
-                    return mine ? "Temps écoulé : ton tour est sauté. Encore un et tu seras exclu"
-                        : $"Temps écoulé : tour de {name} sauté";
-                case Dubito.Protocol.TableEventKind.Excluded:
-                    return mine ? "Temps écoulé : tu es exclu (2 tours sautés)" : $"Temps écoulé : {name} est exclu (2 tours sautés)";
-                case Dubito.Protocol.TableEventKind.Left:
-                    return $"{name} a quitté la partie";
-                default: return "";
-            }
+            if (view.Phase != GamePhase.Finished) return "";
+            return view.WinnerId.HasValue
+                ? $"{CardNames.PlayerName(view.WinnerId.Value)} gagne !" : "Partie interrompue";
         }
 
-        public static string Winner(PlayerView view) =>
-            view.Phase == GamePhase.Finished && view.WinnerId.HasValue
-                ? $"{CardNames.PlayerName(view.WinnerId.Value)} gagne !" : view.Phase == GamePhase.Finished ? "Partie terminée" : "";
-
-        static bool Contains(IReadOnlyList<int> list, int value)
+        public static string DepartureCause(PlayerView view)
         {
-            for (int i = 0; i < list.Count; i++) if (list[i] == value) return true;
-            return false;
+            var departure = view.Departure;
+            if (departure == null) return "";
+            string name = CardNames.PlayerName(departure.PlayerId);
+            switch (departure.Reason)
+            {
+                case DepartureReason.Voluntary: return $"{name} a quitté la partie.";
+                case DepartureReason.Disconnected: return $"{name} a perdu la connexion.";
+                case DepartureReason.Inactivity: return $"{name} a été exclu pour inactivité.";
+                default: return "";
+            }
         }
     }
 }

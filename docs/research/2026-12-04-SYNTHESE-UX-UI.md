@@ -2,6 +2,8 @@
 
 Que retenir des huit recherches du 4 décembre pour concevoir les écrans, les parcours et les maquettes de Dubito ? Qu'est-ce qui confirme l'existant, et qu'est-ce que le propriétaire doit trancher ?
 
+Pour appliquer cette synthèse après la revue visuelle, lire les décisions D-174 à D-187 et la [reprise de DA.7](../reprise-DA.7.md). Le plein écran commun D-186 remplace la présentation du doute en vue assise proposée ici.
+
 ## Corpus
 
 | Abréviation | Recherche |
@@ -42,7 +44,7 @@ Elles précisent UX, ASSETS et les fiches sans contredire RULES ni une décision
 1. **Rythme** : aucune transition hors révélation au-delà d'une seconde. Révélation bornée à environ 2,5 s jusqu'au verdict, plus environ 1 s pour le trajet du tas. Les réactions des personnages jouent en parallèle et aucune réplique ne bloque le jeu (CMR 7, AF 10, AS 8).
 2. **« À qui le tour » sur trois canaux** : lumière animée sur le siège, texte au pupitre qui nomme l'actif, son seulement quand on devient actif. Jamais une couleur ou un halo seuls (HUD 2, CMR 6).
 3. **Couleur jamais seule** : le nom accompagne toujours la couleur du siège. Remplacer la sarcelle de `SeatPalette.cs`, confondue avec le vert en tritanopie (ACC 4, AS 11).
-4. **Tailles mesurées sur capture** : 18 px minimum de hauteur de corps à 1080p pour tout texte utile, 20 px pour les petits libellés, 24 px ou plus pour l'annonce, le chrono, les boutons et les noms ; indice de carte et badge ×N à 28 px à 1080p, 19 px à 720p (ACC 1, HUD 8, CMR 2). Relève les 17 px de la fiche 5.1.
+4. **Tailles mesurées sur capture** : 18 px minimum de hauteur de corps à 1080p pour tout texte utile, 20 px pour les petits libellés, 24 px ou plus pour l'annonce, le chrono, les boutons et les noms ; indice de carte et badge ×N à 28 px à 1080p (ACC 1, HUD 8, CMR 2). Relève les 17 px de la fiche 5.1. Résolution de revue selon [D-174](../DECISIONS.md#2026-12-03--reprise-de-la-conception-visuelle).
 5. **Contraste des commandes** : le contour des boutons porte la forme (3:1 contre le pupitre), puisque les fonds Douter et Défausser ne s'en détachent qu'à 1,5–1,7:1. Ce point s'inscrit dans la retouche des contours de D-151 (ACC 3).
 6. **Commandes** : déclenchement au relâchement, une seule commande en vol, attente graduée (150 ms, 1 s, puis reprise de l'état après environ 5 s), raison toujours donnée pour un bouton grisé. Tableau des 11 états de bouton dans AF 9 (AF 5–9).
 7. **Confirmation de Défausser** : elle nomme la conséquence (« Retirer les 7 cartes »), n'a pas de validation par défaut, ne se valide pas avec Entrée, ignore un clic dans les 250 ms qui suivent l'ouverture (AF 3).

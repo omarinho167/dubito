@@ -87,14 +87,15 @@ namespace Dubito.Tests.Protocol
         }
         internal static IEnumerable<IProtocolMessage> Messages()
         {
-            yield return new HelloMessage(1, "Élise 🂡");
-            yield return new HelloMessage(17, new string('é', 32)); // negotiation payload, wire version remains 1
+            yield return new HelloMessage(ProtocolInfo.Version, "Élise 🂡");
+            yield return new HelloMessage(17, new string('é', 32)); // negotiation payload, handshake header remains stable
             yield return new CommandMessage(CommandId, 1234567890123, CommandKind.Play,
                 Deck.CreateStandard().Take(4), CardRank.King);
             yield return new CommandMessage(CommandId, 0, CommandKind.Doubt);
             yield return new CommandMessage(CommandId, 4, CommandKind.Discard);
+            yield return new LeaveMessage();
             yield return new ReadyMessage(true); yield return new ReadyMessage(false);
-            yield return new WelcomeMessage(1, 2, new Dictionary<int, string> { [2] = "B", [0] = "A" }, new[] { 2, 0 });
+            yield return new WelcomeMessage(ProtocolInfo.Version, 2, new Dictionary<int, string> { [2] = "B", [0] = "A" }, new[] { 2, 0 });
             foreach (CommandError error in Enum.GetValues(typeof(CommandError)))
                 yield return new CommandRejectedMessage(CommandId, error);
             yield return new VersionMismatchMessage(12);
@@ -109,6 +110,8 @@ namespace Dubito.Tests.Protocol
             yield return new ViewMessage(PlayerView.Create(e.State, e.State.ActivePlayerId));
             Send(e, CommandKind.Doubt);
             yield return new ViewMessage(PlayerView.Create(e.State, e.State.ActivePlayerId));
+            e.RemovePlayer(e.State.ActivePlayerId, DepartureReason.Voluntary);
+            yield return new ViewMessage(PlayerView.Create(e.State, 0));
         }
     }
 }

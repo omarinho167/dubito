@@ -35,7 +35,7 @@ namespace Dubito.Tests
 
             Assert.That(RevelationScript.Verdict(view.Revelation), Is.EqualTo("MENSONGE"));
             Assert.That(RevelationScript.PickerId(view.Revelation), Is.EqualTo(liar));
-            Assert.That(RevelationScript.Outcome(view.Revelation, view.PileCount, view.PendingWinnerId),
+            Assert.That(RevelationScript.Outcome(view.Revelation, view.PileCount),
                 Is.EqualTo($"{CardNames.PlayerName(liar)} a menti et ramasse le tas (1 carte)"));
         }
 
@@ -48,7 +48,7 @@ namespace Dubito.Tests
 
             Assert.That(RevelationScript.Verdict(view.Revelation), Is.EqualTo("VÉRITÉ"));
             Assert.That(RevelationScript.PickerId(view.Revelation), Is.EqualTo(view.Revelation.DoubterId));
-            StringAssert.Contains("ramasse le tas", RevelationScript.Outcome(view.Revelation, view.PileCount, view.PendingWinnerId));
+            StringAssert.Contains("ramasse le tas", RevelationScript.Outcome(view.Revelation, view.PileCount));
         }
 
         [Test]
@@ -103,11 +103,23 @@ namespace Dubito.Tests
         }
 
         [Test]
+        public void StoppedGameShowsWhoLeftWithoutAWinner()
+        {
+            var session = NewSession();
+            int player = session.ControlledPlayerId;
+            session.RemovePlayer(player);
+
+            Assert.That(TableMessageText.ResultTitle(session.CurrentView), Is.EqualTo("Partie interrompue"));
+            Assert.That(TableMessageText.DepartureCause(session.CurrentView),
+                Is.EqualTo($"{CardNames.PlayerName(player)} a perdu la connexion."));
+        }
+
+        [Test]
         public void NoBannerOrWinnerAtTheStart()
         {
             var view = NewSession().CurrentView;
             Assert.That(TableMessageText.PendingVictory(view), Is.Empty);
-            Assert.That(TableMessageText.Winner(view), Is.Empty);
+            Assert.That(TableMessageText.ResultTitle(view), Is.Empty);
         }
     }
 }

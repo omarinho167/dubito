@@ -41,11 +41,11 @@ namespace Dubito.Tests.Core
                 v.LastAnnouncement.PlayerId, v.LastAnnouncement.CardCount, v.LastAnnouncement.AnnouncedRank);
             var r = v.Revelation;
             var reveal = r == null ? null : RevelationView.Restore(r.AccusedPlayerId, r.DoubterId,
-                r.IsAutomatic, r.Cards, r.IsDoubtCorrect, r.PileRecipientId);
+                r.Cards, r.IsDoubtCorrect, r.PileRecipientId);
             return PlayerView.Restore(v.PlayerId, v.Hand, v.CardCounts, v.TurnOrder,
                 v.PileCount, v.RoundRank, play, v.ActivePlayerId, v.RemainingTurnSeconds,
                 v.IsTimerPaused, v.Phase, reveal, v.PendingWinnerId, v.WinnerId,
-                v.OwnSkippedTurns, v.Revision, v.AllowedActions);
+                v.OwnSkippedTurns, v.Revision, v.AllowedActions, v.Departure);
         }
 
         [TestCase(2)] [TestCase(3)] [TestCase(6)]
@@ -75,7 +75,7 @@ namespace Dubito.Tests.Core
             Assert.That(e.Execute(e.State.ActivePlayerId, new GameCommand(Guid.NewGuid(), e.State.Revision,
                 CommandKind.Doubt)).Error, Is.EqualTo(CommandError.None)); Check();
             Assert.That(e.ResolveRevelation(e.State.Revision).Error, Is.EqualTo(CommandError.None)); Check();
-            Assert.That(e.StopGame().Error, Is.EqualTo(CommandError.None)); Check();
+            Assert.That(e.RemovePlayer(0).Error, Is.EqualTo(CommandError.None)); Check();
         }
 
         [Test]
@@ -85,7 +85,7 @@ namespace Dubito.Tests.Core
             var counts = new[] { 1, 0 };
             var order = new[] { 1, 0 };
             var actions = new[] { CommandKind.Discard };
-            var reveal = RevelationView.Restore(0, 1, true, hand, true, 1);
+            var reveal = RevelationView.Restore(0, 1, hand, true, 1);
             var v = PlayerView.Restore(0, hand, counts, order, 12, CardRank.Two,
                 PlayAnnouncement.Restore(1, 3, CardRank.Queen), 1, 12.5, false,
                 GamePhase.Finished, reveal, 0, 1, 2, 456, actions);

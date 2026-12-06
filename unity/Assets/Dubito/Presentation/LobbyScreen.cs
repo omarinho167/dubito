@@ -31,6 +31,7 @@ namespace Dubito.Presentation
             network.Disconnected += OnDisconnected;
             table.LeaveRequested += Leave;
             table.NetworkRematchRequested += network.Rematch;
+            table.NetworkLobbyRequested += network.ReturnToLobby;
             table.Suspend();
         }
 
@@ -44,6 +45,11 @@ namespace Dubito.Presentation
 
         void Leave()
         {
+            if (!localMode && network.Session?.IsReady == true)
+            {
+                network.LeaveMatch();
+                return;
+            }
             if (!localMode) network.StopSession();
             localMode = false;
             tableBound = false;
@@ -64,15 +70,16 @@ namespace Dubito.Presentation
             bool inGame = localMode || session?.IsReady == true;
             if (session?.IsReady == true && !tableBound)
             {
-                table.UseNetworkSession(session, network.IsHosting);
+                table.UseNetworkSession(session);
                 tableBound = true;
             }
             else if (session?.IsReady != true && tableBound)
             {
-                table.Suspend(); // "Revanche": back to the lobby
+                table.Suspend();
                 tableBound = false;
             }
 
+            if (session?.IsReady == true) table.SetNetworkResultActions(network.CanRematch, network.CanReturnToLobby);
             canvas.SetActive(!inGame);
             if (inGame) return;
 
@@ -299,7 +306,11 @@ namespace Dubito.Presentation
             if (table != null)
             {
                 table.LeaveRequested -= Leave;
-                if (network != null) table.NetworkRematchRequested -= network.Rematch;
+                if (network != null)
+                {
+                    table.NetworkRematchRequested -= network.Rematch;
+                    table.NetworkLobbyRequested -= network.ReturnToLobby;
+                }
             }
         }
     }

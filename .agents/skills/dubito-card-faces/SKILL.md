@@ -1,11 +1,11 @@
 ---
 name: dubito-card-faces
-description: Génère par script les 52 faces et le dos des cartes de Dubito (images PNG lisibles, valeurs françaises A à R) et les importe dans Unity avec les bons réglages. À utiliser pour créer, modifier ou régénérer l'apparence des cartes.
+description: Génère et vérifie les faces et le dos des cartes du tribunal, avec les figures J, Q, K illustrées et le dos au sceau. À utiliser pour régénérer les PNG, modifier les références et contrôler leur import Unity.
 ---
 
 # Faces des cartes
 
-Décision : D-42. Contenu attendu : `docs/ASSETS.md` §1 (ligne « Faces des cartes »). Les règles n'utilisent que la valeur (RULES §1) : la couleur est décorative.
+Contenu attendu dans [ASSETS §1](../../../docs/ASSETS.md#1-phase-2--table-jouable-greybox). Pour les valeurs et leur affichage, suivre [RULES §1](../../../docs/RULES.md#1-résumé), D-102 et D-112. Les textes en jeu passent par `Presentation/CardNames.cs`.
 
 ## Générateur
 
@@ -32,4 +32,4 @@ Le contenu (valeurs, placements, symboles, dos) est défini dans ASSETS §1. Mé
 ## Vérification
 
 - 53 fichiers, noms exacts, aucune face en double.
-- Planche-contact (toutes les faces sur une image) montrée au propriétaire, puis vue en jeu depuis un siège : `dubito-visual-review`.
+- Planche-contact et vue en jeu depuis un siège avec un groupe et une révélation. Appliquer les seuils pour les indices et badges du [catalogue DA.7](../../../docs/fiches/DA.7-inventaire-maquettes.md#conventions-de-lecture-et-contrôles-communs) via `dubito-visual-review`.

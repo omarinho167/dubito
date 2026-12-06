@@ -123,7 +123,6 @@ namespace Dubito.Tests.Core
                 Assert.That(v.Revelation.IsDoubtCorrect, Is.True);
                 Assert.That(v.Revelation.AccusedPlayerId, Is.EqualTo(1));
                 Assert.That(v.Revelation.DoubterId, Is.EqualTo(2));
-                Assert.That(v.Revelation.IsAutomatic, Is.False);
                 Assert.That(v.AllowedActions, Is.Empty);
             }
             CheckViews(e.State);
@@ -156,36 +155,13 @@ namespace Dubito.Tests.Core
                 Assert.That(ReachableCards(PlayerView.Create(e.State, p)).Overlaps(e.State.RemovedCards), Is.False);
         }
 
-        [TestCase(TestName = "C-PRV-06")]
-        public void DepartedPendingWinnerRevealsOnlyTwoOfNineCards()
-        {
-            var e = Game(4,
-                new[] { C(CardRank.Ace), C(CardRank.Two), C(CardRank.Three), C(CardRank.Four), C(CardRank.Five), C(CardRank.Queen) },
-                new[] { C(CardRank.Six), C(CardRank.Seven) },
-                new[] { C(CardRank.Eight), C(CardRank.Nine), C(CardRank.Ten), C(CardRank.Jack) });
-            Play(e, 0, CardRank.King, e.State.Hands[0].Take(4).ToArray());
-            Tick(e, 45); // J2 will empty its hand on the next cycle.
-            Play(e, 2, null, e.State.Hands[2].Take(2).ToArray());
-            Tick(e, 45); Play(e, 0, null, e.State.Hands[0].Take(1).ToArray());
-            var last = e.State.Hands[1].ToArray(); Play(e, 1, null, last);
-            Assert.That(e.State.Pile.Count, Is.EqualTo(9)); Leave(e, 1);
-            for (int p = 0; p < 4; p++)
-            {
-                var v = PlayerView.Create(e.State, p);
-                Assert.That(v.Revelation.Cards, Is.EqualTo(last));
-                Assert.That(v.Revelation.IsAutomatic, Is.True);
-                Assert.That(v.PendingWinnerId, Is.EqualTo(1));
-            }
-            CheckViews(e.State);
-        }
-
         [Test]
         public void RandomGamesPreserveViewPrivacyAndActionAgreement()
         {
             var random = new Random(160923);
             var seen = new HashSet<CommandKind>();
             int revelations = 0, departures = 0, timeouts = 0, steps = 0;
-            for (int game = 0; game < 100; game++)
+            for (int game = 0; game < 130; game++)
             {
                 var e = new GameEngine(GameSetup.Create(new GameConfig(2 + game % 5),
                     new SystemRandomSource(random.Next())));
@@ -194,11 +170,11 @@ namespace Dubito.Tests.Core
                     CheckViews(e.State); steps++;
                     var s = e.State;
                     int roll = random.Next(100);
-                    if (roll < 3) { Assert.That(e.StopGame().Error, Is.EqualTo(CommandError.None)); }
-                    else if (roll < 10 && s.TurnOrder.Any(p => !s.PendingDepartures.Contains(p)))
+                    if (roll < 3) { Assert.That(e.RemovePlayer(0).Error, Is.EqualTo(CommandError.None)); }
+                    else if (roll < 10)
                     {
-                        var seats = s.TurnOrder.Where(p => !s.PendingDepartures.Contains(p)).ToArray();
-                        Leave(e, seats[random.Next(seats.Length)]); departures++;
+                        var seats = s.TurnOrder;
+                        Leave(e, seats[random.Next(seats.Count)]); departures++;
                     }
                     else if (s.Phase == GamePhase.Revelation) { Resolve(e); revelations++; }
                     else if (roll < 30) { Tick(e, random.Next(1, 100)); timeouts++; }
@@ -235,9 +211,8 @@ namespace Dubito.Tests.Core
                     Assert.That(PlayerView.Create(e.State, p).Revelation.IsDoubtCorrect, Is.EqualTo(!honest));
                 Resolve(e); CheckViews(e.State); // continuation or winner
                 e = Pending(honest); Leave(e, 1); CheckViews(e.State);
-                Resolve(e); CheckViews(e.State); // automatic revelation outcome
             }
-            e = Open(); Doubt(e, 1); e.StopGame(); CheckViews(e.State);
+            e = Open(); Doubt(e, 1); e.RemovePlayer(0); CheckViews(e.State);
             Assert.That(PlayerView.Create(e.State, 0).Revelation, Is.Null);
             Assert.That(PlayerView.Create(e.State, 0).WinnerId, Is.Null);
         }

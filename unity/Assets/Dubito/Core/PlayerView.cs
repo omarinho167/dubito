@@ -23,7 +23,7 @@ namespace Dubito.Core
         public int? WinnerId { get; }
         // This player's consecutive skipped turns (RULES §5), for the exclusion warning (UX §5).
         public int OwnSkippedTurns { get; }
-        // Finished with WinnerId == null represents a session stopped without winner.
+        public GameDeparture Departure { get; }
         public long Revision { get; }
         public IReadOnlyList<CommandKind> AllowedActions { get; }
 
@@ -43,18 +43,20 @@ namespace Dubito.Core
             CardRank? roundRank, PlayAnnouncement lastAnnouncement, int activePlayerId,
             double remainingTurnSeconds, bool isTimerPaused, GamePhase phase,
             RevelationView revelation, int? pendingWinnerId, int? winnerId,
-            int ownSkippedTurns, long revision, IEnumerable<CommandKind> allowedActions)
+            int ownSkippedTurns, long revision, IEnumerable<CommandKind> allowedActions,
+            GameDeparture departure = null)
             => new PlayerView(playerId, hand, cardCounts, turnOrder, pileCount,
                 roundRank, lastAnnouncement, activePlayerId, remainingTurnSeconds,
                 isTimerPaused, phase, revelation, pendingWinnerId, winnerId,
-                ownSkippedTurns, revision, allowedActions);
+                ownSkippedTurns, revision, allowedActions, departure);
 
         private PlayerView(int playerId, IEnumerable<Card> hand,
             IEnumerable<int> cardCounts, IEnumerable<int> turnOrder, int pileCount,
             CardRank? roundRank, PlayAnnouncement lastAnnouncement, int activePlayerId,
             double remainingTurnSeconds, bool isTimerPaused, GamePhase phase,
             RevelationView revelation, int? pendingWinnerId, int? winnerId,
-            int ownSkippedTurns, long revision, IEnumerable<CommandKind> allowedActions)
+            int ownSkippedTurns, long revision, IEnumerable<CommandKind> allowedActions,
+            GameDeparture departure)
         {
             PlayerId = playerId;
             Hand = new List<Card>(hand).AsReadOnly();
@@ -70,6 +72,7 @@ namespace Dubito.Core
             Revelation = revelation;
             PendingWinnerId = pendingWinnerId;
             WinnerId = winnerId;
+            Departure = departure;
             OwnSkippedTurns = ownSkippedTurns;
             Revision = revision;
             AllowedActions = new List<CommandKind>(allowedActions).AsReadOnly();
@@ -94,6 +97,8 @@ namespace Dubito.Core
                 ? new RevelationView(state.Revelation, state) : null;
             PendingWinnerId = state.PendingWinnerId;
             WinnerId = state.WinnerId;
+            if (state.Departure != null)
+                Departure = new GameDeparture(state.Departure.PlayerId, state.Departure.Reason, state.Departure.IsHost);
             OwnSkippedTurns = state.SkippedTurns[playerId];
             Revision = state.Revision;
             var actions = new List<CommandKind>();
@@ -137,7 +142,6 @@ namespace Dubito.Core
     {
         public int AccusedPlayerId { get; }
         public int DoubterId { get; }
-        public bool IsAutomatic { get; }
         public IReadOnlyList<Card> Cards { get; }
         // All revealed cards and their verdict are public (RULES §4.2, UX §5).
         // Core knows the verdict when revelation starts; presentation controls its timing.
@@ -147,16 +151,15 @@ namespace Dubito.Core
         public int? PileRecipientId { get; }
 
         public static RevelationView Restore(int accusedPlayerId, int doubterId,
-            bool isAutomatic, IEnumerable<Card> cards, bool isDoubtCorrect, int? pileRecipientId)
-            => new RevelationView(accusedPlayerId, doubterId, isAutomatic, cards,
+            IEnumerable<Card> cards, bool isDoubtCorrect, int? pileRecipientId)
+            => new RevelationView(accusedPlayerId, doubterId, cards,
                 isDoubtCorrect, pileRecipientId);
 
-        private RevelationView(int accusedPlayerId, int doubterId, bool isAutomatic,
+        private RevelationView(int accusedPlayerId, int doubterId,
             IEnumerable<Card> cards, bool isDoubtCorrect, int? pileRecipientId)
         {
             AccusedPlayerId = accusedPlayerId;
             DoubterId = doubterId;
-            IsAutomatic = isAutomatic;
             Cards = new List<Card>(cards).AsReadOnly();
             IsDoubtCorrect = isDoubtCorrect;
             PileRecipientId = pileRecipientId;
@@ -166,7 +169,6 @@ namespace Dubito.Core
         {
             AccusedPlayerId = revelation.AccusedPlayerId;
             DoubterId = revelation.DoubterId;
-            IsAutomatic = revelation.IsAutomatic;
             Cards = new List<Card>(revelation.Cards).AsReadOnly();
             IsDoubtCorrect = revelation.IsDoubtCorrect;
             PileRecipientId = Recipient(revelation, state);
@@ -174,11 +176,8 @@ namespace Dubito.Core
 
         private static int? Recipient(DoubtRevelation revelation, GameState state)
         {
-            if (revelation.IsAutomatic) return null;
-            if (revelation.IsDoubtCorrect)
-                return state.MutablePendingDepartures.Contains(revelation.AccusedPlayerId) ? (int?)null : revelation.AccusedPlayerId;
-            if (state.PendingWinnerId == revelation.AccusedPlayerId) return null; // false doubt: victory confirmed
-            return state.MutablePendingDepartures.Contains(revelation.DoubterId) ? (int?)null : revelation.DoubterId;
+            if (revelation.IsDoubtCorrect) return revelation.AccusedPlayerId;
+            return state.PendingWinnerId == revelation.AccusedPlayerId ? (int?)null : revelation.DoubterId;
         }
     }
 }

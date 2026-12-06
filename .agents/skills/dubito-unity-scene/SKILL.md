@@ -1,30 +1,21 @@
 ---
 name: dubito-unity-scene
-description: Construit ou modifie la scène 3D de Dubito dans Unity URP - pièce greybox, table, sièges, lumière, matériaux URP/Lit, prefabs, organisation de la hiérarchie et performances. À utiliser pour créer la scène Table, placer des objets 3D ou régler l'éclairage et l'ambiance visuelle.
+description: Modifie la scène Table du tribunal de Dubito dans Unity URP, ses sièges, modèles, matériaux et lumières. À utiliser pour le décor jouable, ses prefabs, son générateur et les mesures de rendu.
 ---
 
 # Scène 3D dans Unity
 
-Contenu et dimensions : `docs/ASSETS.md` (§1 liste, §2 dimensions). Ce que le joueur voit : `docs/UX.md` §2. Pilotage de l'éditeur : `dubito-unity-editor`. Caméra et clics : `dubito-table-interaction`.
+Lire [ASSETS §2 et §5–7](../../../docs/ASSETS.md), [UX §2](../../../docs/UX.md#2-la-scène) et la fiche de l'étape. Pour une capture de référence DA.7, suivre D-173 et le catalogue avec `dubito-art-direction`. Pour piloter Unity, charger `dubito-unity-editor`.
 
 ## Organisation
 
-- Scènes dans `unity/Assets/Dubito/Scenes/` (`Table.unity` en phase 2). Assets du jeu dans `unity/Assets/Dubito/Art/<catégorie>/`.
-- Hiérarchie rangée sous des parents vides : `Room`, `Lighting`, `Table`, `Seats` (`Seat_0`…`Seat_5`), `Pile`, `UI`. Noms stables en anglais : le code les retrouve.
-- Tout objet répété (siège, carte, mannequin) est un **prefab** ; la scène ne contient que des instances.
-- Les sièges sont placés **par code** à partir du nombre de joueurs (cercle régulier, rayon `ASSETS §2`), jamais à la main pour 2, 3… 6.
-- Le visuel n'a aucune logique de jeu : il affiche une `PlayerView` (ARCHITECTURE §2).
+- Le menu **Dubito → Build Table Scene** lance `DubitoTableSceneBuilder`. `DubitoCourtroomBuilder` assemble le tribunal depuis `Art/Decor/salle-layout.json` et les prefabs et modèles de `Art/`. Pour une retouche qui doit survivre à la reconstruction, modifier la source que lit le générateur et vérifier le résultat reconstruit.
+- La disposition des sièges dépend du nombre de joueurs via `TableSeating` et `SeatLayout`. Préserver le repérage depuis la caméra de chaque siège. Confier le regard et le pupitre à `dubito-table-interaction`.
+- En mètres, conserver des origines et ancrages cohérents pour la table, les chaises et les modèles. Utiliser les primitives du greybox pour les essais de volume.
 
-## Greybox
+## Lumière et matières
 
-- Formes simples Unity (Cube, Cylinder, Plane) ou modèles Blender simples (`blender-model-from-reference`, `blender-to-unity`).
-- Un matériau **URP/Lit** par rôle, couleurs unies, peu nombreux : `M_Floor`, `M_Wall`, `M_TableFelt`, `M_TableWood`, `M_Seat`, `M_SeatColor_<n>`. Couleurs de siège bien distinctes (6), jamais l'information par la couleur seule (UX §8).
-- Échelle réelle en mètres, objets posés au sol (y = 0), pivots logiques (centre de la table au sol).
-
-## Lumière (D-45)
-
-- Une lumière principale chaude au-dessus de la table (Spot ou Point dans l'abat-jour), ombres douces activées ; la table est la zone la plus claire, les murs restent sombres.
-- Lumière ambiante faible (Environment Lighting), pas de soleil.
+- Partir du tribunal déjà assemblé et de la charte ASSETS §6–7. Vérifier depuis la Game View que l'éclairage laisse lire faces, noms, cartes et tas. Pour la couleur des sièges, suivre D-166 et UX §2. Vérifier dans la ROADMAP le statut de la passe 3D.5 avant de reprendre les variantes de veste.
 - Commencer en temps réel. Ne cuire l'éclairage (`lighting bake`) que si les mesures le justifient.
 - Post-traitement léger dans le Volume global (tonemapping, un peu de vignette) ; pas d'effets lourds tant que la lisibilité n'est pas validée.
 - Les guides du plugin Unity (`using-unity`, URP/post-processing) peuvent aider : vérifier qu'ils s'appliquent à Unity 6.3 et à URP 17.3.

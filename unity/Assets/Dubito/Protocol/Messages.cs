@@ -7,7 +7,7 @@ namespace Dubito.Protocol
 {
     public static class ProtocolInfo
     {
-        public const int Version = 1;
+        public const int Version = 2;
         public const int MaxMessageBytes = 16 * 1024;
         public const int MaxPlayerNameCharacters = 32;
         public const int MaxPlayerNameBytes = 128;
@@ -62,6 +62,9 @@ namespace Dubito.Protocol
 
         public GameCommand ToGameCommand() => new GameCommand(Id, ExpectedRevision, Kind, Cards, AnnouncedRank);
     }
+
+    // A voluntary departure is bound to the sending connection, like a command.
+    public sealed class LeaveMessage : IProtocolMessage { }
 
     public sealed class ReadyMessage : IProtocolMessage
     {
@@ -186,7 +189,7 @@ namespace Dubito.Protocol
     public enum JoinRefusal : byte { LobbyFull = 1, GameStarted = 2 }
 
     // Step 3.5 (UX §5, RULES §5 and §7): what happened at the table, announced by the host to everyone.
-    public enum TableEventKind : byte { TurnSkipped = 1, Excluded = 2, Left = 3 }
+    public enum TableEventKind : byte { TurnSkipped = 1 }
 
     public sealed class TableEventMessage : IProtocolMessage
     {

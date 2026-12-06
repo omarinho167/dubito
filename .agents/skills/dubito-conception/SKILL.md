@@ -11,7 +11,7 @@ Pourquoi : chaque erreur de cadrage coûte plus cher en production (crédits Mes
 
 Avant tout **nouvel outil, nouvelle technique ou choix de méthode** :
 
-1. Relire `docs/research/` (une recherche existe peut-être déjà) et `docs/DECISIONS.md`.
+1. Relire les décisions, la fiche et les recherches liées depuis la ROADMAP. Si le choix est déjà arbitré et que la tâche l'applique, reprendre ces sources. Relancer une recherche pour un choix nouveau ou une hypothèse à vérifier.
 2. Chercher sur Internet : **doc officielle et changelog d'abord** (paramètres exacts, nouveautés, dépréciations), puis forums et retours d'expérience **récents** (moins de 6 mois de préférence ; dater ce qu'on cite). Se méfier des comparatifs écrits par un vendeur.
 3. Écrire `docs/research/<AAAA-MM-JJ>-<SUJET>.md` : la question, ce qu'on retient (5 à 15 lignes), les options comparées, les points incertains à tester, **les sources en liens**. Pas de copie longue.
 
@@ -29,9 +29,15 @@ Fichier `docs/fiches/<étape>.md` (ex. `3D.1-juge.md`), une page au plus, d'apr�
 - **Critère de validation** chiffré ou observable, et comment il sera montré au propriétaire.
 - **Risques** connus et plan de repli.
 
-Le propriétaire valide la fiche par des questions à choix multiples (`dubito-ask-owner`) ; ses réponses vont dans DECISIONS. **Rien n'est produit ni payé avant.** La fiche sert ensuite de brief à Codex (avec AGENTS, les skills et le critère de fin).
+Le propriétaire valide la fiche par des questions à choix multiples (`dubito-ask-owner`). Sa validation couvre le périmètre et le coût annoncés. La fiche sert ensuite de brief à Codex avec AGENTS, les skills et le critère de fin.
 
-## 3. Pendant et après
+## Conception UX/UI de DA.7
 
-- Un écart avec la fiche (méthode, coût, taille) : s'arrêter et demander, ne pas improviser.
-- Ce qu'on apprend d'utile pour la suite va dans le skill concerné (ex. `dubito-3d-pipeline`), pas dans la fiche.
+- Utiliser la [synthèse du 4 décembre](../../../docs/research/2026-12-04-SYNTHESE-UX-UI.md) pour retrouver les recherches et les arbitrages. Une proposition issue d'une étude prend effet après validation dans DECISIONS et mise à jour de la source du comportement concerné.
+- Utiliser le [catalogue DA.7](../../../docs/fiches/DA.7-inventaire-maquettes.md) pour les états, leurs transitions, les points de vue et les gestes à tourner. Suivre D-168 et D-184 pour la revue visuelle. Faire trancher les choix d’interface avant de reprendre une maquette. Suivre le [plan de production](../../../docs/fiches/DA.7-inventaire-maquettes.md#ordre-de-production) avec `dubito-art-direction`.
+- Séparer les preuves demandées par la [fiche DA.7](../../../docs/fiches/DA.7-refonte-conceptuelle.md). La revue des maquettes valide la conception. Les interactions, le cadrage et la lisibilité en mouvement se vérifient ensuite en Play.
+
+## Pendant et après
+
+- Soumettre au propriétaire les écarts qui changent une décision validée, le périmètre, le coût ou le critère de fin. Résoudre directement les détails d'exécution couverts par la fiche.
+- Quand une nouvelle décision change le travail futur, vérifier si un skill conseille encore l'ancienne méthode. Corriger la consigne et pointer vers la décision, la fiche ou la recherche qui la justifie.

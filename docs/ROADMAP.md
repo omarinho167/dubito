@@ -67,7 +67,7 @@ Choisir le style avant le contenu de la V1 (D-67). Prompts et dépôt des images
 
 **Fin de phase** : style validé, et un personnage de ce style, animé, assis à la table dans Unity.
 
-- [ ] **DA.7 — Chantier actuel : conception complète de l’expérience joueur.** [Fiche et critère de fin](fiches/DA.7-refonte-conceptuelle.md), [inventaire des maquettes](fiches/DA.7-inventaire-maquettes.md). Étude UX et UI (D-152) : recherche faite et arbitrée le 4 décembre ([synthèse](research/2026-12-04-SYNTHESE-UX-UI.md), D-155 à D-167) ; pas de schémas (D-168) ; [catalogue v2](fiches/DA.7-inventaire-maquettes.md) validé (D-169) ; suite : lot 1 Flow. L’[affinage du premier lot Flow](../art/style/ui/da7/NOTES.md) attend la fin de l’étude.
+- [x] **DA.7 — Conception complète de l’expérience joueur.** [Fiche et critère de fin](fiches/DA.7-refonte-conceptuelle.md), [catalogue](fiches/DA.7-inventaire-maquettes.md) et [cinq maquettes de l’interface en partie validées](../art/style/ui/da7/NOTES.md#maquettes-de-linterface-en-partie-validées) (D-183 à D-187). Relecture croisée faite, départ qui arrête la partie (D-189 à D-194). Suite selon la [reprise](reprise-DA.7.md). *(2026-12-06)*
 
 ## Phase 3D : production de la 3D du jeu (D-109)
 
@@ -85,7 +85,7 @@ Produire le contenu 3D de la vue cible (D-93) selon ASSETS §5–7, avant l'anim
 
 ## Phase 5 : V1 jouable
 
-- [ ] 5.1 Menus, écran Règles, options (volume, sensibilité, réduction des animations), messages d'erreur (`UX §6`).
+- [ ] 5.1 Interface en partie, menus, écran Règles, options (volume, sensibilité, réduction des animations) et messages d’erreur ([UX](UX.md), [références DA.7](../art/style/ui/da7/NOTES.md#maquettes-de-linterface-en-partie-validées)).
   - 2026-12-01 : habillage du prototype Unity validé sur image (D-130 à D-137). La suite de l’interface se prépare dans la fiche DA.7 ci-dessus.
 - [ ] 5.2 Sons simples (`UX §7`).
 - [ ] 5.3 Personnages stylisés simples (placeholders) aux places.

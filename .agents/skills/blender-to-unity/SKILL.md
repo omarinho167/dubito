@@ -41,6 +41,8 @@ Personnage riggé (Humanoid, animations, assis) : suivre aussi `dubito-character
 
 ## Budgets de départ (à mesurer en jeu, avec les 6 sièges occupés)
 
+Appliquer d'abord le budget de la fiche de l'asset. Le juge v3 suit D-122 et la [fiche 3D.1](../../../docs/fiches/3D.1-juge.md). Les valeurs ci-dessous servent aux autres nouveaux assets quand leur fiche ne donne pas encore de mesure.
+
 | Élément | Triangles |
 |---|---:|
 | Personnage stylisé complet | 10 000 – 25 000 |

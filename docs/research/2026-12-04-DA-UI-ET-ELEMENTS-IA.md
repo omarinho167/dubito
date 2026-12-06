@@ -85,7 +85,7 @@ Recherche du 3 au 4 décembre 2026 (sources en anglais et en français, D-154). 
 
    Référence : `05-doute-maintien.png` avec le rôle « style et matières seulement ». En 2K, avec le nom et l'identifiant Flow notés dans `PROMPTS.md`. Sources : [Schmid 2026], [Google 7 conseils 2025], [DeepMind guide], [Unity AI UI 2026].
 6. **Détourage.** Fond vert retiré par script, car la palette de Dubito ne contient pas de vert. Mais le laiton et le vernis peuvent refléter le vert. Pour ces matières, générer sur un gris neutre moyen et découper avec le **masque géométrique du script** : un rectangle arrondi suffit pour tout le pupitre. Garder un alpha progressif sur les bords, et non un seuil dur comme pour les autocollants de Schmid, car l'interface se pose sur une scène 3D. Ce point est une déduction à tester. Sources : [Schmid 2026], [Unity uGUI].
-7. **Résolution et import.** Générer en 2K (4K réservé à Ultra, voir recherche Flow du 27 novembre), recadrer la matière, réduire à environ 2 fois la taille d'affichage en 1080p, regrouper en Sprite Atlas. Fond de bouton : *Tiled* si le grain doit rester à l'échelle, *Sliced* si les bordures sont peintes. Vérifier en 1080p et en 720p (note de `da7/NOTES.md`). Sources : [Unity uGUI], [Unity 9-slice], [Unity Card Shark 2021].
+7. **Résolution et import.** Générer en 2K (4K réservé à Ultra, voir recherche Flow du 27 novembre), recadrer la matière, réduire à environ 2 fois la taille d'affichage en 1080p, regrouper en Sprite Atlas. Fond de bouton : *Tiled* si le grain doit rester à l'échelle, *Sliced* si les bordures sont peintes. Vérifier à la résolution de revue D-174. Sources : [Unity uGUI], [Unity 9-slice], [Unity Card Shark 2021].
 8. **Ornement jamais sous le texte.** Le grain du bois et les fibres du parchemin restent faibles dans la zone du libellé. Les filets de laiton restent au bord. Le contraste du texte ivoire sur noyer sombre et sur bordeaux est à mesurer : viser au moins 4,5:1, à confirmer par un test. Une matière correspond à une fonction et ne sert jamais à décorer ailleurs, pour qu'on ne confonde pas un décor avec un bouton. Sources : [Furniss 2014], [GAG formatage], [Beastieball 2024].
 9. **Spectral reste la police**, à tester pour les chiffres. Les recommandations d'accessibilité préfèrent un sans-serif pour les textes courts. Pentiment montre qu'une police d'ambiance passe avec une base lisible. Tester Spectral à 18 et 24 px sur les trois matières, surtout pour « 31 s », « ×N » et « 7 cartes ». Si les chiffres déçoivent, ajouter un chiffrage plus simple pour les compteurs, et plus tard une option « police simple ». Sources : [GAG formatage], [GAG taille], [Lettermatic Pentiment]. À arbitrer : **D-130 / D-135**, seulement si le test échoue.
 10. **Un petit kit de composants, écrit à un seul endroit** (ASSETS §8, règle 1 d'AGENTS). Il comprend :
@@ -103,7 +103,7 @@ Recherche du 3 au 4 décembre 2026 (sources en anglais et en français, D-154). 
     2. Générer 4 à 5 matières isolées : parchemin, noyer, bordeaux, laiton, ivoire de la jauge.
     3. Créer par script les formes 9-slice et le bouton maître.
     4. Monter le pupitre dans Unity avec les états du moteur.
-    5. Faire la capture 1080p et 720p que valide le propriétaire.
+    5. Préparer la capture à la résolution de revue D-174 pour la validation du propriétaire.
 
     Sources : [SpriteCook 2026], [Framesprite 2026], [Unity AI UI 2026].
 

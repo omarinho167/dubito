@@ -45,11 +45,11 @@ namespace Dubito.Tests.Protocol
         [Test]
         public void WireHeaderAndGuidLayoutAreStableLittleEndian()
         {
-            Assert.That(ProtocolInfo.Version, Is.EqualTo(1));
-            Assert.That(ProtocolCodec.Encode(new ReadyMessage(true)), Is.EqualTo(new byte[] { 3, 1, 0, 0, 0, 1 }));
+            Assert.That(ProtocolInfo.Version, Is.EqualTo(2));
+            Assert.That(ProtocolCodec.Encode(new ReadyMessage(true)), Is.EqualTo(new byte[] { 3, 2, 0, 0, 0, 1 }));
             byte[] bytes = ProtocolCodec.Encode(new CommandMessage(ProtocolTestData.CommandId,
                 0x0102030405060708, CommandKind.Play, new[] { new Card(CardRank.King, CardSuit.Spades) }, CardRank.King));
-            Assert.That(bytes.Take(5), Is.EqualTo(new byte[] { 2, 1, 0, 0, 0 }));
+            Assert.That(bytes.Take(5), Is.EqualTo(new byte[] { 2, 2, 0, 0, 0 }));
             Assert.That(bytes.Skip(5).Take(16), Is.EqualTo(ProtocolTestData.CommandId.ToByteArray()));
             Assert.That(bytes.Skip(21).Take(8), Is.EqualTo(new byte[] { 8, 7, 6, 5, 4, 3, 2, 1 }));
             Assert.That(bytes.Skip(29), Is.EqualTo(new byte[] { 0, 1, 51, 13 }));
@@ -65,7 +65,7 @@ namespace Dubito.Tests.Protocol
             Assert.Throws<NotSupportedException>(() => ((IList<Card>)command.Cards).Clear());
             var names = new Dictionary<int, string> { [0] = "A", [1] = "B" };
             var seats = new[] { 1, 0 };
-            var welcome = new WelcomeMessage(1, 0, names, seats);
+            var welcome = new WelcomeMessage(ProtocolInfo.Version, 0, names, seats);
             names[0] = "Changed"; seats[0] = 0;
             Assert.That(welcome.PlayerNames[0], Is.EqualTo("A"));
             Assert.That(welcome.SeatOrder, Is.EqualTo(new[] { 1, 0 }));

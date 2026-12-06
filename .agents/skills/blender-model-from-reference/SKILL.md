@@ -1,18 +1,18 @@
 ---
 name: blender-model-from-reference
-description: Modélise un objet ou un personnage stylisé dans Blender (piloté par le MCP Blender et des scripts bpy) à partir d'images de référence fournies par le propriétaire, en comparant à chaque itération des rendus à la même vue que la référence. À utiliser quand le propriétaire donne des images et demande un modèle 3D, ou pour reprendre un modèle existant.
+description: Modélise à la main un asset stylisé de Dubito dans Blender à partir d'images validées. À utiliser pour construire ou retoucher un maillage en comparant les rendus aux vues de référence.
 ---
 
 # Modéliser depuis des références
 
-Pour Dubito : décor (table, chaises, cartes) et personnages **stylisés simples** (DECISIONS D-12). La 3D est faite par **Codex** dans Blender, sans générateur IA (D-38) ; Claude prépare le brief et vérifie. Pas d'asset externe sans accord (`AGENTS.md` règle 8).
+Pour une pièce faite à la main dans Blender, Codex modèle à partir du brief et des références validées. Choisir la méthode via `dubito-3d-pipeline` et la fiche de l'asset. D-104 et D-113 définissent la place de Meshy pour les assets détaillés du tribunal.
 
 ## 1. Lire les références
 
 - Lister les vues fournies (face, profil, dos, trois-quarts), les dimensions connues, ce qui est essentiel (silhouette, tête, mains, couleurs) et ce qui est **deviné** (faces cachées).
 - Une photo en perspective n'est pas un plan orthographique. Une vue de profil inventée ou générée par IA = proposition à faire valider si elle change le design.
 - S'il manque une vue indispensable, demander au propriétaire (choix multiples : « je devine », « tu fournis l'image », « je génère une proposition »).
-- Flux préféré (D-53) : Claude écrit au propriétaire un prompt d'image (Nano Banana Pro) par vue (face, profil, 3/4, fond uni gris clair, éclairage studio neutre, objet entier) ; le propriétaire génère les images et les dépose dans `art/<asset>/ref/`.
+- Si la fiche prévoit de compléter les vues avec Flow, passer par `dubito-art-direction` et conserver les références validées dans le dossier prévu par ASSETS.
 
 ## 2. Préparer la scène
 

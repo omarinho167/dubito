@@ -17,7 +17,8 @@ namespace Dubito.Networking
         [SerializeField] SteamLobbyService steamLobby;
         HostAuthority authority;
         readonly Dictionary<int, double> closing = new Dictionary<int, double>();
-        double lastTick;
+        const double DisconnectFlushSeconds = .25;
+        double lastTick, leaveDeadline, stopHostAt;
         string error;
         bool connected, stopping;
         public NetworkGameSession Session { get; private set; }
@@ -29,7 +30,8 @@ namespace Dubito.Networking
         public ulong SteamLobbyId => steamLobby != null ? steamLobby.LobbyId : 0;
         public int ConnectedPlayers => authority?.PlayerCount ?? 0;
         public bool CanStartMatch => IsHosting && authority != null && authority.CanStart;
-        public bool CanRematch => IsHosting && authority != null && authority.IsFinished;
+        public bool CanRematch => IsHosting && authority?.CanRematch == true;
+        public bool CanReturnToLobby => IsHosting && authority?.IsFinished == true && !authority.HasHostLeft;
         public int TurnSeconds => authority?.TurnSeconds ?? 45;
         public int MaxPlayers => authority?.MaxPlayers ?? 6;
         public string Status { get; private set; } = "Choisis un mode de jeu.";
@@ -173,16 +175,37 @@ namespace Dubito.Networking
             catch (ArgumentOutOfRangeException) { }
         }
 
-        // "Revanche": everyone back to the same lobby.
         public void Rematch()
         {
-            if (CanRematch) SendPackets(authority.ReturnToLobby());
+            if (CanRematch) SendPackets(authority.Rematch(new SystemRandomSource()));
+        }
+
+        public void ReturnToLobby()
+        {
+            if (CanReturnToLobby) SendPackets(authority.ReturnToLobby());
+        }
+
+        public void LeaveMatch()
+        {
+            if (leaveDeadline != 0 || stopHostAt != 0) return;
+            if (IsHosting && authority != null)
+            {
+                SendPackets(authority.Leave(NetworkConnection.LocalConnectionId));
+                ScheduleHostStop();
+            }
+            else if (Session?.IsReady == true)
+            {
+                leaveDeadline = Time.realtimeSinceStartupAsDouble + 2;
+                Session.Leave();
+            }
+            else StopSession();
         }
 
         public void StopSession()
         {
             if (stopping) return;
             stopping = true;
+            leaveDeadline = stopHostAt = 0;
             try
             {
                 steamLobby?.LeaveLobby();
@@ -235,15 +258,17 @@ namespace Dubito.Networking
         void OnPacket(NetworkConnectionToClient connection, DubitoPacket packet)
         {
             if (closing.ContainsKey(connection.connectionId)) return;
-            // Charge elapsed host time BEFORE processing the arriving intention (RULES §8).
-            AdvanceHostClock();
-            SendPackets(authority.Receive(connection.connectionId, packet.Payload));
+            SendPackets(authority.Receive(connection.connectionId, packet.Payload, TakeHostElapsed()));
+            if (authority?.HasHostLeft == true) ScheduleHostStop();
         }
 
         public override void OnServerDisconnect(NetworkConnectionToClient connection)
         {
-            AdvanceHostClock();
-            if (authority != null) SendPackets(authority.Disconnect(connection.connectionId));
+            if (!stopping && authority != null)
+            {
+                SendPackets(authority.Disconnect(connection.connectionId));
+                if (authority?.HasHostLeft == true) ScheduleHostStop();
+            }
             closing.Remove(connection.connectionId);
             base.OnServerDisconnect(connection);
         }
@@ -251,10 +276,27 @@ namespace Dubito.Networking
         public override void Update()
         {
             base.Update();
-            if (!NetworkServer.active || authority == null) return;
+            double now = Time.realtimeSinceStartupAsDouble;
+            if (leaveDeadline != 0 && now >= leaveDeadline)
+            {
+                FinishSession(null);
+                return;
+            }
+            if (!NetworkServer.active)
+            {
+                string notice = DepartureNotice(Session);
+                if (notice != null) FinishSession(notice);
+                return;
+            }
+            if (authority == null) return;
+            if (stopHostAt != 0 && now >= stopHostAt)
+            {
+                FinishSession(DepartureNotice(Session));
+                return;
+            }
             AdvanceHostClock();
             foreach (int id in new List<int>(closing.Keys))
-                if (Time.realtimeSinceStartupAsDouble >= closing[id])
+                if (now >= closing[id])
                 {
                     closing.Remove(id);
                     if (NetworkServer.connections.TryGetValue(id, out var connection)) connection.Disconnect();
@@ -263,10 +305,23 @@ namespace Dubito.Networking
 
         void AdvanceHostClock()
         {
-            if (!NetworkServer.active || authority == null) return;
+            if (!NetworkServer.active || authority == null || stopHostAt != 0) return;
+            SendPackets(authority.Tick(TakeHostElapsed()));
+            if (authority?.HasHostLeft == true) ScheduleHostStop();
+        }
+
+        double TakeHostElapsed()
+        {
             double now = Time.realtimeSinceStartupAsDouble;
-            SendPackets(authority.Tick(Math.Max(0, now - lastTick)));
+            double elapsed = Math.Max(0, now - lastTick);
             lastTick = now;
+            return elapsed;
+        }
+
+        void ScheduleHostStop()
+        {
+            if (stopHostAt == 0)
+                stopHostAt = Time.realtimeSinceStartupAsDouble + DisconnectFlushSeconds;
         }
 
         void SendPackets(IReadOnlyList<OutgoingPacket> packets)
@@ -275,24 +330,52 @@ namespace Dubito.Networking
             {
                 if (!NetworkServer.connections.TryGetValue(packet.ConnectionId, out var connection)) continue;
                 if (packet.Payload != null) connection.Send(new DubitoPacket { Payload = packet.Payload });
-                // Allow the reliable VersionMismatch response to flush before closing KCP.
-                if (packet.DisconnectAfterSend) closing[packet.ConnectionId] = Time.realtimeSinceStartupAsDouble + .25;
+                // Allow the last reliable message to flush before closing the transport.
+                if (packet.DisconnectAfterSend) closing[packet.ConnectionId] = Time.realtimeSinceStartupAsDouble + DisconnectFlushSeconds;
             }
         }
 
         public override void OnClientDisconnect()
         {
+            var session = Session;
             Session = null;
             if (stopping) return;
-            // C-DEC-06: the host left, the game is over for everyone (RULES §7).
-            Status = error ?? (connected ? "L'hôte a quitté la partie." : ConnectionFailure);
+            Status = leaveDeadline != 0 ? "Choisis un mode de jeu." :
+                error ?? DepartureNotice(session) ?? (connected ? HostConnectionLost(session) : ConnectionFailure);
+            leaveDeadline = 0;
             steamLobby?.LeaveLobby();
             IsSteam = false;
             Disconnected?.Invoke(Status);
         }
 
+        void FinishSession(string notice)
+        {
+            StopSession();
+            if (notice != null) Status = notice;
+            Disconnected?.Invoke(Status);
+        }
+
+        static string DepartureNotice(NetworkGameSession session)
+        {
+            var departure = session?.CurrentView?.Departure;
+            if (departure == null) return null;
+            if (departure.PlayerId == session.ControlledPlayerId)
+                return departure.Reason == DepartureReason.Inactivity
+                    ? "Tu as été exclu pour inactivité." : "Tu as quitté la partie.";
+            if (!departure.IsHost) return null;
+            string host = session.PlayerNames.TryGetValue(departure.PlayerId, out string name)
+                ? $"{name} (hôte)" : "L’hôte";
+            return departure.Reason == DepartureReason.Inactivity
+                ? $"{host} a été exclu pour inactivité."
+                : departure.Reason == DepartureReason.Voluntary
+                    ? $"{host} a quitté la partie." : HostConnectionLost(session);
+        }
+
+        static string HostConnectionLost(NetworkGameSession session) => string.IsNullOrEmpty(session?.HostName)
+            ? "La connexion à l’hôte a été perdue." : $"La connexion avec {session.HostName} (hôte) a été perdue.";
+
         public override void OnClientError(TransportError transportError, string reason) =>
-            Fail(connected ? "La connexion à l'hôte a été perdue." : ConnectionFailure);
+            Fail(DepartureNotice(Session) ?? (connected ? HostConnectionLost(Session) : ConnectionFailure));
         public override void OnServerError(NetworkConnectionToClient connection, TransportError transportError, string reason)
         {
             if (connection == null) Fail(IsSteam ? SteamLobbyRules.ConnectionFailed : "Impossible d'héberger sur le port 7777.");

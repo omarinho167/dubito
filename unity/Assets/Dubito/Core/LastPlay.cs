@@ -23,7 +23,7 @@ namespace Dubito.Core
             IsDoubtWindowOpen = isDoubtWindowOpen;
         }
 
-        // Future timeout/departure events can close a window without erasing the last play.
+        // Host events can close a window without erasing the last play.
         internal LastPlay CloseDoubtWindow() =>
             new LastPlay(PlayerId, RespondentId, AnnouncedRank, Cards, false);
     }
@@ -34,11 +34,9 @@ namespace Dubito.Core
         public int DoubterId { get; }
         public IReadOnlyList<Card> Cards { get; }
         public bool IsDoubtCorrect { get; }
-        public bool IsAutomatic { get; }
 
-        internal DoubtRevelation(LastPlay play, int doubterId, bool isAutomatic = false)
+        internal DoubtRevelation(LastPlay play, int doubterId)
         {
-            IsAutomatic = isAutomatic;
             AccusedPlayerId = play.PlayerId;
             DoubterId = doubterId;
             Cards = play.Cards;

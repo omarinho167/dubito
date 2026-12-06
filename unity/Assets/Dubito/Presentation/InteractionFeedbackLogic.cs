@@ -149,7 +149,7 @@ namespace Dubito.Presentation
                         after.LastAnnouncement.CardCount == cards.Length && after.LastAnnouncement.AnnouncedRank == rank;
                 case CommandKind.Doubt:
                     return after.Phase == GamePhase.Revelation && after.Revelation != null &&
-                        !after.Revelation.IsAutomatic && after.Revelation.DoubterId == before.PlayerId &&
+                        after.Revelation.DoubterId == before.PlayerId &&
                         before.LastAnnouncement != null && after.Revelation.AccusedPlayerId == before.LastAnnouncement.PlayerId;
                 case CommandKind.Discard:
                     return before.PileCount > 0 && after.PileCount == 0 && after.RoundRank == null &&

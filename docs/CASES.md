@@ -42,7 +42,7 @@ Notation : J1, J2, J3… dans l'ordre du tour. « Tas : 5 (valeur 7) » = 5 cart
 |---|---|---|---|---|
 | C-DOU-01 | J1 a ouvert « 2 × 7 » avec deux 7. J2 actif | J2 doute | Révélation : doute faux. J2 ramasse le tas (2 cartes), tas vide, valeur effacée. J3 actif, ouvre | §4.2 |
 | C-DOU-02 | J1 a ouvert « 2 × 7 » avec un 7 et un 3. J2 actif | J2 doute | Doute juste. J1 ramasse le tas. J2 reste actif, chrono 45 s, doit ouvrir | §4.2 |
-| C-DOU-03 | Tas : 6 (valeur R), dernier coup de J2 = 2 cartes dont un 8 | J3 doute | Seules les 2 cartes du dernier coup sont révélées. Doute juste : J2 ramasse les 6 cartes | §4.2 |
+| C-DOU-03 | Tas : 6 (valeur K), dernier coup de J2 = 2 cartes dont un 8 | J3 doute | Seules les 2 cartes du dernier coup sont révélées. Doute juste : J2 ramasse les 6 cartes | §4.2 |
 | C-DOU-04 | 2 joueurs, J1 a posé honnêtement | J2 doute | Doute faux : J2 ramasse, J2 perd son tour, J1 actif et ouvre | §4.2 |
 | C-DOU-05 | Tas vide | Le joueur actif doute | Refusé : rien à douter | §4.2 |
 | C-DOU-06 | J1 a posé, J2 actif | J3 doute | Refusé : seul le joueur actif peut douter | §4.2 |
@@ -52,7 +52,6 @@ Notation : J1, J2, J3… dans l'ordre du tour. « Tas : 5 (valeur 7) » = 5 cart
 | C-DOU-10 | Doute en cours (révélation) | N'importe quel joueur envoie une action | Refusé. Chrono en pause | §5, §8 |
 | C-DOU-11 | Doute juste, le douteur rouvre | — | Il peut choisir n'importe quelle valeur, y compris la précédente | §4.1 |
 | C-DOU-12 | 2 joueurs. J1 pose, J2 sauté, J1 sauté, J2 de nouveau actif | J2 doute | Refusé : la fenêtre du coup de J1 s'est fermée quand J2 a été sauté | §2 |
-| C-DOU-13 | 3 joueurs. J1 pose, J2 (répondant) se déconnecte avant d'agir, J3 actif | J3 doute | Refusé : le répondant est parti, la fenêtre est fermée | §2, §7 |
 
 ## Défausser (DEF)
 
@@ -70,12 +69,13 @@ Notation : J1, J2, J3… dans l'ordre du tour. « Tas : 5 (valeur 7) » = 5 cart
 |---|---|---|---|---|
 | C-CHR-01 | J2 actif, coup doutable de J1 | 45 s sans action | Tour de J2 sauté. Tas inchangé. J3 actif, pas de coup doutable | §5 |
 | C-CHR-02 | J1 actif, tas vide | 45 s sans action | Tour sauté, J2 actif, tas toujours vide | §5 |
-| C-CHR-03 | J2 a déjà été sauté au tour précédent | Encore 45 s sans action | J2 exclu (main retirée du jeu), suite comme §7 | §5 |
+| C-CHR-03 | J2 a déjà été sauté au tour précédent | Encore 45 s sans action | J2 exclu : la partie s'arrête pour tous, sans vainqueur | §5, §7 |
 | C-CHR-04 | J2 sauté, puis joue normalement, puis sauté | — | Pas exclu : le compteur a été remis à zéro | §5 |
 | C-CHR-05 | Révélation en cours | Le temps passe | Chrono en pause | §5 |
 | C-CHR-06 | Doute juste de J2 avec 10 s restantes | Fin de la révélation | J2 repart à 45 s | §5 |
 | C-CHR-07 | L'action de J2 arrive à l'hôte à 44,9 s | — | Acceptée | §8 |
 | C-CHR-08 | L'action de J2 arrive après expiration côté hôte | — | Refusée, le tour a déjà été sauté | §8 |
+| C-CHR-09 | Victoire en attente de J1. J2, répondant, a déjà été sauté au tour précédent | Encore 45 s sans action | Victoire de J1 confirmée, partie terminée sur cette victoire. Pas d'exclusion | §5, §6 |
 
 ## Victoire (VIC)
 
@@ -85,31 +85,22 @@ Notation : J1, J2, J3… dans l'ordre du tour. « Tas : 5 (valeur 7) » = 5 cart
 | C-VIC-02 | J2 pose ses dernières cartes en mentant | J3 doute | Doute juste : J2 ramasse le tas, la partie continue, J3 joue | §6 |
 | C-VIC-03 | Victoire en attente de J2 | J3 confirme Jouer | J2 gagne. La pose de J3 n'est pas appliquée | §6 |
 | C-VIC-04 | Victoire en attente de J2 | J3 laisse passer le temps | J2 gagne | §6 |
-| C-VIC-05 | Victoire en attente de J2 | J3 se déconnecte | J2 gagne | §6, §7 |
-| C-VIC-06 | Victoire en attente de J2 (il a menti), pas de révélation en cours | J2 se déconnecte | Dernier coup révélé à tous : mensonge. Victoire annulée, tas retiré du jeu, J3 reste actif avec un chrono complet et ouvre une manche | §7 |
-| C-VIC-09 | Victoire en attente de J2 (honnête), pas de révélation en cours | J2 se déconnecte | Dernier coup révélé à tous : vrai. J2 gagne | §7 |
-| C-VIC-10 | 2 joueurs, victoire en attente de J1 (il a menti) | J1 se déconnecte | Révélation : mensonge, victoire annulée. J2 seul en jeu : J2 gagne | §6, §7 |
-| C-VIC-11 | 2 joueurs, victoire en attente de J1 (honnête) | J1 se déconnecte | Révélation : vrai. J1 gagne, bien que J2 soit le seul restant | §6, §7 |
-| C-VIC-12 | 6 joueurs, victoire en attente de J1 (il a menti), J1 se déconnecte | J2 (répondant) part pendant la révélation | Verdict d'abord : victoire annulée, tas retiré du jeu. Puis départ de J2 : J3 actif avec un chrono complet, ouvre une manche | §7 |
-| C-VIC-13 | 6 joueurs, victoire en attente de J1 (honnête), J1 se déconnecte | J2 (répondant) part pendant la révélation | Verdict d'abord : J1 gagne | §7 |
+| C-VIC-05 | Victoire en attente de J2 | J3 se déconnecte | Partie arrêtée pour tous, sans vainqueur | §7 |
+| C-VIC-06 | Victoire en attente de J2, pas de révélation en cours | J2 se déconnecte | Partie arrêtée pour tous, sans révélation ni vainqueur | §7 |
 | C-VIC-14 | Victoire en attente de l'hôte | L'hôte part | Partie arrêtée pour tous, pas de révélation ni de vainqueur | §7 |
-| C-VIC-07 | 3 joueurs, deux partent | — | Le dernier gagne immédiatement | §6 |
+| C-VIC-07 | 3 joueurs | Un joueur part | Partie arrêtée pour les deux autres, sans vainqueur | §7 |
 | C-VIC-08 | Partie terminée | N'importe quelle action de jeu | Refusée | §6 |
 
 ## Déconnexion (DEC)
 
 | ID | Situation | Action | Résultat attendu | Règle |
 |---|---|---|---|---|
-| C-DEC-01 | J2 actif | J2 se déconnecte | Main de J2 retirée du jeu, J3 actif, pas de coup doutable, tas inchangé | §7 |
-| C-DEC-02 | J1 a posé, J2 actif | J1 se déconnecte | Le coup de J1 n'est plus doutable. J2 peut Jouer ou Défausser | §7 |
-| C-DEC-03 | J3 pas actif, pas concerné | J3 se déconnecte | Main retirée, ordre du tour mis à jour, rien d'autre ne change | §7 |
-| C-DEC-04 | Révélation, doute juste, le menteur part | — | Tas retiré du jeu, le douteur joue avec un chrono complet | §7 |
-| C-DEC-05 | Révélation, doute faux, le douteur part | — | Tas retiré du jeu, le suivant du douteur actif | §7 |
-| C-DEC-08 | Révélation, doute juste, le douteur part | — | Le menteur ramasse, le suivant du douteur actif avec un chrono complet | §7 |
-| C-DEC-09 | Victoire en attente de J1 (il a menti), J2 doute puis part pendant la révélation | — | Doute juste résolu d'abord : victoire annulée, J1 ramasse, J3 actif | §7 |
-| C-DEC-10 | Victoire en attente de J1 (honnête), J2 doute puis part pendant la révélation | — | Doute faux : J1 gagne | §7 |
+| C-DEC-01 | J2 actif | J2 se déconnecte | Partie arrêtée pour tous, sans vainqueur. Les autres voient que J2 est parti | §7 |
+| C-DEC-03 | J3 pas actif, pas concerné | J3 se déconnecte | Partie arrêtée pour tous, sans vainqueur | §7 |
+| C-DEC-04 | Révélation en cours | Un joueur part (poseur, douteur ou autre) | Partie arrêtée tout de suite : pas de verdict, pas de vainqueur | §7 |
 | C-DEC-06 | L'hôte part | — | Partie terminée pour tous, retour au menu avec un message | §7 |
 | C-DEC-07 | Partie en cours | Quelqu'un tente de rejoindre | Refusé avec un message clair | §7 |
+| C-DEC-11 | 4 joueurs, partie en cours | J2 (invité) quitte | Partie arrêtée, sans vainqueur. J1, J3 et J4 voient la cause et peuvent faire une revanche entre eux | §7 |
 
 ## Confidentialité (PRV)
 
@@ -122,7 +113,6 @@ Notation : J1, J2, J3… dans l'ordre du tour. « Tas : 5 (valeur 7) » = 5 cart
 | C-PRV-03 | Doute | Seules les cartes du dernier coup sont envoyées, à tous | §9 |
 | C-PRV-04 | Ramassage du tas | Seul le joueur qui ramasse reçoit les valeurs des cartes ramassées | §9 |
 | C-PRV-05 | Défausse ou déconnexion | Le retrait du jeu n'envoie aucune nouvelle valeur de carte | §9 |
-| C-PRV-06 | Tas : 9 cartes, victoire en attente de J2 (2 cartes posées), J2 se déconnecte | Révélation | Seules les 2 cartes du dernier coup sont envoyées, à tous ; jamais les 7 autres du tas ni la main de J2 | §7, §9 |
 
 ## Invariants (à vérifier après chaque action)
 

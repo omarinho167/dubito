@@ -2,6 +2,22 @@ using System.Collections.Generic;
 
 namespace Dubito.Core
 {
+    public enum DepartureReason : byte { Voluntary = 1, Disconnected = 2, Inactivity = 3 }
+
+    public sealed class GameDeparture
+    {
+        public int PlayerId { get; }
+        public DepartureReason Reason { get; }
+        public bool IsHost { get; }
+
+        public GameDeparture(int playerId, DepartureReason reason, bool isHost)
+        {
+            PlayerId = playerId;
+            Reason = reason;
+            IsHost = isHost;
+        }
+    }
+
     // Authoritative host state, not a view to send to a client. Player IDs are stable
     // zero-based indices into Hands; TurnOrder contains these IDs in seating order.
     public sealed class GameState
@@ -9,8 +25,6 @@ namespace Dubito.Core
         public GameConfig Config { get; }
         public IReadOnlyList<int> TurnOrder { get; }
         public IReadOnlyList<int> SkippedTurns { get; }
-        // Departures during revelation are committed only after its verdict.
-        public IReadOnlyList<int> PendingDepartures { get; }
         public IReadOnlyList<IReadOnlyList<Card>> Hands { get; }
         public IReadOnlyList<Card> Pile { get; }
         public IReadOnlyList<Card> RemovedCards { get; }
@@ -23,11 +37,11 @@ namespace Dubito.Core
         public DoubtRevelation Revelation { get; internal set; }
         public int? PendingWinnerId { get; internal set; }
         public int? WinnerId { get; internal set; }
+        public GameDeparture Departure { get; internal set; }
         public bool IsTimerPaused => Phase != GamePhase.Playing;
 
         internal readonly List<int> MutableTurnOrder;
         internal readonly List<int> MutableSkippedTurns;
-        internal readonly List<int> MutablePendingDepartures = new List<int>();
         internal readonly List<List<Card>> MutableHands;
         internal readonly List<Card> MutablePile = new List<Card>();
         internal readonly List<Card> MutableRemovedCards = new List<Card>();
@@ -39,7 +53,6 @@ namespace Dubito.Core
             TurnOrder = MutableTurnOrder.AsReadOnly();
             MutableSkippedTurns = new List<int>(new int[hands.Count]);
             SkippedTurns = MutableSkippedTurns.AsReadOnly();
-            PendingDepartures = MutablePendingDepartures.AsReadOnly();
             MutableHands = new List<List<Card>>(hands.Count);
             var readOnlyHands = new List<IReadOnlyList<Card>>(hands.Count);
             foreach (var hand in hands)
@@ -59,7 +72,6 @@ namespace Dubito.Core
         internal GameState(GameState source)
             : this(source.Config, new List<int>(source.TurnOrder), source.MutableHands)
         {
-            MutablePendingDepartures.AddRange(source.PendingDepartures);
             for (int i = 0; i < source.SkippedTurns.Count; i++) MutableSkippedTurns[i] = source.SkippedTurns[i];
             MutablePile.AddRange(source.Pile);
             MutableRemovedCards.AddRange(source.RemovedCards);
@@ -72,6 +84,7 @@ namespace Dubito.Core
             Revelation = source.Revelation;
             PendingWinnerId = source.PendingWinnerId;
             WinnerId = source.WinnerId;
+            Departure = source.Departure;
         }
     }
 }

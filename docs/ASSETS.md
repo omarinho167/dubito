@@ -99,4 +99,4 @@ Vue d'ensemble de référence : `art/style/2-tribunal/D-salle.png`. Style : char
 
 ## 8. Interface du tribunal
 
-La finition des commandes du pupitre suit [D-151](DECISIONS.md). Le [catalogue DA.7](fiches/DA.7-inventaire-maquettes.md) indique les planches de composants à préparer et les états à montrer.
+La finition des commandes du pupitre suit [D-151](DECISIONS.md#2026-12-03--reprise-de-la-conception-visuelle). Les [maquettes de l’interface en partie](../art/style/ui/da7/NOTES.md#maquettes-de-linterface-en-partie-validées) donnent les références de table, de révélation plein écran et de menu Échap. Les [variantes du catalogue DA.7](fiches/DA.7-inventaire-maquettes.md#variantes-qui-changent-la-lecture) indiquent quels gabarits réutiliser.

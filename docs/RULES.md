@@ -17,7 +17,7 @@
 | Douter | Seul le joueur suivant, avant de confirmer son action. |
 | Défausser | Le joueur actif retire le tas du jeu et passe son tour. |
 | Chrono | 45 s par tour par défaut (réglable par l'hôte, §5). Si le temps est écoulé, le tour est sauté. |
-| AFK | 2 tours sautés d'affilée : le joueur est exclu. |
+| AFK | 2 tours sautés d'affilée : le joueur est exclu, ce qui arrête la partie (§7). |
 
 ## 2. Vocabulaire
 
@@ -29,12 +29,12 @@
 | **Coup** | Une pose : N cartes face cachée, annoncées comme « N × valeur de manche ». |
 | **Dernier coup** | Le coup le plus récent posé sur le tas. |
 | **Répondant** | Pour un coup donné : le joueur qui était le suivant au moment de la pose. |
-| **Coup doutable** | Chaque coup ouvre une **fenêtre de doute** pour son répondant. Elle se ferme **définitivement** dès que ce répondant confirme une action, que son tour est sauté ou qu'il quitte la partie. Elle ne se rouvre jamais, même si plus personne ne pose ensuite. |
+| **Coup doutable** | Chaque coup ouvre une **fenêtre de doute** pour son répondant. Elle se ferme **définitivement** dès que ce répondant confirme une action, ou que son tour est sauté. Elle ne se rouvre jamais, même si plus personne ne pose ensuite. |
 | **Joueur actif** | Celui dont c'est le tour. |
 | **Suivant** | Le prochain joueur encore en jeu dans l'ordre du tour. |
 | **Victoire en attente** | État entre le moment où un joueur vide sa main et la résolution de la réponse du suivant (§6). |
 | **Retirer du jeu** | Les cartes sont mises de côté face cachée et ne reviennent jamais. Le retrait ne révèle rien de nouveau (des cartes déjà révélées lors d'un doute restent connues de ceux qui les ont vues). |
-| **Révélation** | Phase entre un doute accepté et sa résolution (§4.2). Aussi quand un joueur en victoire en attente quitte la partie (§7). |
+| **Révélation** | Phase entre un doute accepté et sa résolution (§4.2). |
 
 ## 3. Mise en place
 
@@ -102,7 +102,8 @@ Les autres joueurs ne peuvent rien faire. Pendant une révélation ou une fois l
   - Le tas et la valeur de manche ne changent pas.
   - Si le joueur sauté était le répondant du dernier coup, ce coup n'est plus doutable (§2).
   - Si le joueur sauté devait répondre à une victoire en attente, la victoire est confirmée (§6).
-- **Inactivité** : au **2e tour sauté d'affilée**, le joueur est exclu (traité comme une déconnexion, §7).
+- **Inactivité** : au **2e tour sauté d'affilée**, le joueur est exclu (c'est un départ, §7).
+  Si ce tour sauté confirme une victoire en attente, la partie se termine sur cette victoire et l'exclusion ne s'applique pas.
   Toute action confirmée par le joueur remet ce compteur à zéro.
 
 ## 6. Victoire
@@ -112,37 +113,18 @@ Les autres joueurs ne peuvent rien faire. Pendant une révélation ou une fois l
   - **Doute juste** : la victoire est annulée. Le joueur ramasse le tas et la partie continue (§4.2).
   - **Doute faux** : la victoire est **confirmée**.
   - **Il confirme Jouer** : la victoire est confirmée avant même que sa pose soit appliquée.
-  - **Temps écoulé** ou **déconnexion** du répondant : la victoire est confirmée.
+  - **Temps écoulé** pour le répondant : la victoire est confirmée.
 - La partie s'arrête au premier vainqueur confirmé. En V1, il n'y a qu'un gagnant et pas de classement.
-- Si un seul joueur reste en jeu (les autres déconnectés ou exclus), il gagne immédiatement, sauf si le verdict d'une révélation en cours désigne un autre vainqueur (§7).
+- Un départ arrête la partie sans vainqueur (§7).
 - Il n'y a pas de durée maximale : une partie peut être longue.
 
-## 7. Déconnexion et exclusion
+## 7. Départ d'un joueur
 
-Un joueur qui se déconnecte ou est exclu (§5) :
+En V1, **un départ arrête la partie pour tout le monde**. Quitter, se déconnecter ou être exclu pour inactivité (§5) sont des départs.
 
-- voit sa main **retirée du jeu** ;
-- est retiré de l'ordre du tour ; le tas et la valeur de manche ne changent pas ;
-- si c'était le joueur actif, le tour passe au suivant, sans coup doutable ;
-- si son dernier coup était doutable, il ne l'est plus ;
-- s'il était en **victoire en attente** (hors révélation), une **révélation** de son dernier coup s'ouvre pour toute la table (mêmes conditions qu'au §4.2 : seules ces cartes, chrono en pause, aucune action), puis :
-  - **cartes vraies** : la victoire est confirmée, il gagne ;
-  - **mensonge** : la victoire est annulée ; personne ne ramasse, le tas est retiré du jeu ; le répondant (ou son suivant s'il est parti entre-temps) est joueur actif avec un chrono complet et ouvre une nouvelle manche ;
-- s'il devait **répondre** à une victoire en attente, elle est confirmée.
-
-Pendant une révélation, **son verdict est toujours appliqué d'abord** (y compris pour une victoire en attente, et avant la règle du dernier joueur restant, §6), puis on applique les départs. Pour la révélation d'un doute :
-
-| Qui part | Doute juste | Doute faux |
-|---|---|---|
-| **Le poseur** (accusé) | Personne ne ramasse : le tas est retiré du jeu. Le douteur joue avec un chrono complet. | Si c'était une victoire en attente, elle est confirmée. Sinon le douteur ramasse et le tour passe à son suivant. |
-| **Le douteur** | Le poseur ramasse (victoire en attente annulée). Le tour passe au suivant du douteur, avec un chrono complet. | Personne ne ramasse : le tas est retiré du jeu. Si c'était une victoire en attente, elle est confirmée. Sinon le tour passe au suivant du douteur. |
-| Un autre joueur | Résolution normale (§4.2), puis départ normal. | Idem. |
-
-Pour la révélation ouverte par le départ d'une victoire en attente, un autre départ pendant cette révélation (le répondant compris) est appliqué après le verdict, comme un départ normal. Le répondant parti ne confirme donc pas la victoire.
-
-Session :
-
-- **L'hôte part** : la partie s'arrête pour tout le monde, retour au menu, sans révélation ni vainqueur, même pendant une révélation ou une victoire en attente. Pas de migration d'hôte.
+- La partie s'arrête au moment où l'hôte constate le départ (§8), à tout moment, y compris pendant une révélation ou une victoire en attente : pas de révélation, pas de verdict, **pas de vainqueur**.
+- Les joueurs restants voient la cause de l'arrêt (qui est parti, et pourquoi). La suite (revanche, salon, menu) est décrite dans [UX](UX.md).
+- Si c'est l'hôte qui part, tout le monde revient au menu. Pas de migration d'hôte.
 - Pas de reconnexion à une partie en cours.
 - On ne peut pas rejoindre une partie déjà commencée.
 

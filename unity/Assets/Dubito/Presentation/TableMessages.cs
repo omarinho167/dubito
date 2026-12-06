@@ -20,11 +20,12 @@ namespace Dubito.Presentation
 
         public event Action RematchRequested;
         public event Action QuitRequested;
-        public bool AllowRematch { get; set; } = true;
+        public event Action LobbyRequested;
 
         GameObject canvas, banner, endScreen;
-        TextMeshProUGUI bannerText, bannerSub, winnerText;
-        GameObject rematch;
+        TextMeshProUGUI bannerText, bannerSub, resultTitle, resultCause;
+        GameObject rematch, lobby;
+        bool allowRematch, allowLobby;
         string persistent = "", warning = "", transient = "";
         float transientUntil;
         bool hostWaiting;
@@ -34,15 +35,24 @@ namespace Dubito.Presentation
             hostWaiting = waiting; EnsureUI(); Refresh();
         }
 
+        public void SetResultActions(bool canRematch, bool canReturnToLobby)
+        {
+            allowRematch = canRematch;
+            allowLobby = canReturnToLobby;
+            if (endScreen == null) return;
+            rematch.SetActive(allowRematch);
+            lobby.SetActive(allowLobby);
+        }
+
         public void Render(PlayerView view)
         {
             EnsureUI();
-            rematch.SetActive(AllowRematch);
             persistent = TableMessageText.PendingVictory(view);
             warning = TableMessageText.ExclusionWarning(view);
-            string winner = TableMessageText.Winner(view);
-            endScreen.SetActive(winner.Length > 0);
-            winnerText.text = winner;
+            resultTitle.text = TableMessageText.ResultTitle(view);
+            resultCause.text = TableMessageText.DepartureCause(view);
+            endScreen.SetActive(view.Phase == GamePhase.Finished);
+            if (view.Phase == GamePhase.Finished) transient = "";
             Refresh();
         }
 
@@ -115,18 +125,29 @@ namespace Dubito.Presentation
             var end = UiStyle.Box(canvas.transform, "EndScreen", UiStyle.Parchment, UiStyle.Brass, 3, 16);
             endScreen = end.gameObject;
             end.raycastTarget = true;
-            UiStyle.Place(end, new Vector2(.5f, .5f), new Vector2(.5f, .5f), Vector2.zero, new Vector2(720, 330));
-            winnerText = UiStyle.Text(endScreen.transform, "Winner", Display, 60, UiStyle.Wax);
-            UiStyle.Place(winnerText, new Vector2(.5f, .5f), new Vector2(.5f, .5f), new Vector2(0, 70), new Vector2(680, 90));
-            if (theme != null && theme.Panel != null) { UiStyle.Skin(end, theme.Panel, 330); winnerText.color = UiStyle.Gold; }
-            Button(endScreen.transform, "Revanche", new Vector2(-150, -70), UiStyle.Wax, UiStyle.Ink, () => RematchRequested?.Invoke());
-            rematch = endScreen.transform.Find("Revanche").gameObject;
-            Button(endScreen.transform, "Quitter", new Vector2(150, -70), UiStyle.Brass, UiStyle.DarkInk, () => QuitRequested?.Invoke());
+            UiStyle.Place(end, new Vector2(.5f, .5f), new Vector2(.5f, .5f), Vector2.zero, new Vector2(840, 330));
+            resultTitle = UiStyle.Text(endScreen.transform, "ResultTitle", Display, 60, UiStyle.Wax);
+            UiStyle.Place(resultTitle, new Vector2(.5f, .5f), new Vector2(.5f, .5f), new Vector2(0, 100), new Vector2(780, 80));
+            resultCause = UiStyle.Text(endScreen.transform, "ResultCause", Body, 32, UiStyle.DarkInk);
+            resultCause.richText = false;
+            UiStyle.Place(resultCause, new Vector2(.5f, .5f), new Vector2(.5f, .5f), new Vector2(0, 28), new Vector2(760, 70));
+            if (theme != null && theme.Panel != null)
+            {
+                UiStyle.Skin(end, theme.Panel, 330);
+                resultTitle.color = resultCause.color = UiStyle.Gold;
+            }
+            rematch = Button(endScreen.transform, "Revanche", new Vector2(-255, -80), UiStyle.Wax, UiStyle.Ink,
+                () => RematchRequested?.Invoke());
+            lobby = Button(endScreen.transform, "Retour au salon", new Vector2(0, -80), UiStyle.Brass, UiStyle.DarkInk,
+                () => LobbyRequested?.Invoke());
+            Button(endScreen.transform, "Quitter", new Vector2(255, -80), UiStyle.Brass, UiStyle.DarkInk,
+                () => QuitRequested?.Invoke());
+            SetResultActions(allowRematch, allowLobby);
             banner.SetActive(false);
             endScreen.SetActive(false);
         }
 
-        void Button(Transform parent, string label, Vector2 position, Color fill, Color ink, Action clicked)
+        GameObject Button(Transform parent, string label, Vector2 position, Color fill, Color ink, Action clicked)
         {
             var box = UiStyle.Box(parent, label, fill, Color.clear, 0, 10);
             box.raycastTarget = true;
@@ -137,6 +158,7 @@ namespace Dubito.Presentation
             button.onClick.AddListener(() => clicked());
             var text = UiStyle.Text(box.transform, "Label", Display, 28, ink);
             text.text = label; UiStyle.Stretch(text);
+            return box.gameObject;
         }
     }
 }

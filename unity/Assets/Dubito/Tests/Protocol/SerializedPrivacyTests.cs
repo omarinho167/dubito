@@ -21,7 +21,7 @@ namespace Dubito.Tests.Protocol
                 Assert.That(e.ResolveRevelation(e.State.Revision).Error, Is.EqualTo(CommandError.None));
                 CheckPrivacy(e);
                 Assert.That(e.AdvanceTime(45).Error, Is.EqualTo(CommandError.None)); CheckPrivacy(e);
-                Assert.That(e.StopGame().Error, Is.EqualTo(CommandError.None)); CheckPrivacy(e);
+                Assert.That(e.RemovePlayer(0).Error, Is.EqualTo(CommandError.None)); CheckPrivacy(e);
             }
         }
 
@@ -92,53 +92,6 @@ namespace Dubito.Tests.Protocol
             Assert.That(e.RemovePlayer(e.State.ActivePlayerId).Error, Is.EqualTo(CommandError.None));
             foreach (var message in CheckPrivacy(e))
                 Assert.That(ReachableCards(message).Overlaps(e.State.RemovedCards), Is.False);
-        }
-
-        [TestCase(TestName = "C-PRV-06 (octets)")]
-        public void PendingWinnerDepartureRevealsTwoOfNineCards_Serialized()
-        {
-            // Start with a genuine shuffled deal. Drain one player's hand through legal
-            // play/discard cycles until it has two cards, without editing the host state.
-            var e = Game(3, 6206);
-            int target = e.State.TurnOrder[1];
-            int safety = 0;
-            while (e.State.Hands[target].Count > 2)
-            {
-                Assert.That(++safety, Is.LessThan(50));
-                int active = e.State.ActivePlayerId;
-                int count = active == target ? Math.Min(4, e.State.Hands[target].Count - 2) : 1;
-                Send(e, CommandKind.Play, count, CardRank.King);
-                Send(e, CommandKind.Discard);
-                CheckPrivacy(e);
-            }
-            // Open immediately after target in the ring, allowing the other two seats
-            // to put 4+3 cards on the pile before target empties its last two cards.
-            int next = e.State.TurnOrder[(e.State.TurnOrder.ToList().IndexOf(target) + 1) % 3];
-            if (e.State.ActivePlayerId == target)
-                Assert.That(e.AdvanceTime(45).Error, Is.EqualTo(CommandError.None));
-            else if (e.State.ActivePlayerId != next)
-            { Send(e, CommandKind.Play, 1, CardRank.King); Send(e, CommandKind.Discard); }
-            Assert.That(e.State.ActivePlayerId, Is.EqualTo(next));
-            Send(e, CommandKind.Play, 4, CardRank.King);
-            Send(e, CommandKind.Play, 3);
-            Assert.That(e.State.ActivePlayerId, Is.EqualTo(target));
-            var last = e.State.Hands[target].ToArray();
-            Send(e, CommandKind.Play, 2);
-            Assert.That(e.State.Pile.Count, Is.EqualTo(9));
-            Assert.That(e.State.PendingWinnerId, Is.EqualTo(target));
-            var hidden = e.State.Pile.Except(last).ToArray();
-            CheckPrivacy(e);
-            Assert.That(e.RemovePlayer(target).Error, Is.EqualTo(CommandError.None));
-            foreach (var message in CheckPrivacy(e))
-            {
-                Assert.That(message.View.Revelation.Cards, Is.EqualTo(last));
-                Assert.That(message.View.Revelation.IsAutomatic, Is.True);
-                Assert.That(message.View.Revelation.PileRecipientId, Is.Null);
-                Assert.That(message.View.PendingWinnerId, Is.EqualTo(target));
-                Assert.That(ReachableCards(message).Overlaps(hidden), Is.False);
-            }
-            Assert.That(e.ResolveRevelation(e.State.Revision).Error, Is.EqualTo(CommandError.None));
-            CheckPrivacy(e);
         }
 
         [Test]

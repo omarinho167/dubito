@@ -35,7 +35,7 @@ namespace Dubito.Presentation
         bool initialized, layoutReady;
         int localSeat;
         int lastShownSecond = -1;
-        bool switchPending, ticking, removing;
+        bool switchPending, ticking;
         PlayerView lastView;
 
         public IGameSession Session => session;
@@ -57,22 +57,23 @@ namespace Dubito.Presentation
                 if (LocalSession != null) NewGame(playerCount);
                 else NetworkRematchRequested?.Invoke();
             };
+            messages.LobbyRequested += () => NetworkLobbyRequested?.Invoke();
             messages.QuitRequested += () => LeaveRequested?.Invoke();
         }
 
         // End screen buttons outside a local game (handled by the lobby screen).
         public event Action NetworkRematchRequested;
+        public event Action NetworkLobbyRequested;
         public event Action LeaveRequested;
 
         public void StartLocal() => NewGame(playerCount);
 
-        public void UseNetworkSession(NetworkGameSession value, bool allowRematch)
+        public void UseNetworkSession(NetworkGameSession value)
         {
             Suspend();
             Initialize();
             PlayerVoice.HotSeat = false;
             CardNames.PlayerNames = value.PlayerNames;
-            messages.AllowRematch = allowRematch; // only the host can call a rematch
             session = value;
             networkSession = value;
             networkSession.TableEvent += OnTableEvent;
@@ -81,8 +82,11 @@ namespace Dubito.Presentation
             if (session.IsReady) OnViewChanged(session.CurrentView);
         }
 
+        public void SetNetworkResultActions(bool canRematch, bool canReturnToLobby) =>
+            messages.SetResultActions(canRematch, canReturnToLobby);
+
         void OnTableEvent(Dubito.Protocol.TableEventMessage tableEvent) =>
-            messages.ShowTransient(TableMessageText.ForEvent(tableEvent.Kind, tableEvent.PlayerId, session.ControlledPlayerId));
+            messages.ShowTransient(TableMessageText.ForSkippedTurn(tableEvent.PlayerId, session.ControlledPlayerId));
 
         public void Suspend()
         {
@@ -107,7 +111,7 @@ namespace Dubito.Presentation
             Initialize();
             gameObject.SetActive(true);
             PlayerVoice.HotSeat = hotSeat;
-            messages.AllowRematch = true;
+            messages.SetResultActions(true, false);
             playerCount = players;
             lastView = null;
             messages.Clear();
@@ -155,9 +159,12 @@ namespace Dubito.Presentation
 
         void OnViewChanged(PlayerView view)
         {
-            bool firstView = !layoutReady;
+            bool firstView = !layoutReady ||
+                (lastView?.Phase == GamePhase.Finished && view.Phase == GamePhase.Playing);
             if (firstView)
             {
+                messages.Clear();
+                lastView = null;
                 gameObject.SetActive(true);
                 localSeat = IndexOf(session.SeatOrder, session.ControlledPlayerId);
                 seating.Build(session.SeatOrder.Count, localSeat);
@@ -168,14 +175,13 @@ namespace Dubito.Presentation
             // Switched on the next frame so every ViewChanged listener first finishes with this view.
             if (LocalSession != null && hotSeat && view.Phase == GamePhase.Playing && view.ActivePlayerId != session.ControlledPlayerId)
                 switchPending = true;
+            if (view.Phase == GamePhase.Finished) revelation.Cancel();
             cards.Render(view, session.SeatOrder, localSeat);
             hud.Render(view, session.SeatOrder, localSeat, session.RemainingTurnSeconds);
             lastShownSecond = Mathf.CeilToInt((float)session.RemainingTurnSeconds);
 
             // UX §5 key moments.
             if (ticking) messages.ShowTransient(TableMessageText.AfterTimeout(lastView, view));
-            if (removing && lastView != null)
-                messages.ShowTransient($"{CardNames.PlayerName(lastView.PlayerId)} a quitté la partie");
             messages.Render(view);
             // Start of the local player's turn (also each hot-seat switch): one short message above the hand.
             if (view.Phase == GamePhase.Playing && view.ActivePlayerId == view.PlayerId &&
@@ -203,9 +209,7 @@ namespace Dubito.Presentation
             // UX §9: simulate the departure (disconnection) of the displayed seat, to test RULES §7.
             if (keyboard.deleteKey.wasPressedThisFrame)
             {
-                removing = true;
                 LocalSession.RemovePlayer(session.ControlledPlayerId);
-                removing = false;
                 return;
             }
             for (int n = SeatLayout.MinSeats; n <= SeatLayout.MaxSeats; n++)
