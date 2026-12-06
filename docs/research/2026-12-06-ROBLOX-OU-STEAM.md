@@ -5,6 +5,7 @@ Question du propriétaire : abandonner Unity/Steam pour Roblox ? Meilleur march�
 ## 1. Concurrence directe sur Roblox
 
 - **Liar's Table** (groupe Let's Make Games, créé le 19 octobre 2024) : adaptation déclarée de Liar's Bar. Environ 52 à 66 millions de visites selon la source, et **environ 640 joueurs simultanés** au moment du relevé (Rolimons). Il existe aussi une variante « VC Only » (chat vocal) et une reprise par le créateur d'origine (« Fraud Watch »).
+- Détail (Rolimons) : record de **7 244 joueurs simultanés le 12 janvier 2025**, 87 % de votes positifs, 335 000 favoris, sessions de 12 minutes en moyenne, 50 joueurs maximum par serveur, dernière mise à jour il y a environ un an (version 0.16.1). La potion qui endort remplace le revolver, avec les mêmes enseignes et le Joker. Argent tiré de passes à 49–799 Robux (VIP, table plus grande, packs à thème avec salle, voix et potion ; environ 40 packs saisonniers retirés de la vente) et de +50 % de gains pour qui rejoint le groupe. **Revenus non publics** : une hypothèse de 1 % d'acheteurs à 300 Robux donne de l'ordre de **100 000 à 200 000 $ au total** pour le créateur. C'est un ordre de grandeur, pas un chiffre vérifié. La page Roblox n'est pas lisible sans compte, donc la qualité visuelle n'a pas été vue.
 - Le créneau « bluff de cartes façon Liar's Bar » est donc **déjà occupé sur Roblox depuis plus de deux ans**, par un jeu gratuit, avec une fréquentation actuelle modeste.
 
 ## 2. Comparaison avec Steam
