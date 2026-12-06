@@ -43,6 +43,10 @@ namespace Dubito.Presentation
         public static bool AnyPlaying { get; private set; }
         // The Escape menu and confirmations close when a revelation starts (D-191).
         public static event Action Started;
+        // Sound hooks (UX §7): each card turning over, and the verdict landing (true = lie).
+        public static event Action CardFlipped;
+        public static event Action<bool> VerdictShown;
+        int flippedSent; bool verdictSent;
 
         TMP_FontAsset Body => theme != null && theme.Body != null ? theme.Body : font;
         TMP_FontAsset Bold => theme != null && theme.Bold != null ? theme.Bold : font;
@@ -61,6 +65,7 @@ namespace Dubito.Presentation
             revelation = view.Revelation;
             playingRevision = view.Revision;
             elapsed = 0f;
+            flippedSent = 0; verdictSent = false;
             reduced = UiStyle.ReducedMotion;
             cardCount = Mathf.Min(revelation.Cards.Count, MaxCards);
             if (theme == null) { var hud = FindAnyObjectByType<TableHud>(); if (hud != null) theme = hud.Theme; }
@@ -128,8 +133,10 @@ namespace Dubito.Presentation
                 slots[i].localScale = new Vector3(Mathf.Max(.02f, Mathf.Abs(Mathf.Cos(flip * Mathf.PI))) * size, size, 1);
                 slots[i].anchoredPosition = new Vector2(baseX[i] + shake, 30 + Mathf.LerpUnclamped(-720, 0, deal) + lift * 120);
                 offRank[i].SetActive(faceUp && isOff[i] && verdict);
+                if (faceUp && i >= flippedSent && !reduced) { flippedSent = i + 1; CardFlipped?.Invoke(); }
             }
 
+            if (verdict && !verdictSent) { verdictSent = true; VerdictShown?.Invoke(revelation.IsDoubtCorrect); }
             plateTitle.text = verdict ? RevelationScript.Verdict(revelation) : "Révélation en cours…";
             plateTitle.font = verdict ? Display : Bold;
             plateTitle.rectTransform.anchoredPosition = new Vector2(0, verdict ? 28 : 0);

@@ -39,6 +39,7 @@ namespace Dubito.Presentation
         PlayerView lastView;
 
         public IGameSession Session => session;
+        TableSounds sounds;
         float timerScale = 1f; // fixed per game so the countdown shown always matches the one ticked
 
         void Start()
@@ -52,6 +53,7 @@ namespace Dubito.Presentation
             if (initialized) return;
             initialized = true;
             actionPanel.Messages = messages;
+            sounds = GetComponent<TableSounds>() ?? gameObject.AddComponent<TableSounds>();
             messages.RematchRequested += () =>
             {
                 if (LocalSession != null) NewGame(playerCount);
@@ -147,6 +149,7 @@ namespace Dubito.Presentation
             if (second != lastShownSecond)
             {
                 lastShownSecond = second;
+                sounds?.OnSecond(view, Mathf.CeilToInt((float)session.RemainingTurnSeconds / timerScale));
                 hud.Render(view, session.SeatOrder, localSeat, session.RemainingTurnSeconds);
             }
 
@@ -189,6 +192,7 @@ namespace Dubito.Presentation
                 (lastView == null || lastView.PlayerId != view.PlayerId || lastView.ActivePlayerId != view.ActivePlayerId))
                 messages.ShowTransientIfIdle(PlayerVoice.HotSeat ? $"À {CardNames.PlayerName(view.PlayerId)} de jouer" : "À toi de jouer", 2f);
             revelation.Show(view, session.SeatOrder, () => LocalSession?.ResolveRevelation());
+            sounds?.OnView(firstView ? null : lastView, view);
             lastView = view;
             if (firstView) actionPanel.Bind(session);
         }

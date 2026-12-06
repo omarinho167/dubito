@@ -47,7 +47,7 @@ namespace Dubito.Presentation
             }
             else if (holding && wantsLook)
             {
-                targetLook = LookClamp.Apply(targetLook, lookDelta.ReadValue<Vector2>() * sensitivity,
+                targetLook = LookClamp.Apply(targetLook, lookDelta.ReadValue<Vector2>() * sensitivity * GameSettings.Sensitivity,
                     60f, 15f, 30f);
             }
             else if (holding) ReleaseLook();

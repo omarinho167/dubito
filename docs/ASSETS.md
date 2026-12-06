@@ -100,3 +100,19 @@ Vue d'ensemble de référence : `art/style/2-tribunal/D-salle.png`. Style : char
 ## 8. Interface du tribunal
 
 La finition des commandes du pupitre suit [D-151](DECISIONS.md#2026-12-03--reprise-de-la-conception-visuelle). Les [maquettes de l’interface en partie](../art/style/ui/da7/NOTES.md#maquettes-de-linterface-en-partie-validées) donnent les références de table, de révélation plein écran et de menu Échap. Les [variantes du catalogue DA.7](fiches/DA.7-inventaire-maquettes.md#variantes-qui-changent-la-lecture) indiquent quels gabarits réutiliser.
+
+## 9. Sons (UX §7, D-196)
+
+| Moment | Fichier(s) dans `unity/Assets/Dubito/Audio/Resources/Sounds/` | Source |
+|---|---|---|
+| Début de partie | `card-shuffle` | Kenney Casino Audio (CC0) |
+| Poser des cartes | `card-place-1` à `4` | Kenney Casino Audio (CC0) |
+| Retourner une carte (révélation) | `card-slide-5` à `7` | Kenney Casino Audio (CC0) |
+| Verdict du doute | `gavel` | synthétisé pour Dubito (ffmpeg) |
+| Ramasser le tas | `card-shove-1`, `2` | Kenney Casino Audio (CC0) |
+| Défausser | `card-fan-1` | Kenney Casino Audio (CC0) |
+| Victoire | `confirmation-004` | Kenney Interface Sounds (CC0) |
+| 10 dernières secondes de son tour | `tick-001`, puis `tick-002` sous 3 s | Kenney Interface Sounds (CC0) |
+| Action refusée, menu Échap | `error-004`, `open-002`, `close-002` | Kenney Interface Sounds (CC0) |
+
+Licences recopiées dans `unity/Assets/Dubito/Audio/LICENSES.txt`. Pas de musique en V1.
