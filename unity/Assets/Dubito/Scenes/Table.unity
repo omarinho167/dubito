@@ -3722,6 +3722,12 @@ MonoBehaviour:
   localHandOffset: {x: 0, y: 0.845, z: 0.38}
   localHandTilt: -20
   localHandScale: 0.7
+  heldFan: 1
+  armsOffset: {x: 0, y: 0, z: 0}
+  heldScale: 1.4
+  heldArc: 120
+  heldGrip: 0.014
+  heldGroupAngle: 1.6
   opponentFanRadius: 0.14
   opponentFanMaxAngle: 16
   opponentFanSpacing: 0.008

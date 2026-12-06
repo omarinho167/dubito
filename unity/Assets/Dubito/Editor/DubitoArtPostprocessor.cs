@@ -43,6 +43,8 @@ namespace Dubito.EditorTools
             importer.textureCompression = TextureImporterCompression.Compressed;
         }
 
+        const string PlayerArmsFolder = "Assets/Dubito/Art/Characters/BrasJoueur/";
+
         void OnPreprocessModel()
         {
             if (!assetPath.StartsWith(ArtRoot, StringComparison.Ordinal)) return;
@@ -70,6 +72,19 @@ namespace Dubito.EditorTools
                 importer.resampleCurves = false;
                 importer.importBlendShapes = false;
                 importer.bakeAxisConversion = true;
+                importer.importNormals = ModelImporterNormals.Import;
+                importer.materialImportMode = ModelImporterMaterialImportMode.ImportViaMaterialDescription;
+                importer.materialLocation = ModelImporterMaterialLocation.InPrefab;
+                return;
+            }
+
+            // D-201: the player's first-person arms keep their skin and their four held poses.
+            if (assetPath.StartsWith(PlayerArmsFolder, StringComparison.Ordinal))
+            {
+                importer.animationType = ModelImporterAnimationType.Generic;
+                importer.avatarSetup = ModelImporterAvatarSetup.NoAvatar;
+                importer.importAnimation = true;
+                importer.importBlendShapes = false;
                 importer.importNormals = ModelImporterNormals.Import;
                 importer.materialImportMode = ModelImporterMaterialImportMode.ImportViaMaterialDescription;
                 importer.materialLocation = ModelImporterMaterialLocation.InPrefab;
