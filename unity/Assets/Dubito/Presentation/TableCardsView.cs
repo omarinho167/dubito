@@ -13,6 +13,7 @@ namespace Dubito.Presentation
         const float CardWidth = HandRankFraming.CardWidth, CardHeight = HandRankFraming.CardHeight; // ASSETS §2
         // D-140 lift remains in the card plane; D-141 group stacking is a separate depth offset.
         const float SelectedLift = HandLoupePose.SelectedLift;
+        const float LastPlayGap = .07f, LastPlaySpread = .035f; // metres on the table
         const float SelectedTilt = 9f;                                    // degrees toward the player (D-140)
         static readonly Color SelectedWarmth = new Color(1.38f, 1.20f, .92f, 1f); // warm candle light on the chosen card (D-140)
         static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
@@ -22,7 +23,7 @@ namespace Dubito.Presentation
         [SerializeField] Transform pileAnchor = null;
         [SerializeField] Vector3 localHandOffset = new Vector3(0, .845f, .38f); // D-141: x stays tunable; y/z are the old reference. Maximum-pose framing computes y/z above the tabletop.
         [SerializeField] float localHandTilt = -20f; // D-142 (owner, 2026-12-02): -20 deg, the grouped hand fits under the message band; previous -55 deg
-        [SerializeField, Range(.3f, 1.5f)] float localHandScale = .6f; // D-142: own hand at 0.6 (never the real-centimetre D-140 lifts)
+        [SerializeField, Range(.3f, 1.5f)] float localHandScale = .7f; // D-199 (was 0.6, D-142): bigger hand, still under the message band
         // Opponents hold a tight packet in one hand (D-92): small arc, its thickness follows the count.
         [SerializeField] float opponentFanRadius = .14f;
         [SerializeField] float opponentFanMaxAngle = 16f;
@@ -382,9 +383,25 @@ namespace Dubito.Presentation
             }
             Vector3 pile = pileAnchor != null ? pileAnchor.position : new Vector3(0, SeatLayout.TableHeight, 0);
             pileStart = used;
+            // Research 2026-12-04 (CARTES §5, D-199): the last play stays apart, fanned a little in front of the pile,
+            // so everyone sees how many cards it was and what a doubt would turn over.
+            int lastCount = view.Phase == GamePhase.Playing && view.LastAnnouncement != null ? Mathf.Min(view.LastAnnouncement.CardCount, view.PileCount) : 0;
+            Vector3 toward = seating.SeatAnchor(localSeatIndex).position - pile; toward.y = 0;
+            toward = toward.sqrMagnitude > .0001f ? toward.normalized : Vector3.back;
+            Vector3 side = Vector3.Cross(Vector3.up, toward);
+            float facing = Quaternion.LookRotation(-toward).eulerAngles.y;
+            int under = view.PileCount - lastCount;
             for (int i = 0; i < view.PileCount; i++)
-                Place(pile + Vector3.up * (cardHalfThickness + i * .0008f),
-                    Quaternion.Euler(0, ((i * 37) % 17) - 8, 0), materials.Back);
+            {
+                if (i < under)
+                {
+                    Place(pile + Vector3.up * (cardHalfThickness + i * .0008f), Quaternion.Euler(0, ((i * 37) % 17) - 8, 0), materials.Back);
+                    continue;
+                }
+                float k = (i - under) - (lastCount - 1) * .5f;
+                Place(pile + toward * LastPlayGap + side * (k * LastPlaySpread) + Vector3.up * (cardHalfThickness + (under + 2 + (i - under)) * .0008f),
+                    Quaternion.Euler(0, facing + k * 7f, 0), materials.Back);
+            }
             pileEnd = used;
             pileOffset = Vector3.zero;
             for (int i = used; i < pool.Count; i++) pool[i].Transform.gameObject.SetActive(false);

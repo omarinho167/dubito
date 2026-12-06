@@ -49,9 +49,9 @@ namespace Dubito.Tests
             foreach (int count in new[] { 26, 40, 51 })
             {
                 Assert.That(new HandRankLayout(HandRankLayoutTests.Hand(count)).Groups.Length, Is.EqualTo(13));
-                var compact = HandRankFraming.Fit(-20, .6f, new Vector3(0, .845f, .38f), 68, 16f / 9, width, height);
+                var compact = HandRankFraming.Fit(-20, .7f, new Vector3(0, .845f, .38f), 68, 16f / 9, width, height);
                 Assert.That(compact.FitsHandRectangle, Is.True);
-                Assert.That(compact.Envelope.yMax, Is.LessThanOrEqualTo(276f * height / 1080));
+                Assert.That(compact.Envelope.yMax, Is.LessThanOrEqualTo(HandRankFraming.MessageBandBottom * height / 1080));
                 var physical = HandRankFraming.Fit(-20, 1, new Vector3(0, .845f, .38f), 68, 16f / 9, width, height);
                 Assert.That(physical.FitsHandRectangle, Is.False, "Do not solve D-136 by clipping through the table or silently shrinking D-140");
                 Assert.That(HandLoupePose.SelectedLift, Is.EqualTo(.055f));

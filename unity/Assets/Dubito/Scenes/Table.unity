@@ -1474,6 +1474,7 @@ MonoBehaviour:
   network: {fileID: 1870502185}
   table: {fileID: 711517526}
   font: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  theme: {fileID: 0}
 --- !u!4 &267821373
 Transform:
   m_ObjectHideFlags: 0
@@ -3720,7 +3721,7 @@ MonoBehaviour:
   pileAnchor: {fileID: 633115305}
   localHandOffset: {x: 0, y: 0.845, z: 0.38}
   localHandTilt: -20
-  localHandScale: 0.6
+  localHandScale: 0.7
   opponentFanRadius: 0.14
   opponentFanMaxAngle: 16
   opponentFanSpacing: 0.008
@@ -3751,13 +3752,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5798e2efc1fed8a4eb599ff115cf021a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Dubito.Presentation::Dubito.Presentation.RevelationPresenter
-  cards: {fileID: 711517528}
-  seating: {fileID: 577688490}
-  viewCamera: {fileID: 567912982}
-  cardPrefab: {fileID: 909006999028389501, guid: 10b945b5eae2fec4a81d7ef5a340059e, type: 3}
   materials: {fileID: 11400000, guid: e5b6c980bb0eea04ea081d617e61d127, type: 2}
   font: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  zoomFieldOfView: 46
+  theme: {fileID: 0}
 --- !u!114 &711517531
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5084,13 +5081,50 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5854298060212317230, guid: 2cdc1fb89b58a1243b9149a4b6e0957b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 920803140}
   m_SourcePrefab: {fileID: 100100000, guid: 2cdc1fb89b58a1243b9149a4b6e0957b, type: 3}
 --- !u!4 &920803138 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4592813335878953849, guid: 2cdc1fb89b58a1243b9149a4b6e0957b, type: 3}
   m_PrefabInstance: {fileID: 920803137}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &920803139 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5854298060212317230, guid: 2cdc1fb89b58a1243b9149a4b6e0957b, type: 3}
+  m_PrefabInstance: {fileID: 920803137}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &920803140
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 920803139}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1001 &940068292
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6167,6 +6201,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1226594817}
   - component: {fileID: 1226594818}
+  - component: {fileID: 1226594819}
   m_Layer: 0
   m_Name: MoonLight
   m_TagString: Untagged
@@ -6254,6 +6289,35 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!114 &1226594819
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1226594816}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1001 &1284410387
 PrefabInstance:
   m_ObjectHideFlags: 0

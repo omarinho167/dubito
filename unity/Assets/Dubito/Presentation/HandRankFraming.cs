@@ -18,10 +18,12 @@ namespace Dubito.Presentation
     {
         public const float CardWidth = .063f, CardHeight = .088f;
         public const float TableClearance = .003f;
+        // D-136, raised by 30 px with D-199 so the 0.7 hand fits under the message band at 1080p.
+        public const float MessageBandBottom = 306;
         public static Pose RestPose(Dubito.Core.CardRank rank, int ordinal, int count, float scale)
         {
             Quaternion yaw = Quaternion.Euler(0, HandRankLayout.Yaw(rank), 0);
-            return new Pose(new Vector3(HandRankLayout.SlotX(rank), ((int)rank - 1) * .0001f + ordinal * HandFanLayout.LayerSpacing, 0) * scale
+            return new Pose(new Vector3(HandRankLayout.SlotX(rank), ((int)rank - 1) * HandRankLayout.RankDepth + ordinal * HandRankLayout.CardDepth, 0) * scale
                 + yaw * Vector3.right * (HandRankLayout.Offset(ordinal, count, false, false) * scale), yaw);
         }
 
@@ -40,7 +42,7 @@ namespace Dubito.Presentation
             for (int z = -1; z <= 1; z += 2)
             {
                 var yaw = Quaternion.Euler(0, HandRankLayout.Yaw((Dubito.Core.CardRank)rank), 0);
-                Vector3 group = new Vector3(HandRankLayout.SlotX((Dubito.Core.CardRank)rank), (rank - 1) * .0001f + layer * 3 * HandFanLayout.LayerSpacing, 0) * scale;
+                Vector3 group = new Vector3(HandRankLayout.SlotX((Dubito.Core.CardRank)rank), (rank - 1) * HandRankLayout.RankDepth + layer * 3 * HandRankLayout.CardDepth, 0) * scale;
                 Vector3 center = new Vector3(side * 1.5f * HandRankLayout.ChosenSpacing * scale, layer * HandRankLayout.SelectedDepth * scale, raised * HandLoupePose.MaxLift);
                 Vector3 corner = Quaternion.Euler(-9 * tipped, 0, 0) * new Vector3(x * CardWidth * .5f * 1.22f * scale, 0, z * CardHeight * .5f * 1.22f * scale);
                 points.Add(rotation * (group + yaw * (center + corner)));
@@ -61,7 +63,7 @@ namespace Dubito.Presentation
             // Badge circle is 36 px at 1080p and never less than 30 physical px at 720p.
             float badgeRadius = Mathf.Max(18 * referenceScale, 15);
             Rect allowed = Rect.MinMaxRect(width * .5f - 300 * referenceScale, 36 * referenceScale,
-                width * .5f + 300 * referenceScale, 276 * referenceScale);
+                width * .5f + 300 * referenceScale, MessageBandBottom * referenceScale);
             float focalY = height * .5f / Mathf.Tan(fieldOfView * Mathf.Deg2Rad * .5f);
             float focalX = width * .5f / (Mathf.Tan(fieldOfView * Mathf.Deg2Rad * .5f) * aspect);
             var neutralInverse = Quaternion.Inverse(Quaternion.LookRotation(new Vector3(0, SeatLayout.LookTargetHeight - SeatLayout.EyeHeight, SeatLayout.PelvisRadius)));

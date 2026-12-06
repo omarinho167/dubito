@@ -29,6 +29,8 @@ namespace Dubito.Presentation
         ActionPanelModel model;
         CardRank chosenRank = CardRank.Ace;
         bool pending, pointerHeld, confirm;
+        float confirmOpenedAt;
+        ActionButtonFeedback confirmYesFeedback;
         PendingTableCommand awaiting;
         CommandKind pendingKind;
         double pendingAt;
@@ -101,10 +103,9 @@ namespace Dubito.Presentation
             bool urgent = view.PendingWinnerId.HasValue && model.CanDoubt;
             string winner = view.PendingWinnerId.HasValue ? CardNames.PlayerName(view.PendingWinnerId.Value) : "";
             bool none = selection.Count == 0;
-            heading.text = urgent ? $"Doute ou laisse {winner} gagner"
-                : none ? "Choisis 1 à 4 cartes"
-                : speaker == null ? (model.ChooseRank ? "Tu ouvres" : "Ton annonce en préparation")
-                : $"{speaker} {(model.ChooseRank ? "ouvre" : "annonce")}";
+            heading.text = ActionPanelText.Heading(view, model, selection.Count, speaker);
+            // Without the rank arrows and the announcement, the sentence may use the whole width of the panel.
+            heading.rectTransform.sizeDelta = new Vector2(model.ChooseRank || !none ? 300 : 470, 44);
             heading.color = urgent ? UiStyle.Gold : none ? UiStyle.Ink : UiStyle.Muted;
             // Opening: the rank to announce stays visible and adjustable even before choosing cards.
             announcement.text = none ? (model.ChooseRank ? CardNames.Rank(model.Rank) : "") : model.Announcement;
@@ -120,7 +121,9 @@ namespace Dubito.Presentation
             // "Défausser le tas" says how many cards would leave (mockup E-18).
             discardFeedback.SetRestingLabel(view.PileCount > 0 ? $"Défausser le tas\n<size=70%>{CardNames.CardCount(view.PileCount)}</size>" : "Défausser le tas");
             // Two short lines that fit between the scroll's rolled ends (bug seen by the owner 2026-12-01).
-            confirmationText.text = $"Retirer {(view.PileCount > 1 ? "les " : "")}{CardNames.CardCount(view.PileCount)} du tas\net passer ton tour ?";
+            // Research 2026-12-04 (ACTIONS §3): the question, its consequence, and buttons that name what they do.
+            confirmationText.text = $"<b>Défausser le tas ?</b>\n<size=85%>{CardNames.CardCount(view.PileCount)} retirée{(view.PileCount > 1 ? "s" : "")} du jeu, le tour passe</size>";
+            confirmYesFeedback?.SetRestingLabel(view.PileCount > 1 ? $"Retirer les {view.PileCount}" : "Retirer la carte");
             cards.SetSelection(selection.Cards);
         }
 
@@ -301,7 +304,7 @@ namespace Dubito.Presentation
             play = MakeButton("Jouer", root.transform, new Vector2(0, 0), new Vector2(20, y), new Vector2(w, h), UiStyle.Brass, Color.clear, UiStyle.DarkInk, Play, theme != null ? theme.ButtonPlay : null);
             doubt = MakeButton("Douter", root.transform, new Vector2(.5f, 0), new Vector2(0, y - 4), new Vector2(w, h + 8), UiStyle.Wax, Color.clear, UiStyle.Ink, null, theme != null ? theme.ButtonDoubt : null);
             discard = MakeButton("Défausser le tas", root.transform, new Vector2(1, 0), new Vector2(-20, y), new Vector2(w, h), Color.clear, UiStyle.Leather, UiStyle.Ink,
-                () => { if (model.CanDiscard && !pending) { confirm = true; CancelHold(); Refresh(); } }, theme != null ? theme.ButtonDiscard : null);
+                () => { if (model.CanDiscard && !pending) { confirm = true; confirmOpenedAt = Time.unscaledTime; CancelHold(); Refresh(); } }, theme != null ? theme.ButtonDiscard : null);
             discardLabel = discard.GetComponentInChildren<TextMeshProUGUI>(true);
             discardLabel.lineSpacing = -24; discardLabel.fontSize = 23;
             Hook(play, () => model.PlayReason); Hook(doubt, () => model.DoubtReason); Hook(discard, () => model.DiscardReason);
@@ -327,12 +330,14 @@ namespace Dubito.Presentation
             confirmBox.raycastTarget = true;
             UiStyle.Place(confirmBox, new Vector2(.5f, 1), new Vector2(.5f, 0), new Vector2(0, 12), new Vector2(500, 150));
             confirmationText = UiStyle.Text(confirmation.transform, "Question", Body, 22, UiStyle.DarkInk);
-            UiStyle.Place(confirmationText, new Vector2(.5f, 1), new Vector2(.5f, 1), new Vector2(0, -16), new Vector2(340, 64));
+            UiStyle.Place(confirmationText, new Vector2(.5f, 1), new Vector2(.5f, 1), new Vector2(0, -14), new Vector2(440, 70));
             confirmationText.enableAutoSizing = true; confirmationText.fontSizeMin = 18; confirmationText.fontSizeMax = 22;
             confirmationText.lineSpacing = -12;
-            MakeButton("Oui", confirmation.transform, new Vector2(.5f, 0), new Vector2(-95, 14), new Vector2(170, 48), UiStyle.Brass, Color.clear, UiStyle.DarkInk,
-                () => { if (confirm && model.CanDiscard && !pending) Send(CommandKind.Discard, () => session.Discard()); }, theme != null ? theme.ButtonPlay : null);
-            MakeButton("Non", confirmation.transform, new Vector2(.5f, 0), new Vector2(95, 14), new Vector2(170, 48), Color.clear, UiStyle.Leather,
+            // A click within 0.25 s of opening is the second half of a double click, not a decision.
+            var yes = MakeButton("Retirer", confirmation.transform, new Vector2(.5f, 0), new Vector2(-112, 14), new Vector2(206, 48), UiStyle.Brass, Color.clear, UiStyle.DarkInk,
+                () => { if (confirm && model.CanDiscard && !pending && Time.unscaledTime - confirmOpenedAt >= .25f) Send(CommandKind.Discard, () => session.Discard()); }, theme != null ? theme.ButtonPlay : null);
+            confirmYesFeedback = yes.GetComponent<ActionButtonFeedback>();
+            MakeButton("Garder le tas", confirmation.transform, new Vector2(.5f, 0), new Vector2(112, 14), new Vector2(206, 48), Color.clear, UiStyle.Leather,
                 theme != null && theme.ButtonDiscard != null ? UiStyle.Ink : UiStyle.DarkInk, () => { confirm = false; Refresh(); }, theme != null ? theme.ButtonDiscard : null);
             if (theme != null) UiStyle.Skin(confirmBox, theme.Banner, 150);
             // Own canvas above the desk (order 15), under the shared revelation (20): the veil dims the whole table.
@@ -416,7 +421,7 @@ namespace Dubito.Presentation
             var button = box.gameObject.AddComponent<Button>();
             button.targetGraphic = box;
             button.navigation = new Navigation { mode = Navigation.Mode.None }; // Enter is owned by the named Play action, never uGUI submit.
-            var text = UiStyle.Text(box.transform, "Label", label.StartsWith("Défausser") || label == "Non" ? Body : Bold, size.y >= 50 ? 24 : 26, ink);
+            var text = UiStyle.Text(box.transform, "Label", label.StartsWith("Défausser") || label == "Garder le tas" ? Body : Bold, size.y >= 50 ? 24 : 26, ink);
             // Holding is required to doubt: say it on the button itself (D-135).
             text.text = label == "Douter" ? "Douter\n<size=70%>Maintenir</size>" : label; UiStyle.Stretch(text);
             if (label == "Douter") text.lineSpacing = -28;

@@ -111,7 +111,7 @@ namespace Dubito.Presentation
             var box = UiStyle.Box(canvas.transform, "Banner", UiStyle.Parchment, UiStyle.Wax, 4, 14);
             banner = box.gameObject;
             // Layout A (D-136): one band between the pile and the own hand, y 292-358 at 1080p.
-            UiStyle.Place(box, new Vector2(.5f, 0), new Vector2(.5f, 0), new Vector2(0, 292), new Vector2(10, 10));
+            UiStyle.Place(box, new Vector2(.5f, 0), new Vector2(.5f, 0), new Vector2(0, HandRankFraming.MessageBandBottom + 16), new Vector2(10, 10));
             var layout = banner.AddComponent<VerticalLayoutGroup>();
             layout.padding = new RectOffset(28, 28, 14, 16); layout.spacing = 2; layout.childAlignment = TextAnchor.MiddleCenter;
             layout.childControlWidth = layout.childControlHeight = true; layout.childForceExpandWidth = layout.childForceExpandHeight = false;

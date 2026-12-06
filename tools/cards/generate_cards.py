@@ -30,12 +30,12 @@ RED = "#C0182A"
 BLACK = "#151515"
 BURGUNDY = "#6E1423"
 BACK_GOLD = "#B08A4A"
-CORNER_X, CORNER_Y = 32, 36   # Y leaves room for the tail of Q in the rotated corner
-CORNER_WIDTH = 112
-CORNER_FONT_SIZE = 88
-CENTER_FONT_SIZE = 264
-CORNER_SUIT_SIZE = 48
-CENTER_SUIT_SIZE = 140
+CORNER_X, CORNER_Y = 28, 42   # Y leaves room for the tail of Q in the rotated corner
+CORNER_WIDTH = 190
+CORNER_FONT_SIZE = 176   # 2026-12-06 (D-199): index read at rest in the grouped hand
+CENTER_FONT_SIZE = 210
+CORNER_SUIT_SIZE = 44
+CENTER_SUIT_SIZE = 110
 ROOT = Path(__file__).resolve().parents[2]
 FONT_PATH = Path(__file__).resolve().parent / "fonts/LiberationSans-Bold.ttf"
 OUTPUT = ROOT / "unity/Assets/Dubito/Art/Cards/Faces"
@@ -150,10 +150,10 @@ def make_face(rank, value, name):
     ink = Image.new("RGB", image.size, FACE_BG)
     draw = ImageDraw.Draw(ink)
     color = RED if name in ("Diamonds", "Hearts") else BLACK
-    centered_text(draw, ((CORNER_X + CORNER_WIDTH/2)*s, (CORNER_Y + 32)*s),
+    centered_text(draw, ((CORNER_X + CORNER_WIDTH/2)*s, (CORNER_Y + 66)*s),
                   value, font(CORNER_FONT_SIZE), color)
     suit(draw, name, ((CORNER_X + (CORNER_WIDTH-CORNER_SUIT_SIZE)/2)*s,
-                     (CORNER_Y + 81)*s, CORNER_SUIT_SIZE*s, CORNER_SUIT_SIZE*s), color)
+                     (CORNER_Y + 146)*s, CORNER_SUIT_SIZE*s, CORNER_SUIT_SIZE*s), color)
     # Rotate the entire corner layer: exact placement and matching typography.
     # Both corners go on top of the figure through masks, never as a full paste.
     plain = Image.new("RGB", image.size, FACE_BG)
@@ -164,8 +164,8 @@ def make_face(rank, value, name):
     image.paste(flipped, (0, 0), mask.point(lambda p: 255 if p else 0))
     draw = ImageDraw.Draw(image)
     if rank not in FIGURES:
-        centered_text(draw, (WIDTH*s/2, 284*s), value, font(CENTER_FONT_SIZE), color)
-        suit(draw, name, ((WIDTH-CENTER_SUIT_SIZE)*s/2, 410*s,
+        centered_text(draw, (WIDTH*s/2, 330*s), value, font(CENTER_FONT_SIZE), color)
+        suit(draw, name, ((WIDTH-CENTER_SUIT_SIZE)*s/2, 430*s,
                          CENTER_SUIT_SIZE*s, CENTER_SUIT_SIZE*s), color)
     result = downsample(image)
     # Including the Lanczos fringe, every piece of ink stays inside the safe area

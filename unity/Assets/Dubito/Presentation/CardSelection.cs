@@ -58,6 +58,26 @@ namespace Dubito.Presentation
         public void Reset() { Progress = 0; fired = false; }
     }
 
+    // What the decision is about, said in the panel itself (research 2026-12-04 CARTES §6, D-199):
+    // the player reads who claimed what without looking for the desk bar.
+    public static class ActionPanelText
+    {
+        public static string Heading(PlayerView view, ActionPanelModel model, int selected, string speaker)
+        {
+            if (view.PendingWinnerId.HasValue && model.CanDoubt)
+                return $"Doute ou laisse {CardNames.PlayerName(view.PendingWinnerId.Value)} gagner";
+            if (selected > 0)
+                return speaker == null ? (model.ChooseRank ? "Tu ouvres" : "Ton annonce en préparation")
+                    : $"{speaker} {(model.ChooseRank ? "ouvre" : "annonce")}";
+            var last = view.LastAnnouncement;
+            if (model.CanDoubt && last != null)
+                return $"{CardNames.PlayerName(last.PlayerId)} annonce {last.CardCount} × {CardNames.Rank(last.AnnouncedRank)} : " +
+                       (model.CanDiscard ? "joue, doute ou défausse" : "joue ou doute");
+            if (model.ChooseRank) return speaker == null ? "Tu ouvres : choisis 1 à 4 cartes" : $"{speaker} ouvre : 1 à 4 cartes";
+            return model.CanDiscard ? "Choisis 1 à 4 cartes, ou défausse le tas" : "Choisis 1 à 4 cartes";
+        }
+    }
+
     public sealed class ActionPanelModel
     {
         public bool Visible, CanPlay, CanDoubt, CanDiscard, ChooseRank, HighlightDoubt, UrgentDoubt;

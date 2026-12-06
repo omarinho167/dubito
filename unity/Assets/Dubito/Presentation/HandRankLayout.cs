@@ -20,6 +20,9 @@ namespace Dubito.Presentation
         public const float SlotSpacing = .030f, ClosedSpacing = .003f, OpenSpacing = .016f, ChosenSpacing = .018f;
         public const float HalfSpan = (SlotCount - 1) * SlotSpacing / 2;
         public const float SelectedDepth = .010f, OpenDepth = .005f;
+        // Each rank sits above every card of the rank before it, so a group of 4 never hides the next corner (D-199).
+        // Thin on purpose: the stack must not thicken the hand (framing D-136). 3 × CardDepth < RankDepth.
+        public const float RankDepth = .0003f, CardDepth = .00008f;
         public Card[] Cards { get; }
         public HandRankGroup[] Groups { get; }
         public HandRankLayout(IReadOnlyList<Card> hand)
