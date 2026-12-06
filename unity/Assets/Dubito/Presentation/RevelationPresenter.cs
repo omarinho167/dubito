@@ -7,34 +7,45 @@ using UnityEngine.UI;
 
 namespace Dubito.Presentation
 {
-    // The only cinematic moment (UX §5): slight zoom on the pile, the contested cards turn over one
-    // by one, verdict in big letters, then the pile slides towards the player who picks it up.
+    // Full-screen revelation shared by every seat (D-186, D-187; mockups P-13, E-23, E-24 in art/style/ui/da7):
+    // darkened courtroom, big cards turned one by one, verdict in the same place, then back to the table.
+    // No zoom (D-165). Same duration as before (RevelationScript), so local and network timings are unchanged.
     // Calls `finished` at the end; the session then applies the verdict Core already computed.
     public sealed class RevelationPresenter : MonoBehaviour
     {
         const int MaxCards = 4;
-        const float CardThickness = 0.0008f;
+        const float CardHeight = 440f, CardWidth = CardHeight * 504f / 704f, CardGap = 72f;
 
-        [SerializeField] TableCardsView cards = null;
-        [SerializeField] TableSeating seating = null;
-        [SerializeField] Camera viewCamera = null;
-        [SerializeField] GameObject cardPrefab = null;
         [SerializeField] CardMaterialLibrary materials = null;
         [SerializeField] TMP_FontAsset font = null;
-        [SerializeField] float zoomFieldOfView = 46f;
+        [SerializeField] UiTheme theme = null;
 
-        readonly Transform[] shown = new Transform[MaxCards];
         Action finished;
         RevelationView revelation;
         long playingRevision = -1;
-        float elapsed, baseFieldOfView = 60f;
-        int cardCount, pileCount;
-        Vector3 rowCenter, slideOffset;
-        Quaternion faceUp;
-        GameObject canvas;
-        TextMeshProUGUI verdict, outcome;
+        float elapsed;
+        int cardCount;
+        bool reduced;
+
+        Canvas canvas;
+        CanvasGroup group;
+        TextMeshProUGUI title, claim, pileText, timerText, plateTitle, plateLine;
+        Image plate, plateRule;
+        readonly RectTransform[] slots = new RectTransform[MaxCards];
+        readonly RawImage[] faces = new RawImage[MaxCards];
+        readonly GameObject[] offRank = new GameObject[MaxCards];
+        readonly bool[] isOff = new bool[MaxCards];
+        Texture[] faceTextures = new Texture[MaxCards];
 
         public bool IsPlaying => playingRevision >= 0;
+        // The table interface steps aside while the shared revelation is on screen (mockups P-13, E-23, E-24).
+        public static bool AnyPlaying { get; private set; }
+        // The Escape menu and confirmations close when a revelation starts (D-191).
+        public static event Action Started;
+
+        TMP_FontAsset Body => theme != null && theme.Body != null ? theme.Body : font;
+        TMP_FontAsset Bold => theme != null && theme.Bold != null ? theme.Bold : font;
+        TMP_FontAsset Display => theme != null && theme.Display != null ? theme.Display : Bold;
 
         public void Show(PlayerView view, IReadOnlyList<int> seatOrder, Action onFinished)
         {
@@ -49,41 +60,30 @@ namespace Dubito.Presentation
             revelation = view.Revelation;
             playingRevision = view.Revision;
             elapsed = 0f;
+            reduced = UiStyle.ReducedMotion;
             cardCount = Mathf.Min(revelation.Cards.Count, MaxCards);
-            pileCount = view.PileCount;
-            if (viewCamera == null) viewCamera = Camera.main;
-            baseFieldOfView = viewCamera != null ? viewCamera.fieldOfView : 60f;
+            if (theme == null) { var hud = FindAnyObjectByType<TableHud>(); if (hud != null) theme = hud.Theme; }
+            EnsureCanvas();
 
-            // Row of revealed cards just above the pile, readable from the controlled seat.
-            Vector3 pile = cards.PileCenter;
-            float yaw = viewCamera != null ? viewCamera.transform.eulerAngles.y : 0f;
-            var seatYaw = Quaternion.Euler(0f, yaw, 0f);
-            rowCenter = pile + Vector3.up * (pileCount * CardThickness + 0.006f) + seatYaw * new Vector3(0f, 0f, -0.06f);
-            faceUp = seatYaw;
+            title.text = RevelationScript.Title(revelation);
+            claim.text = RevelationScript.Claim(revelation, view.RoundRank);
+            pileText.text = "Tas · " + CardNames.CardCount(view.PileCount);
+            timerText.text = "Chrono en pause";
+            float total = cardCount * CardWidth + (cardCount - 1) * CardGap;
             for (int i = 0; i < MaxCards; i++)
             {
-                if (shown[i] == null) shown[i] = CreateCard(i);
                 bool used = i < cardCount;
-                shown[i].gameObject.SetActive(used);
-                if (used) SetFace(shown[i], materials.Face(revelation.Cards[i]));
+                slots[i].gameObject.SetActive(used);
+                if (!used) continue;
+                slots[i].anchoredPosition = new Vector2(-total / 2 + CardWidth / 2 + i * (CardWidth + CardGap), 30);
+                faceTextures[i] = materials != null ? materials.Face(revelation.Cards[i]).mainTexture : null;
+                isOff[i] = RevelationScript.IsOffRank(revelation.Cards[i], view.RoundRank);
             }
-
-            EnsureCanvas();
-            verdict.text = RevelationScript.Verdict(revelation);
-            verdict.color = revelation.IsDoubtCorrect ? new Color(1f, .42f, .36f) : new Color(.55f, .95f, .6f);
-            ApplyOutcome(seatOrder);
-            canvas.SetActive(false);
+            plateLine.text = RevelationScript.PickUp(revelation, view.PileCount);
+            canvas.gameObject.SetActive(true);
+            AnyPlaying = true;
+            Started?.Invoke();
             Animate();
-        }
-
-        // Pile destination and outcome text come from Core's RevelationView.PileRecipientId.
-        void ApplyOutcome(IReadOnlyList<int> seatOrder)
-        {
-            Vector3 pile = cards.PileCenter;
-            int? picker = RevelationScript.PickerId(revelation);
-            Vector3 target = picker.HasValue ? SeatPosition(seatOrder, picker.Value) : pile + faceUp * new Vector3(1.2f, 0f, 0f);
-            slideOffset = Vector3.ProjectOnPlane(target - pile, Vector3.up) * 0.65f;
-            outcome.text = RevelationScript.Outcome(revelation, pileCount);
         }
 
         void Update()
@@ -102,23 +102,29 @@ namespace Dubito.Presentation
 
         void Animate()
         {
-            float zoomIn = Smooth(elapsed / RevelationScript.ZoomIn);
-            float slide = Smooth((elapsed - RevelationScript.SlideStart(cardCount)) / RevelationScript.Slide);
-            if (viewCamera != null)
-                viewCamera.fieldOfView = Mathf.Lerp(baseFieldOfView, zoomFieldOfView, zoomIn * (1f - slide));
+            float fadeIn = Smooth(elapsed / RevelationScript.ZoomIn);
+            float fadeOut = Smooth((elapsed - RevelationScript.SlideStart(cardCount)) / RevelationScript.Slide);
+            group.alpha = reduced ? (fadeOut < 1 ? 1 : 0) : fadeIn * (1f - fadeOut);
 
-            Vector3 offset = slideOffset * slide;
             for (int i = 0; i < cardCount; i++)
             {
-                // Flip around the card's own vertical image axis, with a small lift during the turn.
+                // Each card turns on its vertical axis: its width shrinks to the edge, the face replaces the back.
                 float start = RevelationScript.ZoomIn + RevelationScript.FlipEach * i;
-                float flip = Smooth((elapsed - start) / RevelationScript.FlipTime);
-                float x = (i - (cardCount - 1) / 2f) * 0.075f;
-                Vector3 position = rowCenter + faceUp * new Vector3(x, 0f, 0f) + Vector3.up * (Mathf.Sin(flip * Mathf.PI) * 0.04f + i * 0.0002f);
-                shown[i].SetPositionAndRotation(position + offset, faceUp * Quaternion.Euler(0f, 0f, 180f * (1f - flip)));
+                float flip = reduced ? (elapsed >= RevelationScript.ZoomIn ? 1 : 0) : Smooth((elapsed - start) / RevelationScript.FlipTime);
+                bool faceUp = flip >= .5f;
+                faces[i].texture = faceUp ? faceTextures[i] : materials != null ? materials.Back.mainTexture : null;
+                slots[i].localScale = new Vector3(Mathf.Max(.02f, Mathf.Abs(Mathf.Cos(flip * Mathf.PI))), 1, 1);
+                offRank[i].SetActive(faceUp && isOff[i] && elapsed >= RevelationScript.FlipsEnd(cardCount));
             }
-            cards.SetPileOffset(offset);
-            canvas.SetActive(elapsed >= RevelationScript.FlipsEnd(cardCount));
+
+            bool verdict = elapsed >= RevelationScript.FlipsEnd(cardCount);
+            plateTitle.text = verdict ? RevelationScript.Verdict(revelation) : "Révélation en cours…";
+            plateTitle.font = verdict ? Display : Bold;
+            plateTitle.fontSize = verdict ? 66 : 46;
+            plateTitle.rectTransform.anchoredPosition = new Vector2(0, verdict ? 28 : 0);
+            plateLine.gameObject.SetActive(verdict);
+            plateRule.gameObject.SetActive(verdict);
+            plate.color = verdict && revelation.IsDoubtCorrect ? UiStyle.Hex(0x5E1A22) : UiStyle.Hex(0x3A2418);
         }
 
         public void Cancel() { if (IsPlaying) Stop(); }
@@ -129,72 +135,83 @@ namespace Dubito.Presentation
         {
             playingRevision = -1;
             finished = null;
-            if (viewCamera != null) viewCamera.fieldOfView = baseFieldOfView;
-            foreach (var card in shown) if (card != null) card.gameObject.SetActive(false);
-            if (canvas != null) canvas.SetActive(false);
-            cards.SetPileOffset(Vector3.zero);
-        }
-
-        Vector3 SeatPosition(IReadOnlyList<int> seatOrder, int playerId)
-        {
-            for (int i = 0; i < seatOrder.Count; i++)
-                if (seatOrder[i] == playerId) return seating.SeatAnchor(i).position;
-            return cards.PileCenter;
-        }
-
-        Transform CreateCard(int index)
-        {
-            var card = Instantiate(cardPrefab, transform);
-            card.name = $"RevealedCard_{index}";
-            foreach (var collider in card.GetComponentsInChildren<Collider>(true)) collider.enabled = false;
-            card.SetActive(false);
-            return card.transform;
-        }
-
-        void SetFace(Transform card, Material face)
-        {
-            foreach (var renderer in card.GetComponentsInChildren<Renderer>(true))
-            {
-                var slots = renderer.sharedMaterials;
-                for (int s = 0; s < slots.Length; s++)
-                    slots[s] = slots[s] != null && slots[s].name.StartsWith("M_CardBack", StringComparison.Ordinal) ? materials.Back : face;
-                renderer.sharedMaterials = slots;
-            }
+            AnyPlaying = false;
+            if (canvas != null) canvas.gameObject.SetActive(false);
         }
 
         void EnsureCanvas()
         {
             if (canvas != null) return;
-            canvas = new GameObject("RevelationCanvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
-            canvas.transform.SetParent(transform, false);
-            var c = canvas.GetComponent<Canvas>();
-            c.renderMode = RenderMode.ScreenSpaceOverlay;
-            c.sortingOrder = 20;
-            var scaler = canvas.GetComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1920, 1080);
-            scaler.matchWidthOrHeight = .5f;
-            verdict = Label("Verdict", 120, new Vector2(0, 150), FontStyles.Bold);
-            outcome = Label("Outcome", 36, new Vector2(0, 60), FontStyles.Normal);
+            canvas = UiStyle.OverlayCanvas(transform, "RevelationCanvas", 20, true);
+            group = canvas.gameObject.AddComponent<CanvasGroup>();
+            group.blocksRaycasts = true; // the table cannot be clicked during the revelation
+
+            var veil = UiStyle.Box(canvas.transform, "Veil", UiStyle.WithAlpha(UiStyle.Hex(0x120C0E), .8f), Color.clear, 0, 1);
+            UiStyle.Stretch(veil); veil.raycastTarget = true;
+
+            // Header: ornament, title, then pile / claim / paused timer, then a rule (P-13).
+            Rule(new Vector2(-470, -66), 860); Rule(new Vector2(470, -66), 860);
+            Diamond(new Vector2(0, -66), 22, UiStyle.Brass);
+            Diamond(new Vector2(-900, -66), 9, UiStyle.Brass); Diamond(new Vector2(900, -66), 9, UiStyle.Brass);
+            title = Text("Title", Bold, 58, UiStyle.Gold, new Vector2(0, -150), new Vector2(1600, 80));
+            claim = Text("Claim", Bold, 34, UiStyle.Ink, new Vector2(0, -220), new Vector2(900, 50));
+            pileText = Text("Pile", Body, 32, UiStyle.Muted, new Vector2(-850, -220), new Vector2(400, 50), TextAlignmentOptions.Left, 0);
+            timerText = Text("Timer", Body, 32, UiStyle.Muted, new Vector2(850, -220), new Vector2(400, 50), TextAlignmentOptions.Right, 1);
+            Rule(new Vector2(0, -270), 1700);
+
+            for (int i = 0; i < MaxCards; i++)
+            {
+                var frame = UiStyle.Box(canvas.transform, $"Card_{i}", UiStyle.Brass, Color.clear, 0, 10);
+                slots[i] = UiStyle.Place(frame, new Vector2(.5f, .5f), new Vector2(.5f, .5f), Vector2.zero, new Vector2(CardWidth + 8, CardHeight + 8));
+                var face = new GameObject("Face", typeof(RectTransform)).AddComponent<RawImage>();
+                face.transform.SetParent(frame.transform, false); UiStyle.Stretch(face, 4); face.raycastTarget = false;
+                faces[i] = face;
+                // "Valeur différente" under the card that proves the lie (E-23).
+                var mark = new GameObject("OffRank", typeof(RectTransform));
+                mark.transform.SetParent(frame.transform, false);
+                UiStyle.Place(mark.GetComponent<RectTransform>(), new Vector2(.5f, 0), new Vector2(.5f, 1), new Vector2(0, -6), new Vector2(360, 70));
+                var tick = UiStyle.Box(mark.transform, "Tick", UiStyle.Brass, Color.clear, 0, 1);
+                UiStyle.Place(tick, new Vector2(.5f, 1), new Vector2(.5f, 1), Vector2.zero, new Vector2(2, 22));
+                var label = UiStyle.Text(mark.transform, "Text", Bold, 30, UiStyle.Gold);
+                UiStyle.Place(label, new Vector2(.5f, 1), new Vector2(.5f, 1), new Vector2(0, -24), new Vector2(360, 40));
+                label.text = "Valeur différente";
+                offRank[i] = mark;
+            }
+
+            // Bottom plate: "Révélation en cours…", then the verdict and who picks up (E-23, E-24).
+            plate = UiStyle.Box(canvas.transform, "Plate", UiStyle.Hex(0x3A2418), UiStyle.Brass, 3, 8);
+            UiStyle.Place(plate, new Vector2(.5f, 0), new Vector2(.5f, 0), new Vector2(0, 62), new Vector2(920, 176));
+            var inner = UiStyle.Box(plate.transform, "Inner", Color.clear, UiStyle.WithAlpha(UiStyle.Brass, .7f), 1.5f, 4);
+            UiStyle.Stretch(inner, 10);
+            plateTitle = UiStyle.Text(plate.transform, "Verdict", Bold, 46, UiStyle.Gold);
+            UiStyle.Place(plateTitle, new Vector2(.5f, .5f), new Vector2(.5f, .5f), Vector2.zero, new Vector2(860, 80));
+            plateRule = UiStyle.Box(plate.transform, "Rule", UiStyle.WithAlpha(UiStyle.Brass, .8f), Color.clear, 0, 1);
+            UiStyle.Place(plateRule, new Vector2(.5f, .5f), new Vector2(.5f, .5f), new Vector2(0, -14), new Vector2(460, 2));
+            plateLine = UiStyle.Text(plate.transform, "PickUp", Body, 36, UiStyle.Ink);
+            UiStyle.Place(plateLine, new Vector2(.5f, .5f), new Vector2(.5f, .5f), new Vector2(0, -48), new Vector2(860, 50));
+            canvas.gameObject.SetActive(false);
         }
 
-        TextMeshProUGUI Label(string objectName, float size, Vector2 position, FontStyles style)
+        TextMeshProUGUI Text(string name, TMP_FontAsset f, float size, Color color, Vector2 fromTop, Vector2 box,
+            TextAlignmentOptions align = TextAlignmentOptions.Center, float pivotX = .5f)
         {
-            var go = new GameObject(objectName, typeof(RectTransform));
-            go.transform.SetParent(canvas.transform, false);
-            var text = go.AddComponent<TextMeshProUGUI>();
-            text.font = font != null ? font : TMP_Settings.defaultFontAsset;
-            text.fontSize = size;
-            text.fontStyle = style;
-            text.alignment = TextAlignmentOptions.Center;
-            text.raycastTarget = false;
-            text.outlineWidth = 0.2f;
-            text.outlineColor = new Color32(0, 0, 0, 200);
-            var rt = text.rectTransform;
-            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(.5f, .5f);
-            rt.anchoredPosition = position;
-            rt.sizeDelta = new Vector2(1400, size * 1.4f);
-            return text;
+            var t = UiStyle.Text(canvas.transform, name, f, size, color, align);
+            UiStyle.Place(t, new Vector2(.5f, 1), new Vector2(pivotX, .5f), fromTop, box);
+            return t;
+        }
+
+        void Rule(Vector2 fromTop, float width)
+        {
+            var line = UiStyle.Box(canvas.transform, "Rule", UiStyle.WithAlpha(UiStyle.Brass, .75f), Color.clear, 0, 1);
+            UiStyle.Place(line, new Vector2(.5f, 1), new Vector2(.5f, .5f), fromTop, new Vector2(width, 2));
+        }
+
+        void Diamond(Vector2 fromTop, float size, Color color)
+        {
+            var d = UiStyle.Box(canvas.transform, "Diamond", Color.clear, color, 2, 1);
+            UiStyle.Place(d, new Vector2(.5f, 1), new Vector2(.5f, .5f), fromTop, new Vector2(size, size));
+            d.transform.localRotation = Quaternion.Euler(0, 0, 45);
+            if (size < 12) d.color = color;
         }
 
         static float Smooth(float t) => Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t));

@@ -22,6 +22,27 @@ namespace Dubito.Presentation
 
         public static int? PickerId(RevelationView revelation) => revelation.PileRecipientId;
 
+        // Full-screen revelation wording (D-186, mockups P-13, E-23, E-24): same text on every seat.
+        public static string Title(RevelationView revelation) =>
+            $"{CardNames.PlayerName(revelation.DoubterId)} doute de {CardNames.PlayerName(revelation.AccusedPlayerId)}";
+
+        public static string Claim(RevelationView revelation, CardRank? announced) =>
+            announced.HasValue
+                ? $"{CardNames.PlayerName(revelation.AccusedPlayerId)} a annoncé {revelation.Cards.Count} × {CardNames.Rank(announced.Value)}"
+                : "";
+
+        // "Hugo ramasse les 7 cartes" / "Victoire confirmée pour Hugo".
+        public static string PickUp(RevelationView revelation, int pileCount)
+        {
+            if (!revelation.PileRecipientId.HasValue)
+                return $"Victoire confirmée pour {CardNames.PlayerName(revelation.AccusedPlayerId)}";
+            string picker = CardNames.PlayerName(revelation.PileRecipientId.Value);
+            return pileCount <= 1 ? $"{picker} ramasse la carte" : $"{picker} ramasse les {pileCount} cartes";
+        }
+
+        // The card that proves the lie is marked "Valeur différente".
+        public static bool IsOffRank(Card card, CardRank? announced) => announced.HasValue && card.Rank != announced.Value;
+
         public static string Outcome(RevelationView revelation, int pileCount)
         {
             string accused = CardNames.PlayerName(revelation.AccusedPlayerId);

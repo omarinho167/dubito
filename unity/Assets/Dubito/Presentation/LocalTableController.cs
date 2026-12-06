@@ -59,6 +59,7 @@ namespace Dubito.Presentation
             };
             messages.LobbyRequested += () => NetworkLobbyRequested?.Invoke();
             messages.QuitRequested += () => LeaveRequested?.Invoke();
+            actionPanel.QuitRequested += () => LeaveRequested?.Invoke();
         }
 
         // End screen buttons outside a local game (handled by the lobby screen).

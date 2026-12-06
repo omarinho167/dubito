@@ -19,12 +19,13 @@ namespace Dubito.Presentation
         [SerializeField] TMP_FontAsset font = null; // fallback when no theme
         [SerializeField] Vector3 opponentLabelOffset = new Vector3(0, 1.62f, 0f); // above the wig (D-99)
 
+        public UiTheme Theme => theme;
         public float TimerDisplayScale { get; set; } = 1f;
         public int DisplaySeconds { get; private set; }
 
         Canvas canvas;
         RectTransform canvasRect, seal, chip;
-        TextMeshProUGUI sealTop, sealRank, sealPile, chipText;
+        TextMeshProUGUI sealTop, sealRank, sealPile, chipText, barClaim, barTurn;
 
         sealed class Label
         {
@@ -54,8 +55,16 @@ namespace Dubito.Presentation
             var last = view.LastAnnouncement;
             string author = last == null ? "" : PlayerVoice.Addresses(view, last.PlayerId) ? "Toi" : CardNames.PlayerName(last.PlayerId);
             string claim = last == null ? "" : $"{last.CardCount} × {CardNames.Rank(last.AnnouncedRank)}";
-            chipText.text = last == null ? "" : $"{author} : {claim}";
-            chip.gameObject.SetActive(last != null && view.PileCount > 0);
+            // Mockup E-18: no seal on the table; the pile says its size, the announcement goes to the desk bar.
+            seal.gameObject.SetActive(false);
+            chipText.text = "Tas · " + CardNames.CardCount(view.PileCount);
+            chip.gameObject.SetActive(view.PileCount > 0);
+            barClaim.text = last != null && view.PileCount > 0
+                ? (author == "Toi" ? $"Tu as annoncé {claim}" : $"{author} a annoncé {claim}")
+                : view.RoundRank.HasValue ? $"Manche : {CardNames.Rank(view.RoundRank.Value)}" : "Ouverture libre";
+            string active = PlayerVoice.Addresses(view, view.ActivePlayerId) ? "À toi de jouer" : $"À {CardNames.PlayerName(view.ActivePlayerId)} de jouer";
+            barTurn.text = !playing ? "" : view.IsTimerPaused ? active : $"{active} · {DisplaySeconds} s";
+            barTurn.color = PlayerVoice.Addresses(view, view.ActivePlayerId) ? UiStyle.Gold : UiStyle.Ink;
 
             for (int i = 0; i < labels.Length; i++)
             {
@@ -70,14 +79,11 @@ namespace Dubito.Presentation
                 bool pendingWinner = view.PendingWinnerId == id && playing;
                 label.Name.text = CardNames.PlayerName(id);
                 label.Count.text = CardNames.CardCount(count);
-                label.Count.color = UiStyle.Gold;
+                // Text only above the heads (D-175): the active player's name in gold, the timer stays in the desk (D-158).
+                label.Name.color = turn ? UiStyle.Gold : UiStyle.Ink;
+                label.Count.color = pendingWinner ? UiStyle.Gold : UiStyle.Muted;
                 label.Count.font = pendingWinner ? Bold : Body;
-                label.Timer.SetActive(turn && !view.IsTimerPaused);
-                label.Seconds.text = DisplaySeconds.ToString();
-                bool plate = theme != null && theme.NamePlate != null;
-                label.Box.color = plate ? new Color(1, 1, 1, 0) : UiStyle.WithAlpha(UiStyle.Ground, turn || pendingWinner ? .85f : .7f);
-                UiStyle.SetBorder(label.Box, pendingWinner ? UiStyle.Gold : turn ? (plate ? UiStyle.WithAlpha(UiStyle.Gold, .8f) : UiStyle.Brass)
-                    : plate ? Color.clear : UiStyle.WithAlpha(UiStyle.Brass, .6f));
+                label.Timer.SetActive(false);
                 label.Rect.gameObject.SetActive(true);
             }
             LateUpdate();
@@ -106,11 +112,32 @@ namespace Dubito.Presentation
             sealPile.enableAutoSizing = sealTop.enableAutoSizing = true; sealPile.fontSizeMin = sealTop.fontSizeMin = 15; sealPile.fontSizeMax = sealTop.fontSizeMax = 18;
             ((RectTransform)sealPile.transform).sizeDelta = ((RectTransform)sealTop.transform).sizeDelta = new Vector2(84, 22);
 
-            var chipBox = UiStyle.Box(canvas.transform, "LastAnnouncement", UiStyle.WithAlpha(UiStyle.Parchment, .92f), Color.clear, 0, 8);
-            chip = UiStyle.Place(chipBox, new Vector2(.5f, .5f), new Vector2(0, .5f), Vector2.zero, new Vector2(10, 38));
-            Fit(chipBox.gameObject, theme != null && theme.Banner != null ? 26 : 14, 7);
-            if (theme != null) UiStyle.Skin(chipBox, theme.Banner, 50);
-            chipText = UiStyle.Text(chip, "Text", Italic, 24, UiStyle.DarkInk);
+            var chipBox = UiStyle.Box(canvas.transform, "PileCount", UiStyle.WithAlpha(UiStyle.Hex(0x1E1512), .88f), Color.clear, 0, 8);
+            chip = UiStyle.Place(chipBox, new Vector2(.5f, .5f), new Vector2(.5f, 1), Vector2.zero, new Vector2(10, 38));
+            Fit(chipBox.gameObject, 14, 5);
+            chipText = UiStyle.Text(chip, "Text", Body, 27, UiStyle.Ink);
+
+            // Desk bar along the bottom (mockup E-18): the announcement to judge on the left, whose turn and the timer on the right.
+            var bar = UiStyle.Box(canvas.transform, "DeskBar", UiStyle.Hex(0x3B151B, .94f), Color.clear, 0, 2);
+            var barRect = (RectTransform)bar.transform;
+            barRect.anchorMin = new Vector2(0, 0); barRect.anchorMax = new Vector2(1, 0); barRect.pivot = new Vector2(.5f, 0);
+            barRect.offsetMin = new Vector2(12, 2); barRect.offsetMax = new Vector2(-12, 2); barRect.sizeDelta = new Vector2(-24, 44);
+            foreach (float y in new[] { 1f, 0f })
+            {
+                var edge = UiStyle.Box(bar.transform, "Edge", UiStyle.WithAlpha(UiStyle.Brass, .85f), Color.clear, 0, 1);
+                var er = (RectTransform)edge.transform; er.anchorMin = new Vector2(0, y); er.anchorMax = new Vector2(1, y); er.pivot = new Vector2(.5f, y); er.sizeDelta = new Vector2(0, 2); er.anchoredPosition = Vector2.zero;
+            }
+            var mid = UiStyle.Box(bar.transform, "Diamond", UiStyle.Brass, Color.clear, 0, 1);
+            UiStyle.Place(mid, new Vector2(.5f, .5f), new Vector2(.5f, .5f), Vector2.zero, new Vector2(9, 9)); mid.transform.localRotation = Quaternion.Euler(0, 0, 45);
+            foreach (float x in new[] { -95f, 95f })
+            {
+                var rule = UiStyle.Box(bar.transform, "Rule", UiStyle.WithAlpha(UiStyle.Brass, .6f), Color.clear, 0, 1);
+                UiStyle.Place(rule, new Vector2(.5f, .5f), new Vector2(.5f, .5f), new Vector2(x, 0), new Vector2(150, 1.5f));
+            }
+            barClaim = UiStyle.Text(bar.transform, "Claim", Body, 31, UiStyle.Ink, TextAlignmentOptions.Left);
+            UiStyle.Place(barClaim, new Vector2(0, .5f), new Vector2(0, .5f), new Vector2(42, 0), new Vector2(760, 46));
+            barTurn = UiStyle.Text(bar.transform, "Turn", Body, 31, UiStyle.Ink, TextAlignmentOptions.Right);
+            UiStyle.Place(barTurn, new Vector2(1, .5f), new Vector2(1, .5f), new Vector2(-42, 0), new Vector2(760, 46));
 
         }
 
@@ -127,14 +154,13 @@ namespace Dubito.Presentation
         Label CreateLabel(int seat)
         {
             var label = new Label();
-            label.Box = UiStyle.Box(canvas.transform, $"OpponentLabel_{seat}", UiStyle.WithAlpha(UiStyle.Ground, .7f), UiStyle.WithAlpha(UiStyle.Brass, .6f), 1.5f, 30);
+            label.Box = UiStyle.Box(canvas.transform, $"OpponentLabel_{seat}", Color.clear, Color.clear, 0, 30);
             label.Rect = UiStyle.Place(label.Box, new Vector2(.5f, .5f), new Vector2(.5f, 0), Vector2.zero, new Vector2(10, 60));
             var layout = label.Box.gameObject.AddComponent<HorizontalLayoutGroup>();
             layout.padding = new RectOffset(14, 20, 7, 7); layout.spacing = 10; layout.childAlignment = TextAnchor.MiddleCenter;
             layout.childControlWidth = layout.childControlHeight = true; layout.childForceExpandWidth = layout.childForceExpandHeight = false;
             var fitter = label.Box.gameObject.AddComponent<ContentSizeFitter>();
             fitter.horizontalFit = fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-            if (theme != null && theme.NamePlate != null) { UiStyle.Skin(label.Box, theme.NamePlate, 62); layout.padding = new RectOffset(16, 26, 8, 8); }
 
             // Timer of the active player: wax ring with the seconds.
             var ring = UiStyle.Box(label.Rect, "Timer", Color.clear, UiStyle.Wax, 4, 19);
@@ -147,14 +173,16 @@ namespace Dubito.Presentation
             var vertical = column.AddComponent<VerticalLayoutGroup>();
             vertical.childAlignment = TextAnchor.MiddleCenter; vertical.spacing = -4;
             vertical.childControlWidth = vertical.childControlHeight = true; vertical.childForceExpandWidth = vertical.childForceExpandHeight = false;
-            label.Name = UiStyle.Text(column.transform, "Name", Body, 26, UiStyle.Ink);
-            label.Count = UiStyle.Text(column.transform, "Count", Body, 20, UiStyle.Gold);
+            label.Name = UiStyle.Text(column.transform, "Name", Bold, 34, UiStyle.Ink);
+            label.Count = UiStyle.Text(column.transform, "Count", Body, 24, UiStyle.Muted);
+            foreach (var t in new[] { label.Name, label.Count }) { t.outlineWidth = .18f; t.outlineColor = new Color32(20, 12, 10, 200); }
             return label;
         }
 
         void LateUpdate()
         {
             if (canvas == null) return;
+            canvas.enabled = !RevelationPresenter.AnyPlaying;
             if (viewCamera == null) viewCamera = Camera.main;
             var bounds = canvasRect.rect;
             for (int i = 0; i < labels.Length; i++)
@@ -177,7 +205,7 @@ namespace Dubito.Presentation
                 {
                     // Layout A (D-136): seal left of the pile, announcement label under the pile, both clear of its cards.
                     seal.anchoredPosition = pile + new Vector2(-240, -40);
-                    chip.anchoredPosition = pile + new Vector2(-150, -80);
+                    chip.anchoredPosition = pile + new Vector2(0, -45);
                 }
             }
         }

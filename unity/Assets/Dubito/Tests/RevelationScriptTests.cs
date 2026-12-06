@@ -52,6 +52,22 @@ namespace Dubito.Tests
         }
 
         [Test]
+        public void FullScreenWordingNamesBothPlayersAndThePicker()
+        {
+            var session = NewSession();
+            int liar = session.ControlledPlayerId;
+            var card = session.CurrentView.Hand[0];
+            var announced = card.Rank == CardRank.King ? CardRank.Queen : CardRank.King;
+            var view = PlayThenDoubt(session, card, announced);
+            var r = view.Revelation;
+
+            Assert.That(RevelationScript.Title(r), Is.EqualTo($"{CardNames.PlayerName(r.DoubterId)} doute de {CardNames.PlayerName(liar)}"));
+            Assert.That(RevelationScript.Claim(r, view.RoundRank), Is.EqualTo($"{CardNames.PlayerName(liar)} a annoncé 1 × {CardNames.Rank(announced)}"));
+            Assert.That(RevelationScript.PickUp(r, view.PileCount), Is.EqualTo($"{CardNames.PlayerName(liar)} ramasse la carte"));
+            Assert.That(RevelationScript.IsOffRank(r.Cards[0], view.RoundRank), Is.True);
+        }
+
+        [Test]
         public void RevelationLastsAboutThreeSeconds()
         {
             Assert.That(RevelationScript.Duration(2), Is.InRange(2.5f, 3.5f));

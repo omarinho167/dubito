@@ -25,6 +25,8 @@ namespace Dubito.Presentation
         float restingFontSize;
         public Transform Visual => visual;
 
+        public void SetRestingLabel(string text) => restingLabel = text;
+
         public void Initialize(Button value, TextMeshProUGUI text, string title)
         {
             button = value; label = text; restingLabel = text.text; restingFontSize = text.fontSize; pendingLabel = title + "…";

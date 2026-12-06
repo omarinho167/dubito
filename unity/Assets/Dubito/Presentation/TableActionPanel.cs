@@ -33,11 +33,15 @@ namespace Dubito.Presentation
         CommandKind pendingKind;
         double pendingAt;
         public TableMessages Messages { private get; set; }
+        // Escape menu (D-181, D-183): centred over a dark veil; "Quitter la partie" leaves like the end screen's Quit.
+        public event Action QuitRequested;
+        public bool MenuOpen => menu != null && menu.activeSelf;
+        GameObject menu;
         string hoverReason = "", idleHint = Shortcuts;
         int ownTurns;            // shortcut reminders during the first 3 own turns of a game (D-135)
         const int ReminderTurns = 3;
         GameObject root, confirmation, timer;
-        TextMeshProUGUI announcement, heading, status, confirmationText, seconds;
+        TextMeshProUGUI announcement, heading, status, confirmationText, seconds, discardLabel;
         Button play, doubt, discard, previous, next;
         ActionButtonFeedback playFeedback, doubtFeedback, discardFeedback;
         Image gauge, panelBox;
@@ -99,7 +103,7 @@ namespace Dubito.Presentation
             bool none = selection.Count == 0;
             heading.text = urgent ? $"Doute ou laisse {winner} gagner"
                 : none ? "Choisis 1 à 4 cartes"
-                : speaker == null ? (model.ChooseRank ? "Tu ouvres" : "Ton annonce")
+                : speaker == null ? (model.ChooseRank ? "Tu ouvres" : "Ton annonce en préparation")
                 : $"{speaker} {(model.ChooseRank ? "ouvre" : "annonce")}";
             heading.color = urgent ? UiStyle.Gold : none ? UiStyle.Ink : UiStyle.Muted;
             // Opening: the rank to announce stays visible and adjustable even before choosing cards.
@@ -113,6 +117,8 @@ namespace Dubito.Presentation
             previous.interactable = next.interactable = !pending && !confirm;
             idleHint = urgent ? $"Jouer confirme la victoire de {winner} · Défausser interdit" : ownTurns <= ReminderTurns ? Shortcuts : "";
             confirmation.SetActive(confirm);
+            // "Défausser le tas" says how many cards would leave (mockup E-18).
+            discardFeedback.SetRestingLabel(view.PileCount > 0 ? $"Défausser le tas\n<size=70%>{CardNames.CardCount(view.PileCount)}</size>" : "Défausser le tas");
             // Two short lines that fit between the scroll's rolled ends (bug seen by the owner 2026-12-01).
             confirmationText.text = $"Retirer {(view.PileCount > 1 ? "les " : "")}{CardNames.CardCount(view.PileCount)} du tas\net passer ton tour ?";
             cards.SetSelection(selection.Cards);
@@ -128,10 +134,13 @@ namespace Dubito.Presentation
             menuInputs = new InputActionMap("Menus");
             cancelInput = menuInputs.AddAction("Annuler", InputActionType.Button, "<Keyboard>/escape");
         }
-        void OnEnable() { gameInputs?.Enable(); menuInputs?.Enable(); }
+        void OnEnable() { gameInputs?.Enable(); menuInputs?.Enable(); RevelationPresenter.Started += CloseForRevelation; }
+        // D-191: the shared revelation closes the menu and any open confirmation, for the whole table at once.
+        void CloseForRevelation() { SetMenu(false); confirm = false; CancelHold(); Refresh(); }
+        void SetMenu(bool open) { if (menu != null) menu.SetActive(open); if (open) CancelHold(HoldCancelReason.Escape); }
         void OnDisable()
         {
-            gameInputs?.Disable(); menuInputs?.Disable(); CancelHold();
+            gameInputs?.Disable(); menuInputs?.Disable(); CancelHold(); RevelationPresenter.Started -= CloseForRevelation; SetMenu(false);
             if (root != null) root.transform.parent.gameObject.SetActive(false);
         }
         void OnApplicationFocus(bool focused) { if (!focused) CancelHold(HoldCancelReason.FocusLoss); }
@@ -143,10 +152,15 @@ namespace Dubito.Presentation
             if (view == null) return;
             if (cancelInput.WasPressedThisFrame())
             {
-                if (!pending) { if (confirm) confirm = false; else selection.Reset(); }
+                // Priority (P-22): close the menu, else drop the selection, else cancel the confirmation, else open the menu.
+                if (MenuOpen) SetMenu(false);
+                else if (!pending && selection.Count > 0) selection.Reset();
+                else if (!pending && confirm) confirm = false;
+                else if (view.Phase != GamePhase.Revelation) SetMenu(true);
                 CancelHold(HoldCancelReason.Escape); Refresh();
                 return; // A held D cannot re-arm on the cancellation frame.
             }
+            if (MenuOpen) { CancelHold(); return; }
             bool keyboardAllowed = !TextFieldFocused && Application.isFocused;
             if (keyboardAllowed && !confirm && playInput.WasPressedThisFrame()) Play();
             bool allowed = model.CanDoubt && !pending && !confirm && Application.isFocused;
@@ -157,7 +171,7 @@ namespace Dubito.Presentation
             status.text = state.Length > 0 ? state : idleHint;
             status.color = state.Length > 0 ? UiStyle.Gold : UiStyle.Hint;
             bool timed = hud != null && view.Phase == GamePhase.Playing && !view.IsTimerPaused;
-            timer.SetActive(timed);
+            timer.SetActive(false); // the timer is in the desk bar (TableHud), once
             if (timed) seconds.text = hud.DisplaySeconds.ToString();
         }
 
@@ -165,6 +179,7 @@ namespace Dubito.Presentation
         void LateUpdate()
         {
             if (view == null) return;
+            if (root != null) root.SetActive(model.Visible && !RevelationPresenter.AnyPlaying);
             // EventSystem has now delivered mouse release/exit before testing the threshold.
             bool allowed = model.CanDoubt && !pending && !confirm && Application.isFocused;
             if (hold.Tick(Time.unscaledTimeAsDouble, allowed)) Send(CommandKind.Doubt, () => session.Doubt());
@@ -256,7 +271,7 @@ namespace Dubito.Presentation
             panelBox = UiStyle.Box(canvas.transform, "ActionPanel", UiStyle.WithAlpha(UiStyle.Ground, .9f), UiStyle.Brass, 2, 16);
             root = panelBox.gameObject;
             // Layout A (D-136): (1380,864)-(1872,1032) at 1080p, give or take the texts' needs.
-            UiStyle.Place(panelBox, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-48, 44), new Vector2(500, 186));
+            UiStyle.Place(panelBox, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-24, 66), new Vector2(560, 192));
             panelBox.raycastTarget = true; // clicks on the panel never select a card behind it
             if (theme != null) UiStyle.Skin(panelBox, theme.Panel, 186);
 
@@ -265,18 +280,20 @@ namespace Dubito.Presentation
             timer = ring.gameObject;
             seconds = UiStyle.Text(ring.transform, "Seconds", Bold, 19, UiStyle.Ink); UiStyle.Stretch(seconds);
             heading = UiStyle.Text(root.transform, "Heading", Body, 22, UiStyle.Muted, TextAlignmentOptions.Left);
-            UiStyle.Place(heading, new Vector2(0, 1), new Vector2(0, 1), new Vector2(72, -13), new Vector2(196, 44));
-            heading.enableAutoSizing = true; heading.fontSizeMin = 18; heading.fontSizeMax = 22; // never runs into the rank arrows
+            UiStyle.Place(heading, new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -13), new Vector2(300, 44));
+            heading.enableAutoSizing = true; heading.fontSizeMin = 18; heading.fontSizeMax = 25; // never runs into the rank arrows
             announcement = UiStyle.Text(root.transform, "Announcement", Bold, 32, UiStyle.Ink);
             UiStyle.Place(announcement, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-60, -10), new Vector2(130, 50));
             previous = MakeButton("‹", root.transform, new Vector2(1, 1), new Vector2(-180, -16), new Vector2(40, 40), Color.clear, UiStyle.Brass, UiStyle.Ink, () => ChangeRank(-1));
             next = MakeButton("›", root.transform, new Vector2(1, 1), new Vector2(-18, -16), new Vector2(40, 40), Color.clear, UiStyle.Brass, UiStyle.Ink, () => ChangeRank(1));
 
-            const float w = 148, h = 60, y = 46;
+            const float w = 166, h = 70, y = 44;
             play = MakeButton("Jouer", root.transform, new Vector2(0, 0), new Vector2(20, y), new Vector2(w, h), UiStyle.Brass, Color.clear, UiStyle.DarkInk, Play, theme != null ? theme.ButtonPlay : null);
             doubt = MakeButton("Douter", root.transform, new Vector2(.5f, 0), new Vector2(0, y - 4), new Vector2(w, h + 8), UiStyle.Wax, Color.clear, UiStyle.Ink, null, theme != null ? theme.ButtonDoubt : null);
-            discard = MakeButton("Défausser", root.transform, new Vector2(1, 0), new Vector2(-20, y), new Vector2(w, h), Color.clear, UiStyle.Leather, UiStyle.Ink,
+            discard = MakeButton("Défausser le tas", root.transform, new Vector2(1, 0), new Vector2(-20, y), new Vector2(w, h), Color.clear, UiStyle.Leather, UiStyle.Ink,
                 () => { if (model.CanDiscard && !pending) { confirm = true; CancelHold(); Refresh(); } }, theme != null ? theme.ButtonDiscard : null);
+            discardLabel = discard.GetComponentInChildren<TextMeshProUGUI>(true);
+            discardLabel.lineSpacing = -24; discardLabel.fontSize = 23;
             Hook(play, () => model.PlayReason); Hook(doubt, () => model.DoubtReason); Hook(discard, () => model.DiscardReason);
             playFeedback = play.GetComponent<ActionButtonFeedback>(); doubtFeedback = doubt.GetComponent<ActionButtonFeedback>(); discardFeedback = discard.GetComponent<ActionButtonFeedback>();
             doubt.GetComponent<ActionButtonPointer>().Hold = value =>
@@ -308,6 +325,47 @@ namespace Dubito.Presentation
             MakeButton("Non", confirmation.transform, new Vector2(.5f, 0), new Vector2(95, 14), new Vector2(170, 48), Color.clear, UiStyle.Leather,
                 theme != null && theme.ButtonDiscard != null ? UiStyle.Ink : UiStyle.DarkInk, () => { confirm = false; Refresh(); }, theme != null ? theme.ButtonDiscard : null);
             if (theme != null) UiStyle.Skin(confirmBox, theme.Banner, 150);
+            // Own canvas above the desk (order 15), under the shared revelation (20): the veil dims the whole table.
+            BuildMenu(UiStyle.OverlayCanvas(transform, "MenuCanvas", 15, true).transform);
+        }
+
+        void BuildMenu(Transform canvas)
+        {
+            var veil = UiStyle.Box(canvas, "EscapeMenu", UiStyle.WithAlpha(UiStyle.Hex(0x0E0A0B), .7f), Color.clear, 0, 1);
+            UiStyle.Stretch(veil); veil.raycastTarget = true; // nothing behind can be clicked
+            menu = veil.gameObject;
+            var panel = UiStyle.Box(menu.transform, "Panel", UiStyle.Hex(0x4A2E1E), UiStyle.Brass, 3, 10);
+            UiStyle.Place(panel, new Vector2(.5f, .5f), new Vector2(.5f, .5f), new Vector2(0, 40), new Vector2(800, 640));
+            panel.raycastTarget = true;
+            if (theme != null) UiStyle.Skin(panel, theme.Panel, 640);
+            var inner = UiStyle.Box(panel.transform, "Inner", Color.clear, UiStyle.WithAlpha(UiStyle.Brass, .7f), 1.5f, 6);
+            UiStyle.Stretch(inner, 12);
+            var title = UiStyle.Text(panel.transform, "Title", Bold, 52, UiStyle.Gold);
+            UiStyle.Place(title, new Vector2(.5f, 1), new Vector2(.5f, 1), new Vector2(0, -96), new Vector2(700, 70));
+            title.text = "Partie en cours";
+            var rule = UiStyle.Box(panel.transform, "Rule", UiStyle.WithAlpha(UiStyle.Brass, .7f), Color.clear, 0, 1);
+            UiStyle.Place(rule, new Vector2(.5f, 1), new Vector2(.5f, .5f), new Vector2(0, -186), new Vector2(660, 2));
+            var mark = UiStyle.Box(panel.transform, "Diamond", UiStyle.Brass, Color.clear, 0, 1);
+            UiStyle.Place(mark, new Vector2(.5f, 1), new Vector2(.5f, .5f), new Vector2(0, -52), new Vector2(14, 14)); mark.transform.localRotation = Quaternion.Euler(0, 0, 45);
+            MenuButton(panel.transform, "Reprendre", -250, UiStyle.Parchment, UiStyle.DarkInk, () => SetMenu(false));
+            var options = MenuButton(panel.transform, "Options", -366, UiStyle.Hex(0x5E3B26), UiStyle.Ink, null);
+            options.interactable = false; // the options screen comes with step 5.1's options (volume, sensitivity, reduced motion)
+            MenuButton(panel.transform, "Quitter la partie", -482, UiStyle.Hex(0x7A1F2A), UiStyle.Ink, () => { SetMenu(false); QuitRequested?.Invoke(); });
+            menu.SetActive(false);
+        }
+
+        Button MenuButton(Transform parent, string label, float y, Color fill, Color ink, Action clicked)
+        {
+            var box = UiStyle.Box(parent, label, fill, UiStyle.Brass, 2.5f, 8);
+            UiStyle.Place(box, new Vector2(.5f, 1), new Vector2(.5f, .5f), new Vector2(0, y), new Vector2(660, 94));
+            box.raycastTarget = true;
+            var button = box.gameObject.AddComponent<Button>();
+            button.targetGraphic = box;
+            button.navigation = new Navigation { mode = Navigation.Mode.None };
+            var colors = button.colors; colors.disabledColor = new Color(.6f, .6f, .6f, .6f); button.colors = colors;
+            var text = UiStyle.Text(box.transform, "Label", Bold, 38, ink); UiStyle.Stretch(text); text.text = label;
+            if (clicked != null) button.onClick.AddListener(() => clicked());
+            return button;
         }
         void Hook(Button button, Func<string> reason)
         {
@@ -331,9 +389,9 @@ namespace Dubito.Presentation
             var button = box.gameObject.AddComponent<Button>();
             button.targetGraphic = box;
             button.navigation = new Navigation { mode = Navigation.Mode.None }; // Enter is owned by the named Play action, never uGUI submit.
-            var text = UiStyle.Text(box.transform, "Label", label == "Défausser" || label == "Non" ? Body : Bold, size.y >= 50 ? 24 : 26, ink);
+            var text = UiStyle.Text(box.transform, "Label", label.StartsWith("Défausser") || label == "Non" ? Body : Bold, size.y >= 50 ? 24 : 26, ink);
             // Holding is required to doubt: say it on the button itself (D-135).
-            text.text = label == "Douter" ? "Douter\n<size=70%>maintenir</size>" : label; UiStyle.Stretch(text);
+            text.text = label == "Douter" ? "Douter\n<size=70%>Maintenir</size>" : label; UiStyle.Stretch(text);
             if (label == "Douter") text.lineSpacing = -28;
             button.gameObject.AddComponent<ActionButtonFeedback>().Initialize(button, text, label);
             if (clicked != null) button.onClick.AddListener(() => clicked());
