@@ -71,15 +71,17 @@ Choisir le style avant le contenu de la V1 (D-67). Prompts et dépôt des images
 
 ## Phase 3D : production de la 3D du jeu (D-109)
 
+> **Priorité depuis le 2026-12-06 (D-195)** : finir 3D.5 et 5.1 dans le jeu, sans nouvelle étude.
+
 Produire le contenu 3D de la vue cible (D-93) selon ASSETS §5–7, avant l'animation (DA.4). Méthode : image Nano Banana validée → Meshy (détaillé) ou Codex dans Blender (simple) → Unity.
 
 - [ ] 3D.1 Juge refait : même juge, grandes mains à 5 doigts séparés (ASSETS §5), modèle Meshy, squelette avec os des doigts, paquet de cartes tenu d'une main.
-  - 2026-11-30 : juge refait (D-118) avec la méthode `dubito-3d-pipeline` : vues Flow validées, Meshy 7.1 multi-vues Ultra + PBR 4K, rig Meshy avec os des doigts (`art/characters/juge-v3/`). 2026-12-01 : mains de Snow greffées (D-124) et manchettes réajustées (D-126), validées sur images par le propriétaire (branche `wip/juge-v3-d124`). Reste : paquet de cartes tenu en vraie partie, validation en Play, fusion dans master.
+  - 2026-11-30 : juge refait (D-118) avec la méthode `dubito-3d-pipeline` : vues Flow validées, Meshy 7.1 multi-vues Ultra + PBR 4K, rig Meshy avec os des doigts (`art/characters/juge-v3/`). 2026-12-01 : mains de Snow greffées (D-124) et manchettes réajustées (D-126), validées sur images par le propriétaire (branche `wip/juge-v3-d124`). Branche fusionnée dans master. Reste : validation en Play.
 - [x] 3D.2 Objets détaillés par Meshy : chaise, lampe en laiton, marteau, banc du juge, horloge. *(Validé le 2026-11-30, D-115 ; lampe, marteau et horloge faits dans Blender, D-113.)*
 - [x] 3D.3 Décor simple par Codex dans Blender : table en bois verni, sol, murs, balustrades, rideaux, fenêtres, bancs du public. *(Validé le 2026-11-30, D-117 ; table, rideaux et bancs du public par Meshy, D-114, D-116.)*
 - [x] 3D.4 Cartes : dos au sceau, figures illustrées, lettres J, Q, K (changement de règle D-102 appliqué partout). *(Validé le 2026-11-30, D-112.)*
 - [ ] 3D.5 Scène Unity : salle assemblée, lumière (spot ambre), caméra plus large (D-90), 6 couleurs de veste.
-  - En pause (2026-11-30, demande du propriétaire). Fait : salle assemblée par `DubitoCourtroomBuilder` (place du joueur face au banc du juge), lumière de nuit, champ de vision 68°, vue à 4 joueurs. Reste : 6 couleurs de veste (piste : recolorer la seule veste dans `T_Juge_BaseColor.png`, pixels sombres entre 6 et 60, en évitant pupilles et fond), vues à 2 et 6 joueurs, réglage de la lumière, validation en Play.
+  - Reprise le 2026-12-06 (D-195). Avant : Fait : salle assemblée par `DubitoCourtroomBuilder` (place du joueur face au banc du juge), lumière de nuit, champ de vision 68°, vue à 4 joueurs. Reste : 6 couleurs de veste (piste : recolorer la seule veste dans `T_Juge_BaseColor.png`, pixels sombres entre 6 et 60, en évitant pupilles et fond), vues à 2 et 6 joueurs, réglage de la lumière, validation en Play.
 
 **Fin de phase** : la vue depuis un siège ressemble à la vue cible, validée par le propriétaire en Play.
 
