@@ -1,0 +1,369 @@
+{
+  "dimensions": {
+    "camera_z_m": 1.149999976158142,
+    "fov_vertical_deg": 60.000001669652114,
+    "pitch_deg": 25.000006169318528,
+    "review_cards": 13,
+    "card_width_m": 0.06300000101327896,
+    "card_height_m": 0.08799999952316284,
+    "table_top_m": 0.75,
+    "card_socket_world_matrix": [
+      [
+        0.9999998807907104,
+        2.9802322387695312e-08,
+        2.9802322387695312e-08,
+        0.030000068247318268
+      ],
+      [
+        2.9802322387695312e-08,
+        0.9219821095466614,
+        -0.3872325122356415,
+        -0.4000000059604645
+      ],
+      [
+        -8.940696716308594e-08,
+        0.38723236322402954,
+        0.9219819903373718,
+        0.8229999542236328
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "bones": {
+    "Left": 17,
+    "Right": 17
+  },
+  "mesh": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+      "Manchette_Left: ~88.28% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+      "Manchette_Right: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+      "asset lowest point z=0.6878 (not resting on ground plane z=0)"
+    ],
+    "ground_z": 0.6878,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+      "Manchette_Left": {
+        "verts": 3456,
+        "faces": 3264,
+        "tris": 6528,
+        "ngons": 0,
+        "boundary_edges": 384,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "unweighted_verts": 0,
+        "verts_over_4_influences": 0,
+        "uv_maps": 1,
+        "uv_oob_pct": 98.77,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 88.28,
+        "uv_coverage_pct": 100.0
+      },
+      "Manche_Left": {
+        "verts": 2624,
+        "faces": 2560,
+        "tris": 5120,
+        "ngons": 0,
+        "boundary_edges": 128,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "unweighted_verts": 0,
+        "verts_over_4_influences": 0,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 97.7
+      },
+      "Main_Left": {
+        "verts": 5413,
+        "faces": 5396,
+        "tris": 10792,
+        "ngons": 0,
+        "boundary_edges": 32,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "unweighted_verts": 0,
+        "verts_over_4_influences": 0,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 44.5
+      },
+      "Manchette_Right": {
+        "verts": 3456,
+        "faces": 3264,
+        "tris": 6528,
+        "ngons": 0,
+        "boundary_edges": 384,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "unweighted_verts": 0,
+        "verts_over_4_influences": 0,
+        "uv_maps": 1,
+        "uv_oob_pct": 98.7,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 100.0,
+        "uv_coverage_pct": 100.0
+      },
+      "Manche_Right": {
+        "verts": 2624,
+        "faces": 2560,
+        "tris": 5120,
+        "ngons": 0,
+        "boundary_edges": 128,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "unweighted_verts": 0,
+        "verts_over_4_influences": 0,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 97.7
+      },
+      "Main_Right": {
+        "verts": 5413,
+        "faces": 5396,
+        "tris": 10792,
+        "ngons": 0,
+        "boundary_edges": 32,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "unweighted_verts": 0,
+        "verts_over_4_influences": 0,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 44.1
+      }
+    }
+  },
+  "skin": {
+    "Manchette_Left": {
+      "max_weight_error": 2.9802322387695312e-08,
+      "max_influences": 2
+    },
+    "Manche_Left": {
+      "max_weight_error": 0.0,
+      "max_influences": 1
+    },
+    "Main_Left": {
+      "max_weight_error": 4.4528860598802567e-08,
+      "max_influences": 4
+    },
+    "Manchette_Right": {
+      "max_weight_error": 2.9802322387695312e-08,
+      "max_influences": 2
+    },
+    "Manche_Right": {
+      "max_weight_error": 0.0,
+      "max_influences": 1
+    },
+    "Main_Right": {
+      "max_weight_error": 4.470348358154297e-08,
+      "max_influences": 4
+    }
+  },
+  "poses": {
+    "Gauche_TenirEventail": {
+      "edge_stretch_max": 3.2168996334075928,
+      "edge_stretch_p99": 1.561729073524475,
+      "edges_over_1_5x": 132,
+      "skin_edges_checked": 10675,
+      "mesh_checks": {
+        "pass": true,
+        "errors": [],
+        "zfighting": [],
+        "floating": []
+      },
+      "clearance_from_table_mm": {
+        "Manchette_Left": 11.22,
+        "Manche_Left": 0.61,
+        "Main_Left": 2.63
+      },
+      "surface_distance_from_grip_mm": {
+        "ThumbDistal": 1.3557972118995039,
+        "IndexDistal": 1.5766848579517243
+      }
+    },
+    "Droite_Repos": {
+      "edge_stretch_max": 1.7404723167419434,
+      "edge_stretch_p99": 1.1198856830596924,
+      "edges_over_1_5x": 12,
+      "skin_edges_checked": 10675,
+      "mesh_checks": {
+        "pass": true,
+        "errors": [],
+        "zfighting": [],
+        "floating": []
+      },
+      "clearance_from_table_mm": {
+        "Manchette_Right": 13.22,
+        "Manche_Right": 6.04,
+        "Main_Right": 0.59
+      }
+    },
+    "Droite_Pincer": {
+      "edge_stretch_max": 2.5616350173950195,
+      "edge_stretch_p99": 1.477005124092102,
+      "edges_over_1_5x": 101,
+      "skin_edges_checked": 10675,
+      "mesh_checks": {
+        "pass": true,
+        "errors": [],
+        "zfighting": [],
+        "floating": []
+      },
+      "clearance_from_table_mm": {
+        "Manchette_Right": 84.11,
+        "Manche_Right": 63.33,
+        "Main_Right": 65.42
+      },
+      "surface_distance_from_grip_mm": {
+        "ThumbDistal": 0.9297308283360959,
+        "IndexDistal": 1.1190736261988663
+      }
+    },
+    "Droite_Pointer": {
+      "edge_stretch_max": 3.780552864074707,
+      "edge_stretch_p99": 1.6342473030090332,
+      "edges_over_1_5x": 183,
+      "skin_edges_checked": 10675,
+      "mesh_checks": {
+        "pass": true,
+        "errors": [],
+        "zfighting": [],
+        "floating": []
+      },
+      "clearance_from_table_mm": {
+        "Manchette_Right": 43.71,
+        "Manche_Right": 27.65,
+        "Main_Right": 13.63
+      }
+    }
+  },
+  "fbx": {
+    "version": 7400,
+    "stacks": [
+      "RIG_Bras_Left|Gauche_TenirEventail",
+      "RIG_Bras_Right|Droite_Pincer",
+      "RIG_Bras_Right|Droite_Pointer",
+      "RIG_Bras_Right|Droite_Repos"
+    ],
+    "actions": {
+      "Gauche_TenirEventail": {
+        "imported_action": "RIG_Bras_Left|RIG_Bras_Left|Gauche_TenirEventail",
+        "max_joint_position_error_mm": 0.0009068997157514847
+      },
+      "Droite_Repos": {
+        "imported_action": "RIG_Bras_Right|RIG_Bras_Right|Droite_Repos",
+        "max_joint_position_error_mm": 0.00045417996210241827
+      },
+      "Droite_Pincer": {
+        "imported_action": "RIG_Bras_Right|RIG_Bras_Right|Droite_Pincer",
+        "max_joint_position_error_mm": 0.0006215878782258888
+      },
+      "Droite_Pointer": {
+        "imported_action": "RIG_Bras_Right|RIG_Bras_Right|Droite_Pointer",
+        "max_joint_position_error_mm": 0.0009615579727233456
+      }
+    },
+    "up_axis": "Y",
+    "unit_scale_m": 1.0,
+    "meshes": 6,
+    "triangles": 44880,
+    "embedded_textures": 3,
+    "card_socket_axes_match": true
+  }
+}
