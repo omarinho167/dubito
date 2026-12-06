@@ -34,6 +34,9 @@ namespace Dubito.Presentation
         }
         readonly Label[] labels = new Label[6];
         readonly Transform[] anchors = new Transform[6];
+        readonly Transform[] heads = new Transform[6];
+        // Seen from a seat, the wig top is about .37 m above the head bone; the label sits just above it.
+        const float HeadClearance = .40f;
 
         TMP_FontAsset Body => theme != null && theme.Body != null ? theme.Body : font;
         TMP_FontAsset Bold => theme != null && theme.Bold != null ? theme.Bold : font;
@@ -70,7 +73,8 @@ namespace Dubito.Presentation
             {
                 bool visible = i < seatOrder.Count && i != localSeatIndex;
                 if (!visible) { if (labels[i] != null) labels[i].Rect.gameObject.SetActive(false); continue; }
-                anchors[i] = seating.SeatAnchor(i);
+                if (anchors[i] != seating.SeatAnchor(i)) { anchors[i] = seating.SeatAnchor(i); heads[i] = null; }
+                if (heads[i] == null) heads[i] = FindHead(anchors[i]);
                 if (labels[i] == null) labels[i] = CreateLabel(i);
                 var label = labels[i];
                 int id = seatOrder[i];
@@ -189,7 +193,9 @@ namespace Dubito.Presentation
             {
                 var label = labels[i];
                 if (label == null || !label.Rect.gameObject.activeSelf || anchors[i] == null) continue;
-                Vector2 local = Project(anchors[i].TransformPoint(opponentLabelOffset), out bool behind);
+                // Follows the judge's head every frame (it leans and turns); the seat offset is only a fallback.
+                Vector3 top = heads[i] != null ? heads[i].position + Vector3.up * HeadClearance : anchors[i].TransformPoint(opponentLabelOffset);
+                Vector2 local = Project(top, out bool behind);
                 float w = label.Rect.rect.width, h = label.Rect.rect.height;
                 if (behind) local = new Vector2(local.x < 0 ? bounds.xMin : bounds.xMax, bounds.yMax);
                 // A neighbour cut by the frame keeps his label at the top of the screen (canvas rule 2).
@@ -208,6 +214,18 @@ namespace Dubito.Presentation
                     chip.anchoredPosition = pile + new Vector2(0, -45);
                 }
             }
+        }
+
+        static Transform FindHead(Transform seat)
+        {
+            if (seat == null) return null;
+            foreach (var animator in seat.GetComponentsInChildren<Animator>())
+                if (animator.isHuman && animator.avatar != null)
+                {
+                    var head = animator.GetBoneTransform(HumanBodyBones.Head);
+                    if (head != null) return head;
+                }
+            return null;
         }
 
         Vector2 Project(Vector3 world, out bool behind)
