@@ -61,7 +61,7 @@ namespace Dubito.Presentation
         }
     }
 
-    // R-01: one page, four autonomous examples, checked against RULES §1, §4 and §6.
+    // R-01: one page, three autonomous examples, checked against RULES §1 and §4 (D-197: the last doubt needs no card).
     public static class RulesText
     {
         public const string Title = "Règles de Dubito";
@@ -85,9 +85,6 @@ namespace Dubito.Presentation
             new Card("3 · Défausser le tas",
                 "À ton tour, tu peux retirer le tas du jeu sans le révéler. Tu passes ton tour.",
                 "Léa retire le tas face cachée. Le joueur suivant ouvre une nouvelle manche.", "Rules/regle-3"),
-            new Card("4 · Le dernier doute",
-                "Qui vide sa main doit encore survivre au doute du joueur suivant.",
-                "Hugo n’a plus de cartes. Léa doute, et Hugo a dit vrai. Hugo gagne.", "Rules/regle-4"),
         };
     }
 }

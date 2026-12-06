@@ -477,7 +477,7 @@ namespace Dubito.Presentation
             return row;
         }
 
-        // R-01 after the mockup U-regles: four illustrated cards, one autonomous example each.
+        // R-01 after the mockup U-regles: illustrated cards, one autonomous example each.
         void BuildRules(Transform parent)
         {
             var veil = UiStyle.Box(parent, "Rules", UiStyle.Hex(0x120C0E), Color.clear, 0, 1);
@@ -496,7 +496,7 @@ namespace Dubito.Presentation
             {
                 var data = RulesText.Cards[i];
                 var card = UiStyle.Box(r, "Card" + (i + 1), UiStyle.Parchment, UiStyle.Wax, 3, 12);
-                UiStyle.Place(card, Middle, Middle, new Vector2((i - 1.5f) * 420, -70), new Vector2(390, 720));
+                UiStyle.Place(card, Middle, Middle, new Vector2((i - (RulesText.Cards.Count - 1) / 2f) * 440, -70), new Vector2(390, 720));
                 var frame = UiStyle.Box(card.transform, "Inner", Color.clear, UiStyle.WithAlpha(UiStyle.Wax, .55f), 1.5f, 8);
                 UiStyle.Stretch(frame, 10);
                 var picture = new GameObject("Picture", typeof(RectTransform), typeof(RawImage));

@@ -53,9 +53,9 @@ namespace Dubito.Tests
         }
 
         [Test]
-        public void RulesPageHasFourIllustratedExamples()
+        public void RulesPageHasThreeIllustratedExamples()
         {
-            Assert.That(RulesText.Cards.Count, Is.EqualTo(4));
+            Assert.That(RulesText.Cards.Count, Is.EqualTo(3));
             foreach (var card in RulesText.Cards)
             {
                 Assert.That(card.Example, Is.Not.Empty);
