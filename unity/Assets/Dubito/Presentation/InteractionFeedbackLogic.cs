@@ -77,6 +77,11 @@ namespace Dubito.Presentation
             float spread = target < 0 ? 0 : Math.Sign(index - target) * Math.Min(distance, 2) * .008f;
             return new HandLoupePose(scale, Math.Min(MaxLift, (selected ? SelectedLift : 0) + lift), spread);
         }
+        // D-201 held fan: one card per place, nothing grows or moves sideways (steady target). The card under
+        // the pointer peeks out of the fan; a chosen card stands clearly out of it.
+        public const float HeldHoverLift = .016f, HeldSelectedLift = .040f;
+        public static HandLoupePose Held(bool hovered, bool selected) =>
+            new HandLoupePose(1, (selected ? HeldSelectedLift : 0) + (hovered ? HeldHoverLift : 0), 0);
         // Group opening provides the stable spread. Loupe enlargement must not move those targets.
         public static HandLoupePose ForGroup(int ordinal, int targetOrdinal, bool selected, float spread)
         {

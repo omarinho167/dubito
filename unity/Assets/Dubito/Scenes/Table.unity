@@ -3725,9 +3725,11 @@ MonoBehaviour:
   heldFan: 1
   armsOffset: {x: 0, y: 0, z: 0}
   heldScale: 1.4
-  heldArc: 120
-  heldGrip: 0.014
-  heldGroupAngle: 1.6
+  heldArc: 40
+  heldGrip: -0.01
+  heldStep: 3.5
+  heldSpacing: 0.022
+  heldWidth: 0.3
   opponentFanRadius: 0.14
   opponentFanMaxAngle: 16
   opponentFanSpacing: 0.008
